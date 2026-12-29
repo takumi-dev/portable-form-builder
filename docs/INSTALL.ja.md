@@ -82,7 +82,7 @@ SMTPは、契約先の指定に従って587番のSTARTTLSまたは465番のTLS�
 
 「管理者宛てにテスト送信」を押して、自分の受信箱を確認します。このボタンでは管理者宛ての確認文1通だけが送られます。メールが届かない場合は迷惑メールフォルダも確認してください。
 
-**[メールの設定・迷惑メール対策ガイド](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=ja)**
+**[メールの設定・迷惑メール対策ガイド](https://takumi-dev.github.io/portable-form-builder/site/builder/mail-guide.html?ui=ja)**
 
 ![メールが届かない場合の確認画面](images/mail-help-ja.png)
 
@@ -139,7 +139,7 @@ Cloudflare Turnstileは、自動プログラムによる大量送信や迷惑な
 | --- | --- |
 | フォームのページを開けない | URL、ファイルのアップロード先、PHPとHTTPSの設定 |
 | 初期設定が進まない | 初期設定キー、PHPのバージョン、保存場所 |
-| メールが届かない | 受信先、迷惑メールフォルダ、[メールの設定・迷惑メール対策](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=ja) |
+| メールが届かない | 受信先、迷惑メールフォルダ、[メールの設定・迷惑メール対策](https://takumi-dev.github.io/portable-form-builder/site/builder/mail-guide.html?ui=ja) |
 | 送信できない | HTTPS、受付期間、必須項目、Turnstile、添付ファイルの大きさ |
 
 安全対策や回答・個人情報の扱いは[安心してフォームをお使いいただくために](../SECURITY.ja.md)をご覧ください。

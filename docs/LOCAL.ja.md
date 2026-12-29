@@ -4,9 +4,20 @@
 
 ## エディターを開く
 
-写真付き80種類を比較するには `dist/collection.html` を開きます。「ビルダーで開く」のために同じフォルダへindex.htmlも置きます。`dist/gallery.html` はデスクトップのエディター、テンプレート、スマホプレビュー、2種類のメール方式、メールガイド、出力、設置ガイドの8画面を分離したフレームで試せます。編集、書き出し、デザイン保存は `dist/index.html` を使います。編集画面上部の言語切替はフォーム言語を変更しません。公開フォームの標準操作欄とメッセージはフォーム言語に従い、作成済み文言は自動翻訳されません。`dist/setup-preview.html` は入力例で、実際のキー・パスワードを受け付けたり、保存・メール送信をしたりしません。
+用途に合わせて、`dist/` 内のファイルを開きます。
 
-開発機への新規チェックアウトではNode 24、npm、unzipを導入し、以下を実行します。
+| ファイル | 内容 |
+| --- | --- |
+| `index.html` | フォームの編集・書き出し・デザイン保存 |
+| `collection.html` | 写真付き80種類のテンプレート比較（同じフォルダに index.html が必要） |
+| `gallery.html` | エディター、テンプレート、スマホプレビュー、2種類のメール方式、メールガイド、出力、設置ガイドの8画面を個別フレームで確認 |
+| `setup-preview.html` | 初期設定の見本。実際のキー・パスワード、保存、メール送信は不可 |
+
+編集画面の言語とフォーム言語は独立しています。公開フォームの標準操作欄・メッセージはフォーム言語に従い、作成済み文言は自動翻訳されません。
+
+### 開発機で起動する
+
+Node 24、npm、unzip を用意し、新規チェックアウトでは次を実行します。
 
 ~~~sh
 npm ci
@@ -16,20 +27,38 @@ npm run test:dom
 docker compose up -d editor
 ~~~
 
-[ビルダー](http://127.0.0.1:4173/)、[画面見本](http://127.0.0.1:4173/gallery.html)、[設定プレビュー](http://127.0.0.1:4173/setup-preview.html)を開きます。停止は `docker compose stop editor` です。Dockerがネットワークを割り当てられない場合は `python3 -m http.server 4173 --bind 127.0.0.1 --directory dist` で代替できます。HTTPポートをループバックに限定し、distフォルダだけを配信します。
+- [ビルダー](http://127.0.0.1:4173/) ・ [画面見本](http://127.0.0.1:4173/gallery.html) ・ [設定プレビュー](http://127.0.0.1:4173/setup-preview.html)
+- 停止：`docker compose stop editor`
+- Docker がネットワークを割り当てられない場合は `python3 -m http.server 4173 --bind 127.0.0.1 --directory dist` を使用します（ループバック・dist のみに限定）。
 
 ## リリース前の検査
 
-上記依存関係、Docker Compose、対応するPlaywrightブラウザを用意した開発機で行います。ブラウザ導入はPlaywright版ごとに初回1回必要です。コンテナイメージやブラウザのダウンロードが必要になる場合があります。
+前述の依存関係、Docker Compose、対応版の Playwright ブラウザが必要です。ブラウザ導入は Playwright 版ごとに初回1回。コンテナイメージやブラウザの取得が必要な場合があります。
 
 ~~~sh
 npx playwright install chromium firefox webkit
 npm run verify:release
 ~~~
 
-ビルド、Project検証、新しいZIPの生成、Compose検査、分離環境でのPHP CLI・HTTPS・SMTP検査、3ブラウザの起動、全84種類の静的ZIPを2画面幅で確認します。さらに後述のnginx/FPM、PHP include、範囲限定並行実行、CSSフレームワーク、WordPressの検査を実行します。MySQLには空いている非公開Dockerサブネットを指定してください（例：ホストとDockerのルートを確認後 `PORTABLE_TEST_SUBNET=10.254.240.0/24 npm run verify:release`）。必要なMySQL・Apacheイメージは事前に取得します。1工程でも失敗・スキップされれば終了コードは非ゼロです。他の独立した検査は続行します。工程名と結果のみ `.tmp/verification.json` に保存されます。画面は `.tmp/screens/` に出力します。300項目のブラウザ読み込み・ZIP検査も処理時間・サイズを記録します。最新実行の画像のみ利用してください。`.tmp/` の残りは非公開として扱ってください。一時設定キーが含まれます。全工程合格後も、画面の目視と設置環境・メール配送を別途確認してください。
+**検査内容**
 
-結果が `failed`・`skipped` の場合は該当工程のログを確認します。公開サーバーへの転送や外部へのメール送信は行いません。
+- ビルド、Project 検証、ZIP 生成、Compose 検査。
+- 分離環境での PHP CLI・HTTPS・SMTP 検査。
+- 3種類のブラウザ、全84種類の静的 ZIP を2画面幅で確認。300項目の読み込み・ZIP は処理時間・サイズも記録します。
+- 後述の nginx/FPM、PHP include、範囲限定並行実行、CSS フレームワーク、WordPress。
+
+MySQL・Apache の必要なイメージを事前取得し、ホストと Docker のルートを確認して未使用の非公開サブネットを指定します（例：`PORTABLE_TEST_SUBNET=10.254.240.0/24 npm run verify:release`）。
+
+**結果の見方**
+
+| 出力 | 内容 |
+| --- | --- |
+| `.tmp/verification.json` | 工程名と結果のみ |
+| `.tmp/screens/` | 画面画像（最新実行分のみ利用） |
+
+一工程でも失敗・スキップすれば終了コードは非ゼロです。他の独立した検査は続行します。`failed`・`skipped` はログを確認してください。
+
+**注意：** `.tmp/` の残りは一時設定キーを含むため非公開。全工程合格後も、画面の目視、設置環境、メール配送を別途確認します。公開サーバーへの転送や外部へのメール送信は行いません。
 
 ## PHP出力の検査
 
@@ -40,9 +69,14 @@ docker compose --profile test run --rm verify-http
 PORTABLE_TEST_SUBNET=10.254.240.0/24 node scripts/verify-mysql.mjs
 ~~~
 
-DOM検査はここまでに.tmpへZIPを生成して展開します。PHP 8.4 CLIコンテナは展開した出力を読み込み、PHPの構文検査、CSVとSQLiteによる初期設定・受付のシミュレーション、2種類のSMTP暗号化方式のメッセージ生成、分離されたテスト用メール受け口へのローカルメールを検査します。外部へのメール送信はありません。追加のverify-httpでは実際のZIPをHTTPSで配信し、ローカルメール取得と合成認証情報を用いた証明書検証付きSMTP STARTTLS/SMTPSを検査します。実事業者や公開送信先は関与しません。初回はイメージ取得にネットワークが必要です。
+DOM 検査で生成・展開済みの ZIP を使います。
 
-Dockerなしで同じリクエスト検査を行う場合はPHP 8.2以上（mbstring、fileinfo、sessions、pdo_sqlite、proc_open）を用意し、リポジトリ直下で `php tests/requests.php` を実行します。CLI検査は開発機専用で、出力フォームはproc_openを必要としません。実設置はHTTPSの専用検証先で[設置手順](INSTALL.ja.md)を実施してください。
+- **PHP 8.4 CLI：** PHP 構文、CSV・SQLite での初期設定・受付、2種類の SMTP 暗号化方式のメッセージ生成、分離されたメール受け口へのローカル配送。
+- **verify-http：** 実 ZIP の HTTPS 配信、ローカルメール取得、合成認証情報による証明書検証付き SMTP STARTTLS/SMTPS。
+
+外部送信・実事業者・公開送信先は関与しません。初回イメージ取得時はネットワークが必要です。
+
+Docker を使わず同じリクエストを確認するには、PHP 8.2 以上（mbstring、fileinfo、sessions、pdo_sqlite、proc_open）を用意し、リポジトリ直下で `php tests/requests.php` を実行します。CLI 検査は開発機専用で、出力フォームに proc_open は不要です。実設置は HTTPS の専用検証先で [設置手順](INSTALL.ja.md) を実施します。
 
 ## スクリーンショットの撮影
 
@@ -50,11 +84,18 @@ Dockerなしで同じリクエスト検査を行う場合はPHP 8.2以上（mbst
 npm run screens
 ~~~
 
-新規のオフラインPlaywrightコンテキストを起動し、メモリ内応答でローカルビルドを表示します。editor.png、editor-ja.png、mobile.png、templates.png、beauty.png、add-template.png、apply-design.png、bookings-mobile.png、preview-mobile.png、button-style.png、export.png、export-mobile.png、install.png、mail-help.png、setup.pngを.tmp/screensに出力します。デスクトップ・スマホ幅の全サムネイルの描画範囲も確認します。macOSはインストール済みChromeを使用できます。他のOSで先に `npx playwright install chromium` を実行してください。画面にはテスト用の見本だけを使用し、利用者のブラウザプロファイルは読み込みません。
+新規のオフライン Playwright コンテキストでローカルビルドを表示し、`.tmp/screens/` に次を出力します。
+
+- エディター：editor.png、editor-ja.png、mobile.png、button-style.png
+- テンプレート：templates.png、beauty.png、add-template.png、apply-design.png
+- プレビュー：bookings-mobile.png、preview-mobile.png
+- 設置・出力：export.png、export-mobile.png、install.png、mail-help.png、setup.png
+
+デスクトップ・スマホ幅で全サムネイルの描画範囲も確認します。macOS はインストール済み Chrome を利用可。他の OS では `npx playwright install chromium` を実行します。見本データのみ使用し、個人のブラウザプロファイルは読み込みません。
 
 ## 追加の互換性・範囲限定並行実行の検査
 
-`npm test && npm run test:dom` で新しく生成したZIPを使用します。公開送信先は使用しません。
+`npm test && npm run test:dom` で生成した新しい ZIP を使用します。公開送信先は使いません。
 
 ~~~sh
 node scripts/verify-fpm.mjs
@@ -65,31 +106,55 @@ npm run browser:embeds
 PORTABLE_TEST_SUBNET=10.254.240.0/24 node scripts/verify-wordpress.mjs
 ~~~
 
-FPM検査は取得済みのPHP 8.3.36 FPMおよびnginx:alpine、専用のボリュームを使用し、ネットワークのない共有ループバック名前空間で動作させます。実HTTPSでの設定・送信、CSV、SQLite、ローカルPHPメール、非公開データの検証、URLエンコードしたサブフォルダを含む既存ページへのPHP includeを検査します。範囲限定並行実行では12の独立したCookieセッションから上限10の受付を試し、受理・拒否両方の結果とCSV/SQLiteの受付番号集合の完全一致を検査します。最大スループットや負荷の検査ではありません。
+### nginx/FPM・範囲限定並行実行
 
-埋め込み検査はエディターでnamespace、inherit、shadow、iframeの実ZIPを生成・展開し、プレーンHTMLと固定版Bootstrap 5.3.9/Tailwind 4.3.5の公式CSSのページにPC・スマホ幅で設置します。フレームワーク依存ライブラリは.tmp/frameworksで検査時だけに使用します。はみ出し、ホスト側スタイル、ラベルIDの重複、文字設定の継承、2つの独立したフォームの送信を検査し、外部API受信はモックです。インストール済みブラウザへの限定検査のみ `--system-chrome` を使います。
+- 取得済みの PHP 8.3.36 FPM、nginx:alpine、専用ボリュームを使用し、ネットワークのない共有ループバックで実行します。
+- HTTPS 設定・送信、CSV、SQLite、ローカル PHP メール、非公開データ、URL エンコードしたサブフォルダを含む既存ページへの PHP include を検査します。
+- 12の独立 Cookie セッションに受付上限10を設定し、受理・拒否の結果と CSV/SQLite の受付番号集合の完全一致を確認します。最大スループット・負荷試験ではありません。
 
-WordPress検査は廃棄可能な内部ネットワークと取得済みWP-CLIで生成した架空のローカルページを使用します。ブラウザは分離コンテナ内の証明書検証付きCLI専用ブリッジ（公開ポートなし）を通じ、WordPressが生成した実際のHTTPS HTMLと素材を取得します。対象はWordPress 7.1.5とTwenty Twenty-Fiveです。スクリプト入りカスタムHTMLブロックには未加工HTMLの保存権限が必要です。WordPressのフィルタリングを避けるために公開側の権限を変更しないでください。4種類の静的埋め込みはモックHTTPS APIを使用し、WordPress上で実PHP保存するものではありません。PHP版には別途安全で書き込み可能な非公開親フォルダが必要です。任意のローカル互換性検査で、稼働中WordPressを変更しません。
+### 既存ページへの埋め込み
+
+- namespace、inherit、shadow、iframe の実 ZIP をエディターで生成・展開し、プレーン HTML と固定版の公式 Bootstrap 5.3.9／Tailwind 4.3.5 CSS に設置（PC・スマホ幅）。
+- はみ出し、ホスト側スタイル、ラベル ID 重複、文字設定の継承、2つの独立フォーム送信を検査します。外部 API はモック。
+- 依存ライブラリは `.tmp/frameworks/` で検査時のみ使用。インストール済みブラウザでの限定検査には `--system-chrome` を使用します。
+
+### WordPress
+
+- 廃棄可能な内部ネットワーク・取得済み WP-CLI・架空のローカルページを使用。対象は WordPress 7.1.5 と Twenty Twenty-Five。
+- 分離コンテナの証明書検証付き CLI 専用ブリッジから、実際の HTTPS HTML・素材を取得（公開ポートなし）。
+- スクリプト付きカスタム HTML ブロックには未加工 HTML の保存権限が必要です。フィルタリング回避のため公開側の権限を変更しないでください。
+- 4種類の静的埋め込みはモック HTTPS API を使用し、実 PHP 保存ではありません。PHP 版には安全で書き込み可能な非公開親フォルダが必要です。
+
+いずれも任意のローカル互換性検査で、稼働中 WordPress は変更しません。
 
 ## 実配送の検査
 
-公開ドキュメントルートが独立した非公開・廃棄可能なHTTPS検証先を使います。本番サイトの別名URLではないことを確認してください。許可されたアドレスと契約先が認めた送信元だけを使います。
+公開ドキュメントルートが独立した、非公開・廃棄可能な HTTPS 検証先を用意します。本番サイトの別名 URL ではないことを確認し、許可されたアドレスと契約先が認めた送信元だけを使います。
 
 ~~~sh
 npm run build
 node tests/prepare-delivery.mjs
 ~~~
 
-2番目のコマンドはローカルのエディターで1件限定の異なるZIPと対応する非公開キーを `.tmp/acceptance/` に作成します。送信は行いません。キーのファイルはサーバーに置かないでください。ファイル名で検証対象を確認し、対応する設定画面でローカルメールまたはSMTPを選び、別々に検査します。
+2番目のコマンドで、ローカルのエディターから1件限定の異なる ZIP と対応する非公開キーが `.tmp/acceptance/` に生成されます。送信はしません。キーはサーバーに置かず、対象 ZIP のファイル名を確認し、ローカルメールと SMTP を別々に検査します。
 
-1. 展開するのは対象のZIPだけです。実サイトと公開フォルダを共有しない検証先に置き、第三者からアクセスできないようにします。
-2. 管理者通知の確認を最初に行う場合、設定画面のテスト送信と自動返信はオフのままにします。設定の保存後、承認済みのアドレスと試験項目を入力し、確認画面で1回だけ送信します。設定画面のテスト送信は別のメールです。
-3. 受信箱と迷惑メールフォルダで件名の試験番号を照合します。届かない場合は再送せず、送信サービスの記録とバウンスを確認します。認証結果は受信側が付けたヘッダーを確認します。
-4. 自動返信を別途試す場合は新しい検証環境でTurnstileを設定します。通知先と返信先の両方を確認し、2通の配送を予定してください。
-5. 終了後は試験専用の設置物を撤去し、対応する非公開データと認証情報を管理者の手順で処理します。実メール原本、鍵、メールアドレスはリポジトリに残しません。
+1. 対象 ZIP だけ展開して、本番と公開フォルダを共有しない検証先へ設置。第三者には非公開にします。
+2. 管理者通知を先に試す場合、設定画面のテスト送信と自動返信は無効にします。設定保存後、承認済みアドレスと試験項目を入力し、確認画面から1回だけ送信（設定画面のテスト送信は別メール）。
+3. 受信箱・迷惑メールフォルダで件名の試験番号を照合。未達時は再送せず、送信サービスの記録・バウンスを確認します。認証結果は受信側が付けたヘッダーで確認します。
+4. 自動返信は新しい検証環境で Turnstile を設定し、通知先・返信先を確認して2通の配送を予定します。
+5. 終了後は試験専用の設置物を撤去し、非公開データ・認証情報を管理者の手順で処理します。実メール原本、鍵、アドレスをリポジトリに残しません。
 
-任意のオフライン検査では `python3 tests/check-delivery.py MARKER RECEIVING_AUTH_SERVER_ID MESSAGE.eml` を印字された正確な試験番号と受信メールシステムの認証サービスIDで実行します。返信2通の検査には `--expect-reply`、Reply-Toを有効にした場合は `--expect-reply-to` を使用します。メールの役割、文字コード、構造を検証します。対応するAuthentication-Resultsヘッダーを集計しますが、署名自体を検証するものではありません。不明は不確定です。配送先、記録された判定結果、アドレスの正確さは別途確認してください。
+### 任意のオフライン検査
+
+`python3 tests/check-delivery.py MARKER RECEIVING_AUTH_SERVER_ID MESSAGE.eml`
+
+印字された正確な試験番号と、受信メールシステムの認証サービス ID を指定します。返信2通は `--expect-reply`、Reply-To 有効時は `--expect-reply-to` を使用します。
+
+メールの役割、文字コード、構造と、該当 Authentication-Results ヘッダーを集計します。署名そのものは検証しません。不明は不確定です。配送先、記録された判定結果、アドレスの正確さは別途確認します。
 
 ## 言語の追加
 
-`src/ui-locales.ts` に言語コードと各言語での表示名称を登録します。編集画面の文言、`src/dialog-locales.ts` のダイアログ、`src/runtime-locales.ts` のフォーム標準文言を翻訳し、`FORM_LOCALES` と `src/schema.mjs`・`src/schema.json` を揃えます。利用者が入力したラベルやテンプレート本文は変更しません。READMEと各ドキュメントの翻訳・相互リンク、設定画面・設置・メールガイドの翻訳、対応言語の制作依頼書を追加し、`npm test`、`npm run test:dom`、`npm run browser` を実行します。
+1. `src/ui-locales.ts` に言語コードと各言語の名称を登録。
+2. 編集画面、`src/dialog-locales.ts`、`src/runtime-locales.ts` の標準文言を翻訳。 `FORM_LOCALES`・`src/schema.mjs`・`src/schema.json` を揃えます。利用者のラベル・テンプレート本文は変更しません。
+3. README と各文書の翻訳、相互リンク、設定画面・設置・メールガイド・制作依頼書を追加。
+4. `npm test`、`npm run test:dom`、`npm run browser` を実行します。

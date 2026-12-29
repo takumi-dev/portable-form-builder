@@ -1,24 +1,13 @@
 /* Layout additions for the interactive email guide, using manual.css as its base. */
 .mail-guide-page [hidden] { display: none !important; }
-.mail-guide-page .header { justify-content: space-between; }
-.mail-guide-page .guide-locale {
-  font: inherit;
-  font-size: 14px;
-  color: inherit;
-  background: white;
-  border: 1px solid #bac9bd;
-  border-radius: 8px;
-  padding: 8px 12px;
-  max-width: min(100%, 230px);
-}
 .mail-guide-page main { max-width: 960px; }
 .mail-guide-page article h1 { margin-top: 0; }
 .mail-guide-page article section + section { margin-top: 36px; }
 .mail-guide-page article details { margin: 10px 0; }
 .mail-guide-page article details[open] summary { margin-bottom: 12px; }
 .mail-guide-page article aside, .mail-guide-page .example {
-  background: #edf2eb;
-  border-left: 4px solid #416b5c;
+  background: #f0f4ff;
+  border-left: 4px solid #1244fa;
   border-radius: 0 8px 8px 0;
   padding: 14px 16px;
   margin: 18px 0;
@@ -27,14 +16,23 @@
 .mail-guide-page dl { display: grid; grid-template-columns: max-content minmax(0,1fr); gap: 8px 16px; }
 .mail-guide-page dt { font-weight: 650; }
 .mail-guide-page dd { margin: 0; min-width: 0; }
-.mail-guide-page .n { display: inline-block; font-size: .6em; background: #e7eee4; border-radius: 6px; padding: 4px 9px; margin-right: 10px; vertical-align: .12em; color: #275846; }
-.mail-guide-page button { font: inherit; font-size: 14px; font-weight: 650; color: white; background: #416b5c; border: 1px solid #416b5c; border-radius: 8px; cursor: pointer; padding: 10px 15px; }
-.mail-guide-page button:hover { background: #275846; }
-.mail-guide-page :is(button,select):focus-visible { outline: 3px solid #b56c2e; outline-offset: 4px; }
-.mail-guide-page footer { color: #54695e; line-height: 1.7; }
+.mail-guide-page .n { display: inline-block; font-size: .6em; background: #edf3ff; border-radius: 6px; padding: 4px 9px; margin-right: 10px; vertical-align: .12em; color: #103dd9; }
+.mail-guide-page button { font: inherit; font-size: 14px; font-weight: 650; color: white; background: #1244fa; border: 1px solid #1244fa; border-radius: 8px; cursor: pointer; padding: 10px 15px; }
+.mail-guide-page button:hover { background: #103dd9; }
+.mail-guide-page :is(button,select):focus-visible { outline: 3px solid #1244fa; outline-offset: 4px; }
+.mail-guide-page footer { color: #495971; line-height: 1.7; }
 @media (max-width: 560px) {
   .mail-guide-page dl { grid-template-columns: 1fr; gap: 3px; }
   .mail-guide-page dd { margin-bottom: 8px; }
   .mail-guide-page article section + section { margin-top: 26px; }
 }
 @media print { .mail-guide-page :is(.guide-locale, button) { display: none; } }
+
+.mail-guide-page article nav { display:flex;flex-wrap:wrap;gap:8px;margin:18px 0; }
+.mail-guide-page article nav a { background:#f5f7fc;border:1px solid #dee2ea;border-radius:8px;padding:7px 12px;text-decoration:none;font-weight:600;font-size:14px; }
+.mail-guide-page .tools { display:flex;align-items:center;justify-content:space-between; }
+.mail-guide-page progress { width:100%;height:8px;accent-color:#1244fa; }
+.mail-guide-page .check { display:flex;align-items:baseline;gap:10px;cursor:pointer;border-top:1px dashed #dee2ea;margin-top:18px;padding-top:14px;font-weight:600; }
+.mail-guide-page input[type=checkbox] { flex:none;width:18px;height:18px;accent-color:#1244fa; }
+.mail-guide-page input[type=url] { display:block;width:100%;padding:10px 12px;font:inherit;border:1px solid #dee2ea;border-radius:8px; }
+.mail-guide-page article .warn { color:#73470a;background:#fff4df;border-color:#daa243; }

@@ -82,7 +82,7 @@ No SMTP, use STARTTLS na porta 587 ou TLS implícito na porta 465, conforme inst
 
 Clique em enviar teste ao administrador e confira a própria caixa de entrada. Esse botão envia somente uma mensagem de teste ao endereço administrativo, independentemente das opções de resposta automática ou Reply-To. Caso não chegue, confira também a pasta de spam.
 
-**[Guia de configuração de e-mail e prevenção de spam](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=pt-BR)**
+**[Guia de configuração de e-mail e prevenção de spam](https://takumi-dev.github.io/portable-form-builder/site/builder/mail-guide.html?ui=pt-BR)**
 
 ![Diagnóstico para e-mails que não chegaram](images/mail-help-en.png)
 
@@ -139,7 +139,7 @@ Escolha Manter o design completo se desejar mostrar também o título, a capa e 
 | --- | --- |
 | A página do formulário não abre | Endereço, local dos arquivos enviados, PHP e HTTPS |
 | A configuração não avança | Chave de configuração, versão do PHP e local de armazenamento |
-| E-mail não chegou | Destinatário, pasta de spam, [guia de configuração e prevenção de spam](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=pt-BR) |
+| E-mail não chegou | Destinatário, pasta de spam, [guia de configuração e prevenção de spam](https://takumi-dev.github.io/portable-form-builder/site/builder/mail-guide.html?ui=pt-BR) |
 | Não consigo enviar | HTTPS, período de recebimento, campos obrigatórios, Turnstile e tamanho dos anexos |
 
 Para medidas de proteção e tratamento de respostas e informações pessoais, consulte o [guia de segurança](../SECURITY.pt-BR.md).

@@ -82,7 +82,7 @@ public_html/
 
 點選「向管理員寄送測試郵件」，查看自己的收件匣。此操作僅寄送一封固定內容的管理員確認郵件。如果沒有收到，請同時查看垃圾郵件資料夾。
 
-**[郵件設定與避免垃圾郵件的指南](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=zh-Hant)**
+**[郵件設定與避免垃圾郵件的指南](https://takumi-dev.github.io/portable-form-builder/site/builder/mail-guide.html?ui=zh-Hant)**
 
 ![未收到郵件時的排解畫面](images/mail-help-en.png)
 
@@ -139,7 +139,7 @@ Cloudflare Turnstile 是幫助減少自動程式大量送出及垃圾諮詢的�
 | --- | --- |
 | 無法開啟表單頁面 | URL、檔案上傳位置，以及 PHP 和 HTTPS 設定 |
 | 初始設定無法繼續 | 安裝金鑰、PHP 版本、儲存位置 |
-| 沒有收到郵件 | 收件者地址、垃圾郵件資料夾、[郵件設定和防垃圾郵件指南](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=zh-Hant) |
+| 沒有收到郵件 | 收件者地址、垃圾郵件資料夾、[郵件設定和防垃圾郵件指南](https://takumi-dev.github.io/portable-form-builder/site/builder/mail-guide.html?ui=zh-Hant) |
 | 無法送出 | HTTPS、接收期限、必填欄位、Turnstile、附件大小 |
 
 安全措施與回覆、個人資訊的處理方式，請參閱[安全使用表單](../SECURITY.zh-Hant.md)。

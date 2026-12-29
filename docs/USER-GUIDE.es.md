@@ -161,7 +161,7 @@ Elige Conservar el diseño completo si también quieres el título, la portada y
 - [ ] Se ha configurado la protección contra spam y los visitantes conocen el uso que se hace de sus datos personales.
 - [ ] El JSON editable y la clave de configuración están guardados en un lugar seguro.
 
-Si los correos no llegan, sigue la [guía de configuración de correo y cómo evitar que llegue a spam](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=es).
+Si los correos no llegan, sigue la [guía de configuración de correo y cómo evitar que llegue a spam](https://takumi-dev.github.io/portable-form-builder/site/builder/mail-guide.html?ui=es).
 
 Cada alojamiento tiene sus propios ajustes de almacenamiento, autenticación de correo y servidor. Que la vista previa funcione no demuestra que el formulario ya instalado esté listo para recibir respuestas.
 

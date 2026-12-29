@@ -10,13 +10,13 @@
 
 Crie formulários de contato, reservas, inscrições e pesquisas com várias etapas no navegador. Baixe os arquivos para instalação na sua hospedagem, com a opção de editar o projeto novamente mais tarde. Não há cadastro obrigatório, limite de exportação nem logotipo obrigatório. As respostas são recebidas pelo seu próprio servidor.
 
-[Manual de uso do editor](docs/USER-GUIDE.pt-BR.md) · [Da criação à publicação](docs/INSTALL.pt-BR.md) · [Configuração de e-mail e prevenção de spam](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=pt-BR)
+[Manual de uso do editor](https://takumi-dev.github.io/portable-form-builder/site/guide/pt-BR.html) · [Da criação à publicação](https://takumi-dev.github.io/portable-form-builder/site/install/pt-BR.html) · [Configuração de e-mail e prevenção de spam](https://takumi-dev.github.io/portable-form-builder/site/builder/mail-guide.html?ui=pt-BR)
 
 ## O que você pode fazer
 
-- **Personalize o design.** Ajuste campos, espaços, cores, tipografia e layout responsivo. Escolha entre 84 modelos ou [adicione, importe e salve seus próprios modelos reutilizáveis](docs/TEMPLATES.pt-BR.md).
-- **Integre ao seu site.** Inclua o formulário em uma página que você já possui, conservando o visual do seu site ou aplicando o design personalizado. [Instalação e integração](docs/INSTALL.pt-BR.md).
-- **Mantenha o controle dos dados.** O design fica no navegador ou em seu arquivo editável; as respostas vão para a sua hospedagem, não para o servidor do desenvolvedor.
+- **Personalize o design.** Ajuste campos, espaços, cores, tipografia e layout responsivo. Escolha entre 84 modelos ou [adicione, importe e salve seus próprios modelos reutilizáveis](https://takumi-dev.github.io/portable-form-builder/site/templates/pt-BR.html).
+- **Integre ao seu site.** Inclua o formulário em uma página que você já possui, conservando o visual do seu site ou aplicando o design personalizado. [Instalação e integração](https://takumi-dev.github.io/portable-form-builder/site/install/pt-BR.html).
+- **Mantenha o controle dos dados.** As respostas do formulário instalado podem chegar por e-mail ou ser salvas em um banco MySQL, em arquivo CSV ou no SQLite. Ao hospedar o formulário no seu próprio servidor, você pode gerenciar os dados com uma configuração segura.
 - Campos condicionais, cálculos, confirmação, anexos, armazenamento e notificações por e-mail sem limites de exportação ou marca obrigatória.
 - O idioma da interface do editor e o idioma de execução do formulário são configurações independentes. Ambos oferecem nove idiomas: inglês, japonês, chinês simplificado e tradicional, coreano, espanhol, francês, alemão e português do Brasil. Alterar a interface não traduz automaticamente textos personalizados ou modelos existentes. O assistente de instalação e e-mail também oferece os nove idiomas.
 
@@ -30,7 +30,7 @@ Crie formulários de contato, reservas, inscrições e pesquisas com várias eta
 
 Antes de aceitar respostas reais, verifique HTTPS, armazenamento privado, proteção contra abuso e entrega de e-mails no seu ambiente. Não armazene senhas, chaves ou outros dados confidenciais no editor ou no JSON do projeto.
 
-[Manual de uso](docs/USER-GUIDE.pt-BR.md) · [Guia de instalação](docs/INSTALL.pt-BR.md) · [Segurança](SECURITY.pt-BR.md) · [Configuração de e-mail e prevenção de spam](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=pt-BR)
+[Manual de uso](https://takumi-dev.github.io/portable-form-builder/site/guide/pt-BR.html) · [Guia de instalação](https://takumi-dev.github.io/portable-form-builder/site/install/pt-BR.html) · [Segurança](https://takumi-dev.github.io/portable-form-builder/site/security/pt-BR.html) · [Configuração de e-mail e prevenção de spam](https://takumi-dev.github.io/portable-form-builder/site/builder/mail-guide.html?ui=pt-BR)
 
 ## Mostrar apenas os campos em um site existente
 
@@ -48,7 +48,7 @@ Escolha Manter o design completo se desejar mostrar também o título, a capa e 
 
 Há 84 modelos editáveis, dos quais 80 incluem fotografias. Filtre por setor, finalidade e idioma do formulário, experimente o modelo e aplique somente o design ou substitua o formulário completo. Os modelos conservam seus idiomas originais; você pode personalizar os textos.
 
-**[Galeria interativa de modelos](https://takumi-dev.github.io/portable-form-builder/collection.html?ui=pt-BR)** · [Guia de fotos e modelos](docs/TEMPLATES.pt-BR.md)
+**[Galeria interativa de modelos](https://takumi-dev.github.io/portable-form-builder/collection.html?ui=pt-BR)** · [Guia de fotos e modelos](https://takumi-dev.github.io/portable-form-builder/site/templates/pt-BR.html)
 
 ![Explorador de modelos](docs/images/templates-en.png)
 
@@ -63,13 +63,20 @@ Há 84 modelos editáveis, dos quais 80 incluem fotografias. Filtre por setor, f
 1. Adicione ou selecione campos, definindo rótulos, largura, obrigatoriedade e estilo.
 2. Confira a prévia em computadores e celulares. Nenhuma resposta real é enviada pela prévia.
 3. Salve uma cópia editável do formulário e use Exportar para baixar o ZIP de instalação.
-4. Crie uma nova pasta na sua hospedagem e envie todos os arquivos extraídos. Guarde a chave de configuração e as senhas no computador; não é necessário enviá-las ao servidor. Siga o [guia de instalação](docs/INSTALL.pt-BR.md).
+4. Crie uma nova pasta na sua hospedagem e envie todos os arquivos extraídos. Guarde a chave de configuração e as senhas no computador; não é necessário enviá-las ao servidor. Siga o [guia de instalação](https://takumi-dev.github.io/portable-form-builder/site/install/pt-BR.html).
 
 ## Ambientes testados
 
-Durante o desenvolvimento foram testados Chrome, Firefox e Safari instalados no macOS e Chromium, Firefox e WebKit em testes automatizados com larguras de desktop e celular. Também foram verificados PHP 8.2–8.5, Apache, nginx/PHP-FPM, CSV, SQLite, MySQL/MariaDB, hospedagem compartilhada HTTPS e integração com HTML, Bootstrap, Tailwind e WordPress. Verifique seu próprio ambiente antes de receber respostas reais.
+Durante o desenvolvimento, verificamos os seguintes ambientes:
 
-Se ocorrer um problema, [abra uma Issue](https://github.com/takumi-dev/portable-form-builder/issues) informando o navegador, a versão do PHP e os passos para reproduzi-lo. Não inclua respostas reais nem credenciais. Reporte vulnerabilidades em privado conforme [Segurança](SECURITY.pt-BR.md).
+- **Telas e navegadores:** Visualização nas larguras de computador e celular com Chrome, Firefox e Safari no Mac; testes automatizados também com Chromium, Firefox e WebKit.
+- **Hospedagem:** Instalação em hospedagem compartilhada com HTTPS e testes com PHP 8.2–8.5, Apache e nginx/PHP-FPM.
+- **Salvar respostas:** Arquivos CSV, SQLite, MySQL e MariaDB.
+- **Incorporação:** Páginas HTML comuns, WordPress, Bootstrap e Tailwind.
+
+Antes de receber respostas reais, teste a instalação e o envio na sua própria hospedagem.
+
+Se ocorrer um problema, [abra uma Issue](https://github.com/takumi-dev/portable-form-builder/issues) informando o navegador, a versão do PHP e os passos para reproduzi-lo. Não inclua respostas reais nem credenciais. Reporte vulnerabilidades em privado conforme [Segurança](https://takumi-dev.github.io/portable-form-builder/site/security/pt-BR.html).
 
 
 ## Referências para desenvolvedores
@@ -94,7 +101,7 @@ Envie os arquivos extraídos para um caminho HTTPS de mesma origem, por exemplo 
 
 Use `data-mode="shadow"` para isolar o CSS do site hospedeiro ou um iframe. Também há opções de estilos herdados e inclusão PHP. O modo API estático envia multipart/form-data; o endpoint deve cuidar de validação, proteção contra abuso, limites de requisições, armazenamento e notificações. Não inclua segredos de API na URL.
 
-[Contrato de execução](docs/CONTRACT.pt-BR.md) · [Esquema JSON versão 1](src/schema.json) · [Regras para criação de modelos](docs/TEMPLATE-AGENT.pt-BR.md) · [Licenças de terceiros](docs/THIRD-PARTY.pt-BR.md) · [Histórico de alterações](CHANGELOG.pt-BR.md)
+[Contrato de execução](docs/CONTRACT.pt-BR.md) · [Esquema JSON versão 1](src/schema.json) · [Regras para criação de modelos (para desenvolvedores)](docs/TEMPLATE-AGENT.pt-BR.md) · [Licenças de terceiros](docs/THIRD-PARTY.pt-BR.md) · [Histórico de alterações](CHANGELOG.pt-BR.md)
 
 </details>
 

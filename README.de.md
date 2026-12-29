@@ -14,9 +14,9 @@ Nutze alle Funktionen von der Formularerstellung bis zum Export ohne Registrieru
 
 ## Was du damit machen kannst
 
-- **Gestalte nach deinen Vorstellungen.** Passe Felder, Abstände, Farben, Typografie und responsive Layouts an. Wähle aus 84 Vorlagen oder [füge eigene wiederverwendbare Vorlagen hinzu, importiere und speichere sie](docs/TEMPLATES.de.md).
-- **Binde Formulare auf deiner Website ein.** Zeige dein Formular auf einer bestehenden Seite oder als separate Formularseite an. [Installation und Einbindung](docs/INSTALL.de.md).
-- **Behalte die Kontrolle über deine Daten.** Entwürfe bleiben im Browser oder in deiner gespeicherten JSON-Datei; Antworten gehen an deinen gewählten Server oder API-Endpunkt, nicht an den Entwickler.
+- **Gestalte nach deinen Vorstellungen.** Passe Felder, Abstände, Farben, Typografie und responsive Layouts an. Wähle aus 84 Vorlagen oder [füge eigene wiederverwendbare Vorlagen hinzu, importiere und speichere sie](https://takumi-dev.github.io/portable-form-builder/site/templates/de.html).
+- **Binde Formulare auf deiner Website ein.** Zeige dein Formular auf einer bestehenden Seite oder als separate Formularseite an. [Installation und Einbindung](https://takumi-dev.github.io/portable-form-builder/site/install/de.html).
+- **Behalte die Kontrolle über deine Daten.** Antworten aus dem installierten Formular kannst du per E-Mail empfangen oder in einer MySQL-Datenbank, einer CSV-Datei oder SQLite speichern. Beim Selbsthosting behältst du die Daten auf deinem eigenen Server unter Kontrolle, sofern du ihn sicher einrichtest.
 - Bedingte Felder, Berechnungen, Bestätigung, Anhänge, Speicherung und E-Mail-Benachrichtigungen ohne Exportlimit oder erzwungenes Branding.
 - Die Sprache der Editoroberfläche und die Laufzeitsprache des Formulars werden unabhängig voneinander gewählt. Jeweils neun Sprachen stehen zur Verfügung: Englisch, Japanisch, Chinesisch (vereinfacht und traditionell), Koreanisch, Spanisch, Französisch, Deutsch und brasilianisches Portugiesisch. Das Ändern der Oberfläche übersetzt weder eigene Texte noch bestehende Vorlagen automatisch. Auch Einrichtungsassistent und E-Mail-Anleitung unterstützen alle neun Sprachen.
 
@@ -30,7 +30,7 @@ Nutze alle Funktionen von der Formularerstellung bis zum Export ohne Registrieru
 
 Prüfe vor der Annahme echter Antworten HTTPS, privaten Datenspeicher, Missbrauchsschutz und E-Mail-Zustellung in deiner eigenen Umgebung. Speichere keine Passwörter, Schlüssel oder andere sensible Daten im Editor oder in der Projekt-JSON-Datei.
 
-[Bedienungsanleitung](docs/USER-GUIDE.de.md) · [Installationsanleitung](docs/INSTALL.de.md) · [Sicherheit](SECURITY.de.md) · [E-Mail-Einstellungen und Spam-Hilfe](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=de)
+[Bedienungsanleitung](https://takumi-dev.github.io/portable-form-builder/site/guide/de.html) · [Installationsanleitung](https://takumi-dev.github.io/portable-form-builder/site/install/de.html) · [Sicherheit](https://takumi-dev.github.io/portable-form-builder/site/security/de.html) · [E-Mail-Einstellungen und Spam-Hilfe](https://takumi-dev.github.io/portable-form-builder/site/builder/mail-guide.html?ui=de)
 
 ## Nur Eingabefelder auf einer bestehenden Website anzeigen
 
@@ -48,7 +48,7 @@ Wählen Sie Vollständiges Formulardesign beibehalten, wenn auch Titel, Titelbil
 
 84 bearbeitbare Vorlagen sind enthalten, davon 80 mit Fotos. Filtere nach Branche, Zweck und Formularsprache, prüfe eine Vorschau und übernimm nur das Design oder das gesamte Formular. Vorlagen behalten ihre ursprüngliche Sprache; Texte lassen sich individuell anpassen.
 
-**[Interaktive Vorlagengalerie](https://takumi-dev.github.io/portable-form-builder/collection.html?ui=de)** · [Anleitung zu Fotos und Vorlagen](docs/TEMPLATES.de.md)
+**[Interaktive Vorlagengalerie](https://takumi-dev.github.io/portable-form-builder/collection.html?ui=de)** · [Anleitung zu Fotos und Vorlagen](https://takumi-dev.github.io/portable-form-builder/site/templates/de.html)
 
 ![Vorlagenübersicht](docs/images/templates-en.png)
 
@@ -63,15 +63,22 @@ Wählen Sie Vollständiges Formulardesign beibehalten, wenn auch Titel, Titelbil
 1. Wähle eine Vorlage und bearbeite Felder, Beschriftungen, Pflichtangaben, Breiten und Gestaltung.
 2. Prüfe die Vorschau auch auf kleinen Bildschirmgrößen. In der Vorschau werden keine echten Antworten versendet.
 3. Speichere die bearbeitbare Projektdatei auf deinem Computer und lade über Exportieren das Installations-ZIP herunter.
-4. Entpacke das ZIP und lade alle Dateien in einen neuen Ordner bei deinem Webhoster hoch. Folge der [Installationsanleitung](docs/INSTALL.de.md) und bewahre den beim Export angezeigten Einrichtungsschlüssel sicher auf.
+4. Entpacke das ZIP und lade alle Dateien in einen neuen Ordner bei deinem Webhoster hoch. Folge der [Installationsanleitung](https://takumi-dev.github.io/portable-form-builder/site/install/de.html) und bewahre den beim Export angezeigten Einrichtungsschlüssel sicher auf.
 
-[Schritt-für-Schritt-Bedienungsanleitung](docs/USER-GUIDE.de.md)
+[Schritt-für-Schritt-Bedienungsanleitung](https://takumi-dev.github.io/portable-form-builder/site/guide/de.html)
 
 ## Getestete Umgebungen
 
-Während der Entwicklung wurden installiertes Chrome, Firefox und Safari unter macOS sowie automatisiertes Chromium, Firefox und WebKit auf Desktop- und Mobilbreiten getestet. Auch PHP 8.2–8.5, Apache, nginx/PHP-FPM, CSV, SQLite, MySQL/MariaDB, HTTPS-Shared-Hosting und Einbettung in HTML, Bootstrap, Tailwind und WordPress wurden geprüft. Prüfe deine eigene Umgebung, bevor du echte Antworten entgegennimmst.
+Diese Umgebungen wurden während der Entwicklung geprüft:
 
-Bei Problemen [öffne ein Issue](https://github.com/takumi-dev/portable-form-builder/issues) mit Browser, PHP-Version und Schritten zur Reproduktion. Keine echten Antworten oder Zugangsdaten posten. Sicherheitslücken bitte gemäß [Sicherheit](SECURITY.de.md) vertraulich melden.
+- **Bildschirmgrößen und Browser:** Darstellung auf Desktop- und Mobilbreiten in Chrome, Firefox und Safari auf einem Mac; automatische Tests auch mit Chromium, Firefox und WebKit.
+- **Webhosting:** Installation auf HTTPS-Shared-Hosting sowie Tests mit PHP 8.2–8.5, Apache und nginx/PHP-FPM.
+- **Antworten speichern:** CSV-Dateien, SQLite, MySQL und MariaDB.
+- **Einbindung:** Normale HTML-Seiten, WordPress, Bootstrap und Tailwind.
+
+Prüfe die Installation und das Absenden auf deinem eigenen Webhosting, bevor du echte Antworten annimmst.
+
+Bei Problemen [öffne ein Issue](https://github.com/takumi-dev/portable-form-builder/issues) mit Browser, PHP-Version und Schritten zur Reproduktion. Keine echten Antworten oder Zugangsdaten posten. Sicherheitslücken bitte gemäß [Sicherheit](https://takumi-dev.github.io/portable-form-builder/site/security/de.html) vertraulich melden.
 
 ## Für Entwickler
 
@@ -99,7 +106,7 @@ Mit `data-mode="shadow"` kannst du das CSS der Hostseite isolieren; alternativ i
 
 ### Technische Referenzen
 
-[Laufzeitvertrag](docs/CONTRACT.de.md) · [JSON-Schema Version 1](src/schema.json) · [Regeln zur Vorlagenerstellung](docs/TEMPLATE-AGENT.de.md) · [Drittlizenzen](docs/THIRD-PARTY.de.md) · [Änderungsprotokoll](CHANGELOG.de.md)
+[Laufzeitvertrag](docs/CONTRACT.de.md) · [JSON-Schema Version 1](src/schema.json) · [Regeln zur Vorlagenerstellung (für Entwickler)](docs/TEMPLATE-AGENT.de.md) · [Drittlizenzen](docs/THIRD-PARTY.de.md) · [Änderungsprotokoll](CHANGELOG.de.md)
 
 Der eigene Projektcode steht unter der MIT-Lizenz. Drittanbieterkomponenten behalten ihre jeweiligen Lizenzen, darunter PHPMailer mit LGPL-2.1. Bei Weitergabe müssen die zutreffenden Lizenz- und Urheberrechtshinweise erhalten bleiben. [MIT](LICENSE) · [PHPMailer](vendor/mail/LICENSE)
 

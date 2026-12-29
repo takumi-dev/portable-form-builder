@@ -2,11 +2,11 @@
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync } from "node:fs";
 import { resolve, dirname, basename } from "node:path";
 import { fileURLToPath } from "node:url";
+import { headerMarkup } from "../src/standalone-demo/site-navigation.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const output = resolve(process.argv[2] || resolve(root, ".tmp/standalone-demo"));
 const languages = ["en", "ja", "zh-Hans", "zh-Hant", "ko", "es", "fr", "de", "pt-BR"];
-const names = ["English", "日本語", "简体中文", "繁體中文", "한국어", "Español", "Français", "Deutsch", "Português (Brasil)"];
 // Home, user guide, install guide, editor, contents, back to top
 const labels = [
   ["Home", "User guide", "Installation", "Open builder", "On this page", "Back to top"],
@@ -19,14 +19,13 @@ const labels = [
   ["Startseite", "Benutzerhandbuch", "Installation", "Editor öffnen", "Auf dieser Seite", "Nach oben"],
   ["Início", "Guia de uso", "Instalação", "Abrir editor", "Nesta página", "Voltar ao topo"],
 ];
-const securityLabels = ["Security & privacy", "安全対策・個人情報", "安全与隐私", "安全與隱私", "보안 및 개인정보", "Seguridad y privacidad", "Sécurité et confidentialité", "Sicherheit und Datenschutz", "Segurança e privacidade"];
-const kinds = { "USER-GUIDE": "guide", INSTALL: "install", SECURITY: "security" };
+const kinds = { "USER-GUIDE": "guide", INSTALL: "install", SECURITY: "security", TEMPLATES: "templates" };
 const project = "https://github.com/takumi-dev/portable-form-builder/blob/main/";
 const pages = "https://takumi-dev.github.io/portable-form-builder/";
 const standalone = "https://portable-form-builder.pages.dev/builder/";
 const githubSite = "https://takumi-dev.github.io/portable-form-builder/site/builder/";
 const html = s => String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
-const documentName = (kind, locale) => (kind === "guide" ? "USER-GUIDE" : kind === "security" ? "SECURITY" : "INSTALL") + (locale === "en" ? "" : "." + locale) + ".md";
+const documentName = (kind, locale) => (kind === "guide" ? "USER-GUIDE" : kind === "security" ? "SECURITY" : kind === "templates" ? "TEMPLATES" : "INSTALL") + (locale === "en" ? "" : "." + locale) + ".md";
 const manualHref = (kind, locale) => "/" + kind + "/" + locale + ".html";
 const relative = path => path.startsWith("/") ? ".." + path : path;
 const ui = (locale, search) => {
@@ -38,7 +37,9 @@ const ui = (locale, search) => {
 // Other technical Markdown stays on GitHub, where language variants remain accessible.
 function href(input, locale) {
   if (input.startsWith("#")) return input;
-  const match = /^(?:\.\.\/|docs\/)?(USER-GUIDE|INSTALL|SECURITY)(?:\.([A-Za-z-]+))?\.md(#[\w-]+)?$/.exec(input);
+  if (input === "template-example.json") return "../builder/template-example.json";
+  if (input === "../src/schema.json") return project + "src/schema.json";
+  const match = /^(?:\.\.\/|docs\/)?(USER-GUIDE|INSTALL|SECURITY|TEMPLATES)(?:\.([A-Za-z-]+))?\.md(#[\w-]+)?$/.exec(input);
   if (match) {
     const code = match[2] || "en";
     if (!languages.includes(code)) throw Error("Unknown manual locale: " + input);
@@ -53,6 +54,8 @@ function href(input, locale) {
       const lang = languages.includes(q.get("lang")) ? q.get("lang") : locale;
       return "../embed-demo.html?lang=" + lang + (q.get("frame")==="design" ? "&frame=design" : "");
     }
+    const guide = /^site\/(guide|templates|install|security)\/([A-Za-z-]+)\.html$/.exec(path);
+    if (guide && languages.includes(guide[2])) return relative(manualHref(guide[1],guide[2])) + url.hash;
     const mapped = {
       "": "/builder/index.html",
       "index.html": "/builder/index.html",
@@ -111,7 +114,7 @@ function compile(markdown, locale) {
     const line=lines[i++], s=line.trim();
     if (!s) continue;
     // The source's Markdown language bar is replaced by a semantic site navigation.
-    if (!toc.length && s.includes(" · ") && /\((?:USER-GUIDE|INSTALL|SECURITY)(?:\.[A-Za-z-]+)?\.md\)/.test(s)) continue;
+    if (!toc.length && s.includes(" · ") && /\((?:USER-GUIDE|INSTALL|SECURITY|TEMPLATES)(?:\.[A-Za-z-]+)?\.md\)/.test(s)) continue;
     const heading=/^(#{2,6})\s+(.+)$/.exec(s);
     if (heading) {
       const level=heading[1].length, id="section-"+(++anchor);
@@ -162,22 +165,20 @@ function compile(markdown, locale) {
 }
 
 function page(content,kind,locale){
-  const index=languages.indexOf(locale), [home,guide,install,editor,contents,top]=labels[index];
-  const nav=(k,label)=>`<a href="${relative(manualHref(k,locale))}"${k===kind?' aria-current="page"':""}>${html(label)}</a>`;
+  const index=languages.indexOf(locale), [,,,,contents,top]=labels[index];
   return `<!doctype html>
-<html lang="${locale}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${html(content.title)} | Portable Form Builder</title><link rel="stylesheet" href="../manual.css"></head>
-<body id="top"><header class="header"><a class="brand" href="../?lang=${locale}">Portable Form Builder</a><nav class="sections"><a href="../?lang=${locale}">${home}</a>${nav("guide",guide)}${nav("install",install)}${nav("security",securityLabels[index])}<a class="cta" href="../builder/index.html?ui=${locale}">${editor}</a></nav>
-<nav class="languages" aria-label="Language">${languages.map((code,i)=>`<a lang="${code}" hreflang="${code}" href="${relative(manualHref(kind,code))}"${code===locale?' aria-current="page"':""}>${html(names[i])}</a>`).join("")}</nav></header>
+<html lang="${locale}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${html(content.title)} | Portable Form Builder</title><link rel="stylesheet" href="../manual.css"><link rel="stylesheet" href="../site-navigation.css"><script src="../site-navigation.js" type="module"></script></head>
+<body id="top">${headerMarkup("../",kind,locale)}
 <main><h1>${html(content.title)}</h1><div class="layout"><aside><nav aria-label="${html(contents)}"><h2>${html(contents)}</h2><ol>${content.toc.map(({id,text})=>`<li><a href="#${id}">${inline(text,locale)}</a></li>`).join("")}</ol></nav></aside><article>${content.body}<div class="end"><a href="#top">${html(top)} ↑</a></div></article></div></main>
 <footer><a href="../?lang=${locale}">Portable Form Builder</a> · <a href="https://github.com/takumi-dev/portable-form-builder">GitHub</a></footer></body></html>`;
 }
 
 const css = `
-:root{color-scheme:light;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans",sans-serif;background:#f7f7f2;color:#223b34;scroll-behavior:smooth}
-*{box-sizing:border-box}body{margin:0}a{color:#275846;text-underline-offset:.22em;overflow-wrap:anywhere}a:focus-visible,summary:focus-visible{outline:3px solid #b56c2e;outline-offset:4px}.header,main,footer{max-width:1160px;margin:auto;padding:24px clamp(18px,4vw,50px)}.header{display:flex;align-items:center;flex-wrap:wrap;gap:18px;border-bottom:1px solid #d5ded4}.brand{font-size:21px;font-weight:750;text-decoration:none;white-space:nowrap}.sections,.languages{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.sections{margin-left:auto}.languages{flex-basis:100%;font-size:14px;gap:9px 16px}.sections a,.languages a{text-decoration:none;padding:5px 0}.sections [aria-current],.languages [aria-current]{font-weight:700;border-bottom:2px solid #416b5c}.sections .cta{padding:10px 15px;border-radius:8px;background:#416b5c;color:white;font-weight:650}.layout{display:grid;grid-template-columns:minmax(180px,230px) minmax(0,1fr);align-items:start;gap:32px}.layout aside{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;border-left:2px solid #cad9ce;padding:0 15px 12px;font-size:14px}.layout aside h2{font-size:16px;margin:10px 0}.layout aside ol{list-style:none;padding:0;margin:0}.layout aside li{margin:0 0 9px}.layout aside a{text-decoration:none}.layout aside a:hover{text-decoration:underline}article{min-width:0;background:white;border:1px solid #d5ded4;border-radius:12px;padding:clamp(18px,4vw,40px);line-height:1.8;font-size:16px;overflow-wrap:anywhere}h1{font-size:clamp(31px,5vw,52px);line-height:1.24;margin:20px 0 28px;letter-spacing:-.025em}article h2{font-size:clamp(22px,3vw,30px);line-height:1.35;margin:2em 0 .7em;padding-bottom:10px;border-bottom:1px solid #d5ded4;scroll-margin-top:16px}article h3{font-size:20px;margin:1.5em 0 .5em}article p{margin:1em 0}article li{margin:.45em 0}article li .check{font-size:1.1em}figure{margin:24px 0}figure img{display:block;width:auto;max-width:100%;height:auto;margin:auto;border-radius:8px;border:1px solid #d5ded4;}figure img[src*="mobile-"]{max-width:min(100%,390px)}.table-wrap{overflow-x:auto;margin:20px 0}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:10px 12px;border:1px solid #d5ded4;vertical-align:top}th{background:#e7eee4}code{background:#edf2eb;border-radius:3px;padding:.1em .25em;font-size:.92em}pre{background:#edf2eb;padding:18px;white-space:pre;overflow-x:auto;border-radius:8px}pre code{padding:0;overflow-wrap:normal}details{border:1px solid #d5ded4;border-radius:8px;padding:14px}summary{cursor:pointer;font-weight:650}blockquote{border-left:4px solid #416b5c;padding:6px 16px;background:#edf2eb;margin:18px 0}.end{border-top:1px solid #d5ded4;margin-top:28px;padding-top:16px}footer{border-top:1px solid #d5ded4;margin-top:24px;font-size:14px}@media(max-width:800px){.layout{grid-template-columns:1fr;gap:20px}.layout aside{position:static;max-height:none}.sections{margin-left:0}.header{gap:12px}article{font-size:16px}h1{margin-top:8px}}@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+:root{color-scheme:light;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#f5f7fb;color:#161922;scroll-behavior:smooth}
+*{box-sizing:border-box}body{margin:0}a{color:#1244fa;text-underline-offset:.22em;overflow-wrap:anywhere}a:focus-visible,summary:focus-visible{outline:3px solid #1244fa;outline-offset:4px}main,footer{max-width:1160px;margin:auto;padding:24px clamp(18px,4vw,50px)}.layout{display:grid;grid-template-columns:minmax(180px,230px) minmax(0,1fr);align-items:start;gap:32px}.layout aside{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;border-left:2px solid #c8d7ff;padding:0 15px 12px;font-size:14px}.layout aside h2{font-size:16px;margin:10px 0}.layout aside ol{list-style:none;padding:0;margin:0}.layout aside li{margin:0 0 9px}.layout aside a{text-decoration:none}.layout aside a:hover{text-decoration:underline}article{min-width:0;background:white;border:1px solid #dee2ea;border-radius:12px;padding:clamp(18px,4vw,40px);line-height:1.8;font-size:16px;overflow-wrap:anywhere}h1{font-size:clamp(28px,4vw,40px);line-height:1.24;margin:20px 0 28px;letter-spacing:-.025em}article h2{font-size:clamp(21px,3vw,26px);line-height:1.35;margin:2em 0 .7em;padding-bottom:10px;border-bottom:1px solid #dee2ea;scroll-margin-top:16px}article h3{font-size:20px;margin:1.5em 0 .5em}article p{margin:1em 0}article li{margin:.45em 0}article li .check{font-size:1.1em}figure{margin:24px 0}figure img{display:block;width:auto;max-width:100%;height:auto;margin:auto;border-radius:8px;border:1px solid #dee2ea;}figure img[src*="mobile-"]{max-width:min(100%,390px)}.table-wrap{overflow-x:auto;margin:20px 0}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:10px 12px;border:1px solid #dee2ea;vertical-align:top}th{background:#edf3ff}code{background:#f0f4ff;border-radius:3px;padding:.1em .25em;font-size:.92em}pre{background:#f0f4ff;padding:18px;white-space:pre;overflow-x:auto;border-radius:8px}pre code{padding:0;overflow-wrap:normal}details{border:1px solid #dee2ea;border-radius:8px;padding:14px}summary{cursor:pointer;font-weight:650}blockquote{border-left:4px solid #1244fa;padding:6px 16px;background:#f0f4ff;margin:18px 0}.end{border-top:1px solid #dee2ea;margin-top:28px;padding-top:16px}footer{border-top:1px solid #dee2ea;margin-top:24px;font-size:14px}@media(max-width:800px){.layout{grid-template-columns:1fr;gap:20px}.layout aside{position:static;max-height:none}article{font-size:16px}h1{margin-top:8px}}@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
 `;
 const jobs=[];
-for(const locale of languages)for(const kind of ["guide","install","security"]){
+for(const locale of languages)for(const kind of ["guide","install","security","templates"]){
   const file=kind==="security" ? resolve(root,documentName(kind,locale)) : resolve(root,"docs",documentName(kind,locale));
   const content=compile(readFileSync(file,"utf8"),locale);
   jobs.push({name:manualHref(kind,locale),html:page(content,kind,locale)});

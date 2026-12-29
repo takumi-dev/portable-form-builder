@@ -161,7 +161,7 @@ JSON 檔案是表單欄位、設計、設定的集合，是可編輯的專案，
 - [ ] 已設定防垃圾寄送措施，並向訪客說明個人資訊的使用目的和管理方式。
 - [ ] 可編輯 JSON 與安裝金鑰已安全儲存。
 
-無法收到郵件時請參閱[郵件設定與防垃圾郵件指南](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=zh-Hant)。
+無法收到郵件時請參閱[郵件設定與防垃圾郵件指南](https://takumi-dev.github.io/portable-form-builder/site/builder/mail-guide.html?ui=zh-Hant)。
 
 回覆儲存位置、郵件認證和伺服器設定因服務商而異。即使線上展示的預覽正常，也一定要在自己的實際部署環境進行確認。
 

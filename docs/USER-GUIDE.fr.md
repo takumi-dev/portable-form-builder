@@ -161,7 +161,7 @@ Choisissez Conserver le design complet si vous souhaitez également le titre, la
 - [ ] La protection contre les envois indésirables est configurée et les visiteurs comprennent l’usage de leurs données personnelles.
 - [ ] Vous avez conservé votre JSON modifiable et la clé de configuration en lieu sûr.
 
-Si un message n’arrive pas, suivez le [guide de configuration et de diagnostic e-mail](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=fr).
+Si un message n’arrive pas, suivez le [guide de configuration et de diagnostic e-mail](https://takumi-dev.github.io/portable-form-builder/site/builder/mail-guide.html?ui=fr).
 
 Chaque hébergeur possède ses propres réglages de stockage, d’authentification des e-mails et de serveur. Un aperçu réussi ne prouve pas que le formulaire en ligne est prêt à recevoir des réponses.
 

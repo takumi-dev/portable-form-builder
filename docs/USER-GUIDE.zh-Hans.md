@@ -161,7 +161,7 @@ JSON 文件是表单字段、设计、配置的集合，是可编辑的项目，
 - [ ] 已配置防垃圾发送措施，并向访客说明个人信息的使用目的和管理方式。
 - [ ] 可编辑 JSON 与安装密钥已安全保存。
 
-无法收到邮件时请参阅[邮件设置与防垃圾邮件指南](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=zh-Hans)。
+无法收到邮件时请参阅[邮件设置与防垃圾邮件指南](https://takumi-dev.github.io/portable-form-builder/site/builder/mail-guide.html?ui=zh-Hans)。
 
 回答保存位置、邮件认证和服务器设置因服务商而异。即使在线演示的预览正常，也一定要在自己的实际部署环境进行确认。
 

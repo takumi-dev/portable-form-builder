@@ -76,7 +76,7 @@ Suivez les instructions du fournisseur : SMTP sur le port 587 avec STARTTLS ou 4
 
 Envoyez un test à l’administrateur, puis vérifiez votre boîte de réception. Ce bouton envoie un seul message de test fixe à votre adresse administrateur, sans déclencher de réponse automatique. Si le message n’arrive pas, vérifiez aussi le dossier des indésirables.
 
-**[Guide de configuration des e-mails et de prévention du classement en spam](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=fr)**
+**[Guide de configuration des e-mails et de prévention du classement en spam](https://takumi-dev.github.io/portable-form-builder/site/builder/mail-guide.html?ui=fr)**
 
 ![Aide si les messages n’arrivent pas](images/mail-help-en.png)
 
@@ -133,7 +133,7 @@ Choisissez Conserver le design complet si vous souhaitez également le titre, la
 | --- | --- |
 | La page ne s’ouvre pas | URL, emplacement des fichiers, PHP et HTTPS. |
 | La configuration est bloquée | Clé de configuration, version PHP, emplacement de stockage. |
-| Les e-mails n’arrivent pas | Adresse, dossier indésirable, [guide e-mail et anti-spam](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=fr). |
+| Les e-mails n’arrivent pas | Adresse, dossier indésirable, [guide e-mail et anti-spam](https://takumi-dev.github.io/portable-form-builder/site/builder/mail-guide.html?ui=fr). |
 | L’envoi échoue | HTTPS, période d’ouverture, champs obligatoires, Turnstile et taille des fichiers. |
 
 Consultez aussi [la sécurité et la protection des réponses](../SECURITY.fr.md) et le [manuel d’utilisation](USER-GUIDE.fr.md).

@@ -14,9 +14,9 @@
 
 ## 할 수 있는 일
 
-- **자유롭게 디자인하세요.** 질문, 배치, 간격, 색상, 글꼴 및 모바일 화면을 조정합니다. 84개 디자인을 이용하거나 [나만의 템플릿을 추가·가져오기·저장](docs/TEMPLATES.ko.md)하여 재사용할 수 있습니다.
-- **기존 홈페이지에서 사용하세요.** 만든 양식의 파일을 내려받아 자신의 사이트에 업로드하거나 기존 페이지 안에 삽입할 수 있습니다. 기존 홈페이지를 덮어쓰지 않습니다. [양식 제작 및 설치 안내](docs/INSTALL.ko.md).
-- **데이터를 직접 관리하세요.** 디자인은 브라우저 또는 저장한 편집 파일에 남으며, 응답은 자신이 선택한 서버로 전송됩니다. 개발자의 서버로 전송되지 않습니다.
+- **자유롭게 디자인하세요.** 질문, 배치, 간격, 색상, 글꼴 및 모바일 화면을 조정합니다. 84개 디자인을 이용하거나 [나만의 템플릿을 추가·가져오기·저장](https://takumi-dev.github.io/portable-form-builder/site/templates/ko.html)하여 재사용할 수 있습니다.
+- **기존 홈페이지에서 사용하세요.** 만든 양식의 파일을 내려받아 자신의 사이트에 업로드하거나 기존 페이지 안에 삽입할 수 있습니다. 기존 홈페이지를 덮어쓰지 않습니다. [양식 제작 및 설치 안내](https://takumi-dev.github.io/portable-form-builder/site/install/ko.html).
+- **데이터를 직접 관리하세요.** 설치한 양식의 응답을 메일로 받거나 MySQL 데이터베이스, CSV 파일, SQLite에 저장할 수 있습니다. 직접 관리하는 서버에 설치하는 방식이므로 보안 설정을 올바르게 적용해 데이터를 관리할 수 있습니다.
 - 응답에 따라 나타나는 질문, 자동 계산, 확인 화면, 첨부 파일 및 메일 알림을 지원하며 내보내기 횟수에 제한이 없습니다.
 - 편집 화면과 양식 안내문의 언어는 별도로 선택합니다. 영어, 일본어, 중국어(간체·번체), 한국어, 스페인어, 프랑스어, 독일어, 브라질 포르투갈어의 9개 언어를 지원합니다. 언어를 바꿔도 사용자가 작성한 질문이나 기존 템플릿 문구가 자동으로 번역되지 않습니다.
 
@@ -28,7 +28,7 @@
 | --- | --- | --- |
 | ![모바일 미리보기](docs/images/mobile-en.png) | ![ZIP 내보내기](docs/images/export-en.png) | ![서버 초기 설정 화면](docs/images/setup-en.png) |
 
-[편집기 사용 설명서](docs/USER-GUIDE.ko.md) · [제작부터 설치까지 단계별 안내](docs/INSTALL.ko.md) · [메일 설정 및 스팸 방지 가이드](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=ko)
+[편집기 사용 설명서](https://takumi-dev.github.io/portable-form-builder/site/guide/ko.html) · [제작부터 설치까지 단계별 안내](https://takumi-dev.github.io/portable-form-builder/site/install/ko.html) · [보안 및 개인정보](https://takumi-dev.github.io/portable-form-builder/site/security/ko.html) · [메일 설정 및 스팸 방지 가이드](https://takumi-dev.github.io/portable-form-builder/site/builder/mail-guide.html?ui=ko)
 
 ## 기존 홈페이지에 입력 항목만 표시하기
 
@@ -46,7 +46,7 @@
 
 편집 가능한 기본 템플릿 84개 중 80개는 사진을 포함합니다. 업종, 용도, 양식 언어로 검색하고 미리 본 후 디자인만 적용하거나 양식 전체를 바꿀 수 있습니다. 템플릿은 원래 언어로 제공되지만 필요한 문구를 직접 수정할 수 있습니다.
 
-**[인터랙티브 템플릿 갤러리](https://takumi-dev.github.io/portable-form-builder/collection.html?ui=ko)** · [사진 및 템플릿 편집 안내](docs/TEMPLATES.ko.md)
+**[인터랙티브 템플릿 갤러리](https://takumi-dev.github.io/portable-form-builder/collection.html?ui=ko)** · [사진 및 템플릿 편집 안내](https://takumi-dev.github.io/portable-form-builder/site/templates/ko.html)
 
 ![템플릿 탐색기](docs/images/templates-en.png)
 
@@ -62,9 +62,22 @@
 4. 브라우저에서 `setup.php`를 열고 키를 입력한 후 응답 저장 위치를 선택하세요. 필요한 경우 알림 메일을 설정하고 Turnstile로 원치 않는 제출을 줄일 수 있습니다.
 5. 가상의 응답을 제출하여 실제 동작을 확인하고 문제가 없다면 현재 양식의 URL을 안내합니다.
 
-[스크린샷이 포함된 설치 안내](docs/INSTALL.ko.md)에서 호스팅, 메일, 스팸 대책 및 Turnstile 설정을 단계별로 확인하세요.
+[스크린샷이 포함된 설치 안내](https://takumi-dev.github.io/portable-form-builder/site/install/ko.html)에서 호스팅, 메일, 스팸 대책 및 Turnstile 설정을 단계별로 확인하세요.
 
-실제 응답을 접수하기 전에는 HTTPS, 웹에서 직접 열 수 없는 데이터 저장 위치, 원치 않는 제출 방지 및 메일 수신을 직접 확인하세요. [보안 안내](SECURITY.ko.md).
+실제 응답을 접수하기 전에는 HTTPS, 웹에서 직접 열 수 없는 데이터 저장 위치, 원치 않는 제출 방지 및 메일 수신을 직접 확인하세요. [보안 안내](https://takumi-dev.github.io/portable-form-builder/site/security/ko.html).
+
+## 동작 확인 환경
+
+개발 과정에서 다음 환경을 확인했습니다.
+
+- **화면 크기와 브라우저:** Mac의 Chrome, Firefox, Safari에서 데스크톱과 스마트폰 화면 너비를 확인했습니다. 자동화 테스트에는 Chromium, Firefox, WebKit도 사용했습니다.
+- **웹 호스팅:** HTTPS 공유 호스팅에 설치했으며 PHP 8.2–8.5, Apache, nginx/PHP-FPM 환경에서도 테스트했습니다.
+- **응답 저장:** CSV 파일, SQLite, MySQL 및 MariaDB 데이터베이스를 확인했습니다.
+- **기존 홈페이지 삽입:** 일반 HTML, WordPress, Bootstrap, Tailwind를 사용한 페이지에서 확인했습니다.
+
+실제 응답을 접수하기 전에 자신의 홈페이지에 양식을 설치하고 제출과 메일 수신을 확인하세요.
+
+문제가 있다면 브라우저, PHP 버전, 재현 절차를 [Issue](https://github.com/takumi-dev/portable-form-builder/issues)에 알려주세요. 실제 응답이나 인증 정보를 첨부하지 마세요. 보안 취약점은 [보안 안내](https://takumi-dev.github.io/portable-form-builder/site/security/ko.html)에 따라 비공개로 신고해 주세요.
 
 ## 개발자용
 
@@ -88,13 +101,7 @@ npm run build
 
 기존 사이트 CSS와 격리하려면 `data-mode="shadow"` 또는 iframe을 사용하고, 스타일 상속이나 PHP include 방식도 선택할 수 있습니다. 정적 API 모드는 multipart/form-data를 전송합니다. 검증, 악용 방지, 요청 제한, 데이터 저장 및 알림은 수신 엔드포인트에서 담당해야 합니다. API 키를 URL, 편집기 또는 프로젝트 JSON에 넣지 마세요.
 
-[런타임 및 데이터 규약](docs/CONTRACT.ko.md) · [버전 1 JSON 스키마](src/schema.json) · [템플릿 작성 규칙](docs/TEMPLATE-AGENT.ko.md) · [변경 기록](CHANGELOG.ko.md)
-
-### 동작 확인 환경
-
-개발 과정에서 macOS의 실제 Chrome, Firefox, Safari와 자동화된 Chromium, Firefox, WebKit의 데스크톱 및 모바일 화면을 테스트했습니다. PHP 8.2–8.5, Apache, nginx/PHP-FPM, CSV, SQLite, MySQL/MariaDB, HTTPS 공유 호스팅, HTML, Bootstrap, Tailwind 및 WordPress 삽입도 검증했습니다. 실제 응답을 받기 전에 자신의 환경을 확인하세요.
-
-문제가 있다면 브라우저, PHP 버전, 재현 절차를 [Issue](https://github.com/takumi-dev/portable-form-builder/issues)에 알려주세요. 실제 응답이나 인증 정보를 첨부하지 마세요. 보안 취약점은 [보안 안내](SECURITY.ko.md)에 따라 비공개로 신고해 주세요.
+[런타임 및 데이터 규약](docs/CONTRACT.ko.md) · [버전 1 JSON 스키마](src/schema.json) · [템플릿 작성 규칙 (개발자용)](docs/TEMPLATE-AGENT.ko.md) · [변경 기록](CHANGELOG.ko.md)
 
 </details>
 

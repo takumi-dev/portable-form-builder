@@ -84,7 +84,7 @@ Para SMTP, sigue las instrucciones del proveedor y elige el puerto 587 con START
 
 Pulsa la opción para enviar un correo de prueba al administrador y comprueba tu buzón. Este botón envía solamente un mensaje de prueba al administrador. Si no llega, revisa también la carpeta de spam.
 
-**[Guía de correo y cómo evitar que llegue a spam](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=es)**
+**[Guía de correo y cómo evitar que llegue a spam](https://takumi-dev.github.io/portable-form-builder/site/builder/mail-guide.html?ui=es)**
 
 ![Comprobaciones si un mensaje no llega](images/mail-help-en.png)
 
@@ -141,7 +141,7 @@ Elige Conservar el diseño completo si también quieres el título, la portada y
 | --- | --- |
 | No abre la página del formulario | La URL, el destino de subida y los ajustes PHP y HTTPS. |
 | La configuración inicial no avanza | La clave de configuración, la versión de PHP y el lugar de almacenamiento. |
-| El correo no llega | La dirección de destino, la carpeta de spam y la [guía de correo y cómo evitar que llegue a spam](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=es). |
+| El correo no llega | La dirección de destino, la carpeta de spam y la [guía de correo y cómo evitar que llegue a spam](https://takumi-dev.github.io/portable-form-builder/site/builder/mail-guide.html?ui=es). |
 | No se puede enviar una respuesta | HTTPS, fechas de apertura, campos obligatorios, Turnstile y tamaño de adjuntos. |
 
 Para conocer las medidas de seguridad y el tratamiento de respuestas y datos personales, consulta [Límites de seguridad](../SECURITY.es.md).

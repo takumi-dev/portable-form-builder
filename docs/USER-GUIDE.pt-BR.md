@@ -161,7 +161,7 @@ Escolha Manter o design completo se desejar mostrar também o título, a capa e 
 - [ ] A proteção contra spam está configurada, e os visitantes sabem como suas informações pessoais serão utilizadas.
 - [ ] O JSON editável e a chave de configuração estão guardados com segurança.
 
-Se os e-mails não chegarem, siga o [guia de configuração de e-mail e prevenção de spam](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=pt-BR).
+Se os e-mails não chegarem, siga o [guia de configuração de e-mail e prevenção de spam](https://takumi-dev.github.io/portable-form-builder/site/builder/mail-guide.html?ui=pt-BR).
 
 Cada hospedagem tem configurações próprias de armazenamento, autenticação de e-mail e servidor. Uma prévia bem-sucedida não comprova que o formulário instalado está pronto para receber respostas.
 

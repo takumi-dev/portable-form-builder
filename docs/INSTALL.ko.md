@@ -84,7 +84,7 @@ SMTP는 공급자의 설명에 맞게 포트 587 STARTTLS 또는 포트 465 암�
 
 관리자에게 시험 메일을 보내는 버튼을 누르고 자신의 받은편지함을 확인하세요. 이 버튼은 관리자에게 확인용 시험 메일을 한 통만 보냅니다. 메일이 오지 않으면 스팸함도 확인하세요.
 
-**[메일 설정 및 스팸 방지 가이드](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=ko)**
+**[메일 설정 및 스팸 방지 가이드](https://takumi-dev.github.io/portable-form-builder/site/builder/mail-guide.html?ui=ko)**
 
 ![메일이 오지 않을 때의 확인 화면](images/mail-help-en.png)
 
@@ -141,7 +141,7 @@ Cloudflare Turnstile은 자동 프로그램의 대량 제출 및 스팸성 문�
 | --- | --- |
 | 양식 페이지를 열 수 없음 | URL, 업로드할 폴더 위치, PHP와 HTTPS 설정 |
 | 초기 설정이 진행되지 않음 | 초기 설정 키와 PHP 버전, 저장 장소 |
-| 메일이 도착하지 않음 | 수신 주소, 스팸함, [메일 설정 및 스팸 방지 안내](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=ko) |
+| 메일이 도착하지 않음 | 수신 주소, 스팸함, [메일 설정 및 스팸 방지 안내](https://takumi-dev.github.io/portable-form-builder/site/builder/mail-guide.html?ui=ko) |
 | 응답을 제출할 수 없음 | HTTPS, 접수 기간, 필수 필드, Turnstile, 첨부 파일 크기 |
 
 보안 대책 및 응답·개인정보 취급 방법은 [보안 안내](../SECURITY.ko.md)를 참고하세요.

@@ -161,7 +161,7 @@ Choose Keep the full form design if you also want the title, cover and frame. Th
 - [ ] Spam protection is configured and visitors understand how their personal information will be used.
 - [ ] Your editable JSON and setup key have been stored safely.
 
-If email does not arrive, follow the [email setup and delivery troubleshooting guide](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=en).
+If email does not arrive, follow the [email setup and delivery troubleshooting guide](https://takumi-dev.github.io/portable-form-builder/site/builder/mail-guide.html?ui=en).
 
 Every host has different storage, mail authentication and server settings. A successful preview is not proof that your deployed form is ready to accept submissions.
 

@@ -161,7 +161,7 @@ Wählen Sie Vollständiges Formulardesign beibehalten, wenn auch Titel, Titelbil
 - [ ] Der Schutz vor Spam ist eingerichtet und Besucher wissen, wie ihre personenbezogenen Daten verwendet werden.
 - [ ] Die bearbeitbare JSON-Datei und der Einrichtungsschlüssel sind sicher gespeichert.
 
-Kommt keine E-Mail an, folge der [Anleitung zu Mail-Einrichtung und Zustellproblemen](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=de).
+Kommt keine E-Mail an, folge der [Anleitung zu Mail-Einrichtung und Zustellproblemen](https://takumi-dev.github.io/portable-form-builder/site/builder/mail-guide.html?ui=de).
 
 Jeder Webhoster hat unterschiedliche Speicher-, Mailauthentifizierungs- und Servereinstellungen. Eine erfolgreiche Vorschau beweist nicht, dass das bereitgestellte Formular echte Antworten entgegennehmen kann.
 

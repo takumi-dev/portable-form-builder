@@ -2,27 +2,43 @@
 
 English · [日本語](TEMPLATES.ja.md) · [简体中文](TEMPLATES.zh-Hans.md) · [繁體中文](TEMPLATES.zh-Hant.md) · [한국어](TEMPLATES.ko.md) · [Español](TEMPLATES.es.md) · [Français](TEMPLATES.fr.md) · [Deutsch](TEMPLATES.de.md) · [Português (Brasil)](TEMPLATES.pt-BR.md)
 
-[Example JSON](template-example.json) · [Authoring brief](TEMPLATE-AGENT.md) · [JSON Schema](../src/schema.json)
+Choose a starting point from 84 ready-made forms. You can change any question or design and save your own version for next time. No programming or account is needed.
 
-Save a form in **My templates** when you want to reuse it for multiple events. No programming or server upload is required. Open the actual builder's `index.html`. Saving is disabled in the gallery tour. Select English in the language selector in the editor header if needed. Editor UI and form language are independent. Standard controls and status messages follow the selected form language; user-authored wording remains unchanged. The built-in template catalog contains Japanese and English form content. For other languages, use a custom template or translate the form text yourself.
+**[Open the form builder](https://takumi-dev.github.io/portable-form-builder/site/builder/index.html?ui=en)** · [Browse the photo gallery](https://takumi-dev.github.io/portable-form-builder/site/builder/collection.html?ui=en)
 
-## Choose a design with photos
+Use the editor language selector to choose English. The editor and the form language are set separately: the controls and standard messages follow the form language, but the wording of the built-in Japanese and English templates is not translated automatically. The gallery is for trying designs; use the actual builder to save one.
 
-1. Open `dist/collection.html` and choose the four featured examples (hair salon, ryokan, cake shop or concert), or select from all 80 photo designs using the dropdown. Try entering sample answers or switching to **Phone width**. Nothing is saved or sent externally.
-2. **Open in builder** loads a preview. Choose **My fields** to retain your existing content. The current form is changed only when you apply the design.
-3. To change only the image, select the photo in the editor and open **Cover → Choose a photo** in the right pane. Leave **Use the suggested layout** unchecked to keep the current layout. Upload a local JPEG, PNG or WebP (up to 1 MB) via the background image control.
-4. Try round or side-by-side arrangements under **Layout → Composition**. Horizontal and vertical cover positions range from 0 (left/top) through 50 (center) to 100 (right/bottom). Only overflowing image directions affect cropping. Edit headings in the heading pane. Check contrast over dark photos.
-5. Photos are saved in editable JSON. Keep the exported `cover.webp` alongside the CSS when uploading the ZIP. Replace illustrative images with accurate, properly licensed imagery for real businesses, facilities or products.
+## 1. Choose and edit a template
 
-## Make your own template
+![Template chooser with industry, purpose and language filters](images/templates-en.png)
 
 1. Open **Templates** and choose industry and purpose. Beauty & wellness and booking, for example, show hair salon, nail and esthetics templates. The form-language filter lets you focus on the desired language.
 2. Select a card and try normal and phone widths. Choose **My fields → Apply design** to keep your existing content. To load the entire project, save your current design as JSON first and choose **Replace form**.
 3. Edit headings, questions, required fields and choices. Review dates, prices, review and success screens and auto-reply messages. The booking examples collect date requests; they do not reserve slots or take payment.
-4. Choose **Templates → Add template → Current form**. Name the snapshot, select industry and purpose, and choose **Save to My templates**. Your actual form title stays unchanged.
-5. Use **My templates** to reuse it. Later edits to your working form do not change the saved snapshot. Save revisions under a new name and remove the older snapshot only after checking the revision.
 
-## Ask an AI to create a template
+![Editing a template in the form builder](images/editor-en.png)
+
+![Check the form at phone width](images/mobile-en.png)
+
+## 2. Choose a design with photos
+
+1. Open [the photo gallery](https://takumi-dev.github.io/portable-form-builder/site/builder/collection.html?ui=en) and choose the four featured examples (hair salon, ryokan, cake shop or concert), or select from all 80 photo designs using the dropdown. Try entering sample answers or switching to **Phone width**. Nothing is saved or sent externally.
+2. **Open in builder** loads a preview. Choose **My fields** to retain your existing content. The current form is changed only when you apply the design.
+
+![Business sales enquiry example](images/template-1-en.png)
+
+![Conference registration example](images/template-2-en.png)
+
+1. To change only the image, select the photo in the editor and open **Cover → Choose a photo** in the right pane. Leave **Use the suggested layout** unchecked to keep the current layout. Upload a local JPEG, PNG or WebP (up to 1 MB) via the background image control.
+2. Try round or side-by-side arrangements under **Layout → Composition**. Horizontal and vertical cover positions range from 0 (left/top) through 50 (center) to 100 (right/bottom). Only overflowing image directions affect cropping. Edit headings in the heading pane. Check contrast over dark photos.
+3. Photos are saved in editable JSON. Keep the exported `cover.webp` alongside the CSS when uploading the ZIP. Replace illustrative images with accurate, properly licensed imagery for real businesses, facilities or products.
+
+## 3. Save your own reusable template
+
+1. Choose **Templates → Add template → Current form**. Name the snapshot, select industry and purpose, and choose **Save to My templates**. Your actual form title stays unchanged.
+2. Use **My templates** to reuse it. Later edits to your working form do not change the saved snapshot. Save revisions under a new name and remove the older snapshot only after checking the revision.
+
+## 4. Ask an AI to create a template
 
 1. Choose **Templates → Add template → Copy agent brief**, paste it into a chat or attach `template-agent.md` downloaded via **Save agent brief** (the file uses the selected editor language, with `template-agent-<code>.md` for non-English locales). It contains the specification, example and validation instructions. The builder never sends information to an AI automatically.
 2. Include a request like the following, adapted to your industry. Do not include client data or mail passwords.
@@ -33,7 +49,7 @@ Save a form in **My templates** when you want to reuse it for multiple events. N
 4. Check the heading and field count and assign your preferred management name, industry and purpose before saving. This does not change the form you are currently editing.
 5. Open its card and try input, required-field validation, conditional paths, calculations and phone width. After applying it, preview the review and success screens. Verify acceptance and notifications separately in an isolated test environment before actual use.
 
-## Transfer, share and delete
+## 5. Transfer, share and delete
 
 - Saved snapshots are stored for the current browser and origin. A different browser, device or URL might not show them. Private browsing and clearing browser data may remove them.
 - Back up each snapshot via **My templates → card → Save JSON**. Use **Import JSON** on another device and select the industry and purpose again.
@@ -48,7 +64,14 @@ Save a form in **My templates** when you want to reuse it for multiple events. N
 | Cannot save | Check browser storage permission and space. First back up existing templates as JSON, then reduce large images. |
 | Template missing | Clear filters and check that you are using the same browser and URL as when it was saved. |
 
-## Contributors
+[Get started with the builder](USER-GUIDE.md) · [Installation guide](INSTALL.md)
+
+## Developer reference
+
+<details>
+<summary>View the technical specification and source-code instructions</summary>
+
+[Example JSON](template-example.json) · [Authoring brief](TEMPLATE-AGENT.md) · [JSON Schema](../src/schema.json)
 
 Users do not need to edit source files to add a template. For repository validation with dev dependencies installed, run this from the project root:
 
@@ -74,3 +97,5 @@ Run `npm test`, `npm run test:dom` and `npm run browser:templates`. Check deskto
 ### Adding a bundled cover
 
 Place a metadata-free WebP in `src/photography/`. Map the exact built-in project name in `src/photography.json` to a unique file stem and composition. Keep this stem stable for preview links. Use a square photo for round, jacket, folio or archway, a wide crop for panorama or spotlight, and a portrait for side. Optional color and type overrides live in `src/collection.ts`. Update the catalog counts and tests when adding new images. The build embeds local files for offline editing. The runtime ZIP uses only the selected cover.
+
+</details>

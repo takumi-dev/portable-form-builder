@@ -161,7 +161,7 @@ JSON 파일은 양식의 질문, 디자인과 설정을 담습니다. 다시 편
 - [ ] 스팸 방지 설정을 완료했고 방문자가 개인정보의 사용 목적을 알 수 있습니다.
 - [ ] 편집용 JSON과 초기 설정 키를 안전하게 보관했습니다.
 
-메일이 수신되지 않는 경우 [메일 설정 및 스팸 방지 안내](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=ko)를 따라 확인하세요.
+메일이 수신되지 않는 경우 [메일 설정 및 스팸 방지 안내](https://takumi-dev.github.io/portable-form-builder/site/builder/mail-guide.html?ui=ko)를 따라 확인하세요.
 
 호스팅마다 저장소, 메일 인증 및 서버 설정이 다릅니다. 미리보기에 성공한다고 해서 배포한 양식이 실제로 응답을 받을 준비가 끝난 것은 아닙니다.
 

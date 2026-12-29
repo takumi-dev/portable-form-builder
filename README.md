@@ -16,16 +16,16 @@ Use every feature, from designing a form to exporting it, without creating an ac
 
 ## What you can do
 
-- **Make it your own.** Fine-tune field placement, typography, colors and responsive layouts. Start with 84 templates or [create, import and save your own reusable templates](docs/TEMPLATES.md).
-- **Use it on an existing website.** Export HTML, CSS and JavaScript with scoped styles, Shadow DOM, an iframe or a PHP include. [Embedding instructions](docs/INSTALL.md).
-- **Keep control of your data.** Form designs stay in your browser or your saved JSON; responses go to the server or API endpoint you choose, not to Portable Form Builder’s developer.
+- **Make it your own.** Fine-tune field placement, typography, colors and responsive layouts. Start with 84 templates or [create, import and save your own reusable templates](https://takumi-dev.github.io/portable-form-builder/site/templates/en.html).
+- **Use it on an existing website.** Export HTML, CSS and JavaScript with scoped styles, Shadow DOM, an iframe or a PHP include. [Embedding instructions](https://takumi-dev.github.io/portable-form-builder/site/install/en.html).
+- **Keep control of your data.** Responses from an installed form can be delivered by email or stored in a MySQL database, a CSV file or SQLite. Self-hosting lets you manage the data on your own server, provided it is configured securely.
 - **Build complete forms.** Confirmation screens, conditional fields, calculations, attachments, data storage and email notifications are available, with no export quota or mandatory branding.
 
 Test your own HTTPS, private storage, anti-abuse and email settings before accepting real responses.
 
-[Illustrated user guide](docs/USER-GUIDE.md) · [Setup](docs/INSTALL.md) · [Security and privacy](SECURITY.md)
+[Illustrated user guide](https://takumi-dev.github.io/portable-form-builder/site/guide/en.html) · [Setup](https://takumi-dev.github.io/portable-form-builder/site/install/en.html) · [Security and privacy](https://takumi-dev.github.io/portable-form-builder/site/security/en.html)
 
-[Email setup and spam prevention](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=en)
+[Email setup and spam prevention](https://takumi-dev.github.io/portable-form-builder/site/builder/mail-guide.html?ui=en)
 
 The editor and built-in form controls support English, Japanese, Simplified Chinese, Traditional Chinese, Korean, Spanish, French, German and Brazilian Portuguese. Choose the editor language directly in the header and the form language separately in Settings. Existing template text and custom labels retain their original language; installation and mail setup guides are also available in all nine languages.
 
@@ -61,11 +61,11 @@ Choose Keep the full form design if you also want the title, cover and frame. Th
 
 ## Templates
 
-Open the [interactive template gallery](https://takumi-dev.github.io/portable-form-builder/collection.html?ui=en) (or **dist/collection.html** locally) for 80 photo layouts. Try the controls, switch to a phone width and open a design in the editor. Use **Cover → Choose a photo** to swap the image. [Photo guide](docs/TEMPLATES.md)
+Open the [interactive template gallery](https://takumi-dev.github.io/portable-form-builder/collection.html?ui=en) (or **dist/collection.html** locally) for 80 photo layouts. Try the controls, switch to a phone width and open a design in the editor. Use **Cover → Choose a photo** to swap the image. [Photo guide](https://takumi-dev.github.io/portable-form-builder/site/templates/en.html)
 
 Browse 84 starting points, including 66 Japanese-language forms. The new set covers 16 industries, from salon appointments and inn requests to machining quotes. Filter by industry, purpose and form language. Under **Templates → Add template**, save your current form or import a JSON file without replacing your work. **My templates** lives in this browser. Keep a separate JSON backup.
 
-[Add a template or brief an agent](docs/TEMPLATES.md) · [Example JSON](docs/template-example.json) · [Authoring rules](docs/TEMPLATE-AGENT.md). The **Copy agent brief** and **Save agent brief** buttons include the example and schema, without your project data.
+[Add a template or brief an agent](https://takumi-dev.github.io/portable-form-builder/site/templates/en.html) · [Example JSON](docs/template-example.json) · [Authoring rules (for developers)](docs/TEMPLATE-AGENT.md). The **Copy agent brief** and **Save agent brief** buttons include the example and schema, without your project data.
 
 ## Try it
 
@@ -83,7 +83,7 @@ Open `dist/index.html` locally in a modern browser or serve the contents of `dis
 1. Choose the editor language in the header. Select a field to edit its label, 12-column span and appearance. Shift-click to select several fields. Drag from Fields or Layers, or use the up/down buttons. Use the device buttons for field overrides.
 2. Select Settings for review screens, draft opt-in, notifications and acceptance dates. Form language switches built-in runtime controls independently of the editor language. Your entered labels, messages and template text are not automatically translated.
 3. Save JSON to keep an editable copy. The browser also stores the current design locally. Never enter passwords or private routing information in the design.
-4. Choose Export → Web hosting → Download ZIP. Keep the matching setup key separately. Use Open installation guide or open install.html from the extracted archive. Expand Embed only when placing the form inside an existing page. Follow [installation](docs/INSTALL.md) before accepting any input.
+4. Choose Export → Web hosting → Download ZIP. Keep the matching setup key separately. Use Open installation guide or open install.html from the extracted archive. Expand Embed only when placing the form inside an existing page. Follow [installation](https://takumi-dev.github.io/portable-form-builder/site/install/en.html) before accepting any input.
 
 **If autosave stops**, keep the tab open and use **Save JSON** in the warning. Check the download before leaving. If a different saved project is found, this tab keeps your edits in memory so you can back them up without replacing the other copy.
 
@@ -105,9 +105,16 @@ Click a heading or submit button on the canvas to open its controls. Enter a six
 
 ## Tested environments
 
-Compatibility has been tested during development in installed Chrome, Firefox and Safari on macOS and in automated Chromium, Firefox and WebKit, at desktop and mobile widths. PHP 8.2–8.5, Apache and nginx/PHP-FPM, CSV, SQLite and MySQL/MariaDB, HTTPS shared hosting, and embedding in HTML, Bootstrap, Tailwind and WordPress were also tested. Verify your own hosting configuration before collecting real responses.
+We checked the following during development so you can see what has been tried:
 
-If something does not work, please [open an Issue](https://github.com/takumi-dev/portable-form-builder/issues) with your browser, PHP version and reproduction steps. Please do not include real form responses or credentials. Report security vulnerabilities privately via [Security](SECURITY.md).
+- **Screen sizes and browsers:** Form editing and display in Chrome, Firefox and Safari on a Mac, including desktop and phone widths. Automated checks also used Chromium, Firefox and WebKit.
+- **Web hosting:** Installation on HTTPS shared hosting, plus PHP 8.2–8.5 with Apache and nginx/PHP-FPM.
+- **Saving responses:** CSV files, SQLite, MySQL and MariaDB databases.
+- **Embedding:** Ordinary HTML pages, WordPress, Bootstrap and Tailwind.
+
+Before accepting real responses, test installation and submissions in your own hosting environment.
+
+If something does not work, please [open an Issue](https://github.com/takumi-dev/portable-form-builder/issues) with your browser, PHP version and reproduction steps. Please do not include real form responses or credentials. Report security vulnerabilities privately via [Security](https://takumi-dev.github.io/portable-form-builder/site/security/en.html).
 
 ## Embed an exported form (for developers)
 
@@ -133,7 +140,7 @@ Serve the static form page over HTTPS. The package posts `multipart/form-data` t
 
 [Local build, testing and Docker](docs/LOCAL.md)
 
-[Version 1 schema](src/schema.json) · [Runtime contract](docs/CONTRACT.md) · [Security and privacy](SECURITY.md)
+[Version 1 schema](src/schema.json) · [Runtime contract](docs/CONTRACT.md) · [Security and privacy](https://takumi-dev.github.io/portable-form-builder/site/security/en.html)
 
 The TypeScript modules are source interfaces. This repository is a buildable application, with no published npm API. The following runs with Node 24 in the repository.
 

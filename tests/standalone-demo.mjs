@@ -19,12 +19,25 @@ try{
   if(!mime[extname(path)]||!/^([a-zA-Z0-9_.-]+\/)*[a-zA-Z0-9_.-]+$/.test(path)){unexpected.push(u.href);return route.abort();}
   return route.fulfill({contentType:mime[extname(path)],body:readFileSync(base+path)});
  });
+ const checkNavigation=async(lang)=>{
+  const header=page.locator(".pf-site-header");
+  await header.locator(".pf-site-github").waitFor();
+  assert.equal(await header.locator(".pf-site-brand svg").count(),1);
+  assert.equal(await header.locator(".pf-site-page-links a").count(),6);
+  assert.equal(await header.locator("select option").count(),9);
+  assert.equal(await header.locator("select").inputValue(),lang);
+  assert.equal(await header.locator(".pf-site-github").getAttribute("href"),"https://github.com/takumi-dev/portable-form-builder");
+  assert.equal(await header.locator(".pf-site-cta").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(18, 68, 250)");
+  assert.equal(await header.locator('a[href*="templates/"]').evaluate(el=>new URL(el.href).pathname),"/templates/"+lang+".html");
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
+ };
  for(const [lang] of languages){
   const a=strings(lang);assert.equal(a.length,42);
   await page.goto("https://demo.invalid/index.html?lang="+lang);
   await page.locator("nav select").waitFor();
   assert.equal(await page.locator("html").getAttribute("lang"),lang);
   assert.equal(await page.locator("nav select").locator("option").count(),9);
+  await checkNavigation(lang);
   assert.equal(await page.locator(".hero h1").textContent(),landing[lang][1]);
   assert.equal(await page.locator(".manual-link").getAttribute("href"),"guide/"+lang+".html");
   assert.equal(await page.locator(".preview-editor img").getAttribute("src"),"manual-images/editor-"+(lang==="ja"?"ja":"en")+".png");
@@ -57,6 +70,15 @@ try{
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
   // The interactive mail guide must use the same theme as the public manuals,
   // while keeping the translated troubleshooting controls functional.
+  for(const kind of ["guide","install","security","templates"]){
+    await page.goto("https://demo.invalid/"+kind+"/"+lang+".html");
+    await checkNavigation(lang);
+    assert.equal(await page.locator("article:visible").count(),1);
+    if(kind==="templates")assert.ok(await page.locator("article img").count()>=5);
+    await page.setViewportSize({width:375,height:812});
+    await checkNavigation(lang);
+    await page.setViewportSize({width:1280,height:900});
+  }
   await page.goto("https://demo.invalid/guide/"+lang+".html");
   const manualTheme=await page.locator("html").evaluate(el=>({background:getComputedStyle(el).backgroundColor,color:getComputedStyle(el).color}));
   await page.goto("https://demo.invalid/builder/mail-guide.html?ui="+lang);
@@ -65,7 +87,8 @@ try{
   assert.equal(await page.locator("article:visible").count(),1);
   assert.deepEqual(await page.locator("html").evaluate(el=>({background:getComputedStyle(el).backgroundColor,color:getComputedStyle(el).color})),manualTheme);
   assert.equal(await page.locator('link[href="../manual.css"]').count(),1);
-  assert.equal(await page.locator(".header .brand").textContent(),"Portable Form Builder");
+  assert.equal(await page.locator(".pf-site-brand").textContent(),"Portable Form");
+  await checkNavigation(lang);
   const trouble=page.locator("article:visible").locator("#trouble,[data-anchor=trouble]");
   assert.equal(await trouble.locator("details").count(),6);
   await trouble.locator("summary").first().click();
@@ -78,7 +101,18 @@ try{
   assert.equal(await page.locator("article:visible").count(),1);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
   await page.setViewportSize({width:1280,height:900});
-  console.log(lang,"desktop and mail-guide responsive theme success");
+  await page.goto("https://demo.invalid/builder/install.html?ui="+lang);
+  await checkNavigation(lang);
+  const check=page.locator("article:visible .check input").first();
+  await check.click();
+  assert.equal(await page.locator("article:visible progress").evaluate(el=>el.value),1);
+  await page.locator("#guide-locale").selectOption(next);
+  assert.equal(await page.locator("article:visible progress").evaluate(el=>el.value),1);
+  await checkNavigation(next);
+  await page.setViewportSize({width:375,height:812});
+  await checkNavigation(next);
+  await page.setViewportSize({width:1280,height:900});
+  console.log(lang,"all guides, navigation, desktop/mobile, and interactive workflow passed");
  }
  for(const lang of ["ja","en"]){
   await page.setViewportSize({width:375,height:812});
@@ -87,6 +121,9 @@ try{
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
   await page.locator("nav select").selectOption(lang==="ja"?"en":"ja");
   await page.waitForURL("**/embed-demo.html?lang="+(lang==="ja"?"en":"ja"));
+  await page.goto("https://demo.invalid/templates/"+lang+".html");
+  await page.locator("#site-language").selectOption(lang==="ja"?"en":"ja");
+  await page.waitForURL("**/templates/"+(lang==="ja"?"en":"ja")+".html");
   console.log(lang,"mobile layout and language switch passed");
  }
  assert.deepEqual(unexpected,[]);assert.deepEqual(errors,[]);

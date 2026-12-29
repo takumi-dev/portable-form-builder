@@ -14,9 +14,9 @@ Crea formularios de contacto, reservas, solicitudes y cuestionarios de varios pa
 
 ## Qué puedes hacer
 
-- **Personaliza el diseño.** Ajusta los campos, espacios, colores, tipografía y apariencia en móvil. Empieza con 84 diseños, o [añade, importa y guarda tus propias plantillas reutilizables](docs/TEMPLATES.es.md).
-- **Úsalo en tu página web.** Descarga la carpeta del formulario, súbela a tu servidor o intégrala en una página que ya tengas, sin sobrescribirla. [INSTRUCCIONES de creación e instalación](docs/INSTALL.es.md).
-- **Controla tus datos.** El diseño permanece en tu navegador o en el archivo editable guardado; las respuestas van al servidor que tú elijas, no al del desarrollador.
+- **Personaliza el diseño.** Ajusta los campos, espacios, colores, tipografía y apariencia en móvil. Empieza con 84 diseños, o [añade, importa y guarda tus propias plantillas reutilizables](https://takumi-dev.github.io/portable-form-builder/site/templates/es.html).
+- **Úsalo en tu página web.** Descarga la carpeta del formulario, súbela a tu servidor o intégrala en una página que ya tengas, sin sobrescribirla. [INSTRUCCIONES de creación e instalación](https://takumi-dev.github.io/portable-form-builder/site/install/es.html).
+- **Controla tus datos.** Puedes recibir por correo las respuestas de un formulario instalado o guardarlas en una base de datos MySQL, en un archivo CSV o en SQLite. Al alojarlo en tu propio servidor, puedes mantener el control de los datos con una configuración segura.
 - Crea formularios con preguntas que aparecen según las respuestas, cálculos automáticos, pantalla de confirmación, archivos adjuntos y avisos por correo, sin límites de exportación.
 - Puedes elegir entre nueve idiomas para el editor y para las indicaciones del formulario: inglés, japonés, chino simplificado y tradicional, coreano, español, francés, alemán y portugués de Brasil. Cada idioma se ajusta por separado y no traduce automáticamente tus preguntas ni los textos de las plantillas existentes.
 
@@ -28,7 +28,7 @@ Crea formularios de contacto, reservas, solicitudes y cuestionarios de varios pa
 | --- | --- | --- |
 | ![Vista previa móvil](docs/images/mobile-en.png) | ![Exportación del ZIP](docs/images/export-en.png) | ![Asistente de configuración inicial](docs/images/setup-en.png) |
 
-[Manual de uso del editor](docs/USER-GUIDE.es.md) · [Guía paso a paso de creación e instalación](docs/INSTALL.es.md) · [Guía de correo y cómo evitar que llegue a spam](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=es)
+[Manual de uso del editor](https://takumi-dev.github.io/portable-form-builder/site/guide/es.html) · [Guía paso a paso de creación e instalación](https://takumi-dev.github.io/portable-form-builder/site/install/es.html) · [Seguridad y privacidad](https://takumi-dev.github.io/portable-form-builder/site/security/es.html) · [Guía de correo y cómo evitar que llegue a spam](https://takumi-dev.github.io/portable-form-builder/site/builder/mail-guide.html?ui=es)
 
 ## Mostrar solo los campos en una web existente
 
@@ -46,7 +46,7 @@ Elige Conservar el diseño completo si también quieres el título, la portada y
 
 Hay 84 diseños editables, 80 de ellos con fotografías. Filtra por sector, finalidad e idioma del formulario, prueba una plantilla y aplica solo el diseño o sustituye todo el formulario. Cada plantilla conserva su idioma original; puedes personalizar el texto.
 
-**[Galería de plantillas interactiva](https://takumi-dev.github.io/portable-form-builder/collection.html?ui=es)** · [Guía de fotografías y plantillas](docs/TEMPLATES.es.md)
+**[Galería de plantillas interactiva](https://takumi-dev.github.io/portable-form-builder/collection.html?ui=es)** · [Guía de fotografías y plantillas](https://takumi-dev.github.io/portable-form-builder/site/templates/es.html)
 
 ![Explorador de plantillas](docs/images/templates-en.png)
 
@@ -62,9 +62,22 @@ Hay 84 diseños editables, 80 de ellos con fotografías. Filtra por sector, fina
 4. Abre `setup.php` desde el navegador, introduce la clave y selecciona dónde se guardarán las respuestas. Configura las notificaciones solo si las necesitas. Puedes configurar Turnstile para reducir los envíos no deseados.
 5. Comprueba que el formulario funcione con una respuesta ficticia y, una vez verificada la instalación, comparte el enlace.
 
-La [guía de instalación con capturas de pantalla](docs/INSTALL.es.md) explica cada paso, incluidos alojamiento, correo, spam y configuración de Turnstile.
+La [guía de instalación con capturas de pantalla](https://takumi-dev.github.io/portable-form-builder/site/install/es.html) explica cada paso, incluidos alojamiento, correo, spam y configuración de Turnstile.
 
-Antes de aceptar respuestas reales, verifica que el sitio use HTTPS, que los datos guardados no se puedan abrir directamente desde Internet y que las medidas de protección contra abusos funcionen correctamente. [Límites de seguridad](SECURITY.es.md).
+Antes de aceptar respuestas reales, verifica que el sitio use HTTPS, que los datos guardados no se puedan abrir directamente desde Internet y que las medidas de protección contra abusos funcionen correctamente. [Límites de seguridad](https://takumi-dev.github.io/portable-form-builder/site/security/es.html).
+
+## Entornos probados
+
+Durante el desarrollo se comprobaron los siguientes entornos:
+
+- **Tamaños de pantalla y navegadores:** Pantallas de ordenador y móvil en Chrome, Firefox y Safari de Mac; pruebas automáticas también con Chromium, Firefox y WebKit.
+- **Alojamiento:** Instalación en alojamiento compartido con HTTPS y pruebas con PHP 8.2–8.5, Apache y nginx/PHP-FPM.
+- **Guardar las respuestas:** Archivos CSV, SQLite, MySQL y MariaDB.
+- **Integración en páginas existentes:** HTML, WordPress, Bootstrap y Tailwind.
+
+Prueba la instalación y el envío de respuestas en tu propio alojamiento antes de recibir datos reales.
+
+Si encuentras un problema, [abre un Issue](https://github.com/takumi-dev/portable-form-builder/issues) e indica el navegador, la versión de PHP y los pasos para reproducirlo. No incluyas respuestas reales ni credenciales. Informa de vulnerabilidades en privado siguiendo [Límites de seguridad](https://takumi-dev.github.io/portable-form-builder/site/security/es.html).
 
 ## Para desarrolladores
 
@@ -88,13 +101,7 @@ Sube los archivos extraídos a una ruta HTTPS del mismo origen, por ejemplo `con
 
 Puedes usar `data-mode="shadow"` para aislar el CSS del sitio, elegir la herencia de estilos o utilizar un iframe o PHP include. El modo API estático envía multipart/form-data; el endpoint debe encargarse de validación, protección contra abusos, limitación de peticiones, almacenamiento y notificaciones. No incluyas secretos de API en la URL, el editor ni el JSON del proyecto.
 
-[Contrato de ejecución](docs/CONTRACT.es.md) · [Esquema JSON versión 1](src/schema.json) · [Reglas de creación de plantillas](docs/TEMPLATE-AGENT.es.md) · [Registro de cambios](CHANGELOG.es.md)
-
-### Entornos probados
-
-Durante el desarrollo se probaron Chrome, Firefox y Safari instalados en macOS y Chromium, Firefox y WebKit en pruebas automatizadas con tamaños de escritorio y móvil. También PHP 8.2–8.5, Apache, nginx/PHP-FPM, CSV, SQLite, MySQL/MariaDB, alojamiento compartido HTTPS e integración en HTML, Bootstrap, Tailwind y WordPress. Verifica tu propio entorno antes de recibir respuestas reales.
-
-Si encuentras un problema, [abre un Issue](https://github.com/takumi-dev/portable-form-builder/issues) e indica el navegador, la versión de PHP y los pasos para reproducirlo. No incluyas respuestas reales ni credenciales. Informa de vulnerabilidades en privado siguiendo [Límites de seguridad](SECURITY.es.md).
+[Contrato de ejecución](docs/CONTRACT.es.md) · [Esquema JSON versión 1](src/schema.json) · [Reglas de creación de plantillas (para desarrolladores)](docs/TEMPLATE-AGENT.es.md) · [Registro de cambios](CHANGELOG.es.md)
 
 </details>
 

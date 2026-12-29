@@ -7,20 +7,6 @@ const browserLang=navigator.language;
 const lang = pick(requested) || pick(browserLang) || (/^zh-(TW|HK|MO)/i.test(browserLang)?"zh-Hant":browserLang.startsWith("zh")?"zh-Hans":browserLang.startsWith("pt")?"pt-BR":pick(browserLang.split("-")[0])) || "en";
 const a=strings(lang);
 document.documentElement.lang=lang;
-const nav=document.querySelector("nav");
-const chooser=document.createElement("select");
-chooser.setAttribute("aria-label",a[41]);
-for(const [code,name] of languages){
-  const option=new Option(name,code,code===lang,code===lang);option.lang=code;chooser.add(option);
-}
-chooser.addEventListener("change",()=>{location.search="?lang="+encodeURIComponent(chooser.value)+(fullDesign?"&frame=design":"")});
-const github=document.createElement("a");
-github.href="https://github.com/takumi-dev/portable-form-builder";
-github.textContent="GitHub";
-github.setAttribute("aria-label",landing[lang][18]);
-nav.replaceChildren(github,chooser);
-const home=document.querySelector("a.brand");
-home.href="index.html?lang="+lang;
 const footer=document.querySelector("footer");
 const manual=document.createElement("a");
 manual.href="guide/"+lang+".html";

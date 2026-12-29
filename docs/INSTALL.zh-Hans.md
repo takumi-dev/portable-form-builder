@@ -82,7 +82,7 @@ public_html/
 
 点击「向管理员发送测试邮件」，查看自己的收件箱。此操作仅发送一封固定内容的管理员确认邮件。如果没有收到，请同时查看垃圾邮件文件夹。
 
-**[邮件设置与防止进入垃圾邮件的指南](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=zh-Hans)**
+**[邮件设置与防止进入垃圾邮件的指南](https://takumi-dev.github.io/portable-form-builder/site/builder/mail-guide.html?ui=zh-Hans)**
 
 ![未收到邮件时的排查画面](images/mail-help-en.png)
 
@@ -139,7 +139,7 @@ Cloudflare Turnstile 是帮助减少自动程序批量发送及垃圾咨询的�
 | --- | --- |
 | 无法打开表单页面 | URL、文件上传目的地，以及 PHP 和 HTTPS 设置 |
 | 初始设置无法继续 | 安装密钥、PHP 版本、存储位置 |
-| 没有收到邮件 | 收件人地址、垃圾邮件文件夹、[邮件设置和防垃圾邮件指南](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=zh-Hans) |
+| 没有收到邮件 | 收件人地址、垃圾邮件文件夹、[邮件设置和防垃圾邮件指南](https://takumi-dev.github.io/portable-form-builder/site/builder/mail-guide.html?ui=zh-Hans) |
 | 无法提交 | HTTPS、接收期限、必填字段、Turnstile、附件大小 |
 
 安全措施与回答、个人信息的处理方式，请参阅[安全使用表单](../SECURITY.zh-Hans.md)。

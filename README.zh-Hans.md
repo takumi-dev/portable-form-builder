@@ -16,9 +16,9 @@
 
 ## 可以做什么
 
-- **自由设计。** 调整字段位置、间距、字体、颜色和响应式布局，从 84 个模板开始，也可以[添加、导入并保存自己的模板](docs/TEMPLATES.zh-Hans.md)，反复使用。
-- **嵌入现有网站。** 将完成的表单作为独立页面使用，或显示在已有网站的页面中。[安装与嵌入说明](docs/INSTALL.zh-Hans.md)。
-- **由您掌控数据。** 设计内容保存在浏览器或您保存的 JSON 中；表单回答由您选择的服务器或接收系统处理，不会发送至开发者的服务器。
+- **自由设计。** 调整字段位置、间距、字体、颜色和响应式布局，从 84 个模板开始，也可以[添加、导入并保存自己的模板](https://takumi-dev.github.io/portable-form-builder/site/templates/zh-Hans.html)，反复使用。
+- **嵌入现有网站。** 将完成的表单作为独立页面使用，或显示在已有网站的页面中。[安装与嵌入说明](https://takumi-dev.github.io/portable-form-builder/site/install/zh-Hans.html)。
+- **由您掌控数据。** 安装表单后，您可以通过电子邮件接收回答，也可以将回答保存至 MySQL 数据库、CSV 文件或 SQLite。表单部署在自己管理的服务器上，只要正确配置安全措施，就可以自行管理数据。
 - 支持条件字段、计算、确认页、附件、数据保存和邮件通知，无导出次数限制或强制品牌标记。
 - 编辑器界面语言与表单运行时语言是独立设置，均可选择英语、日语、简体中文、繁体中文、韩语、西班牙语、法语、德语和巴西葡萄牙语，共 9 种语言。更改界面语言不会自动翻译您编写的字段、提示或已有模板。安装和邮件设置向导也支持这 9 种语言。
 
@@ -32,9 +32,9 @@
 
 正式收集回答前，请在自己的部署环境中确认 HTTPS、私有存储、防滥用措施和邮件送达。不要在编辑器或项目 JSON 中保存密码、密钥或其他敏感信息。
 
-[从制作表单到发布](docs/INSTALL.zh-Hans.md) · [编辑器操作手册](docs/USER-GUIDE.zh-Hans.md) · [个人信息与安全](SECURITY.zh-Hans.md)
+[从制作表单到发布](https://takumi-dev.github.io/portable-form-builder/site/install/zh-Hans.html) · [编辑器操作手册](https://takumi-dev.github.io/portable-form-builder/site/guide/zh-Hans.html) · [个人信息与安全](https://takumi-dev.github.io/portable-form-builder/site/security/zh-Hans.html)
 
-[邮件设置与防垃圾邮件指南](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=zh-Hans)
+[邮件设置与防垃圾邮件指南](https://takumi-dev.github.io/portable-form-builder/site/builder/mail-guide.html?ui=zh-Hans)
 
 ## 在现有网页中仅显示输入项
 
@@ -52,7 +52,7 @@
 
 内置 84 个可编辑的起点，其中 80 个带有照片。您可以按行业、用途及表单语言筛选，先预览再应用设计或替换整个表单。模板保留其原始语言，修改其中的文字即可适合目标读者。
 
-**[交互式模板图库](https://takumi-dev.github.io/portable-form-builder/collection.html?ui=zh-Hans)** · [照片和模板编辑说明](docs/TEMPLATES.zh-Hans.md)
+**[交互式模板图库](https://takumi-dev.github.io/portable-form-builder/collection.html?ui=zh-Hans)** · [照片和模板编辑说明](https://takumi-dev.github.io/portable-form-builder/site/templates/zh-Hans.html)
 
 ![模板浏览器](docs/images/templates-en.png)
 
@@ -67,13 +67,20 @@
 3. 将项目 JSON 保存在电脑中，以便以后再次编辑。并通过「导出」直接下载部署 ZIP。
 4. 在主机上新建文件夹，上传 ZIP 解压后的所有内容。使用 PHP 版时，将导出时显示的安装密钥妥善记录在电脑中。使用安装密钥前往设置页面，选择回答的保存和邮件通知方式，确认可以安全接收回答后再公开表单。
 
-**[查看完整的操作手册](docs/USER-GUIDE.zh-Hans.md)** · **[逐步安装和发布表单](docs/INSTALL.zh-Hans.md)**
+**[查看完整的操作手册](https://takumi-dev.github.io/portable-form-builder/site/guide/zh-Hans.html)** · **[逐步安装和发布表单](https://takumi-dev.github.io/portable-form-builder/site/install/zh-Hans.html)**
 
 ## 已测试环境
 
-开发期间测试了 macOS 上实际安装的 Chrome、Firefox 和 Safari，以及自动化测试中的 Chromium、Firefox、WebKit 的桌面和手机尺寸。也验证了 PHP 8.2–8.5、Apache、nginx/PHP-FPM、CSV、SQLite、MySQL/MariaDB、HTTPS 共享主机以及 HTML、Bootstrap、Tailwind 和 WordPress 嵌入。正式收集回答前，请确认自己的部署环境。
+开发期间已在以下环境中验证功能：
 
-遇到问题时，请在 [Issue](https://github.com/takumi-dev/portable-form-builder/issues) 中提供浏览器、PHP 版本及复现步骤，不要附上真实回答或凭据。安全漏洞请按[安全说明](SECURITY.zh-Hans.md)私下报告。
+- **屏幕尺寸和浏览器：** 在 Mac 上使用 Chrome、Firefox 和 Safari 检查电脑和手机屏幕宽度的显示效果。自动化测试还使用了 Chromium、Firefox 和 WebKit。
+- **网站托管：** 在支持 HTTPS 的共享主机上安装表单，并验证 PHP 8.2–8.5、Apache 和 nginx/PHP-FPM 环境。
+- **保存回答：** CSV 文件、SQLite、MySQL 和 MariaDB 数据库。
+- **嵌入现有网站：** 普通 HTML 网页、WordPress、Bootstrap 和 Tailwind。
+
+正式收集回答之前，请先在自己的网站上安装表单，测试提交和邮件接收等功能。
+
+遇到问题时，请在 [Issue](https://github.com/takumi-dev/portable-form-builder/issues) 中提供浏览器、PHP 版本及复现步骤，不要附上真实回答或凭据。安全漏洞请按[安全说明](https://takumi-dev.github.io/portable-form-builder/site/security/zh-Hans.html)私下报告。
 
 ## 开发者资料
 
@@ -101,7 +108,7 @@ npm run build
 
 ### 技术规范及许可证
 
-[运行时契约](docs/CONTRACT.zh-Hans.md) · [版本 1 JSON 结构](src/schema.json) · [模板制作规则](docs/TEMPLATE-AGENT.zh-Hans.md) · [第三方许可证](docs/THIRD-PARTY.zh-Hans.md) · [更新记录](CHANGELOG.zh-Hans.md)
+[运行时契约](docs/CONTRACT.zh-Hans.md) · [版本 1 JSON 结构](src/schema.json) · [模板制作规则（面向开发者）](docs/TEMPLATE-AGENT.zh-Hans.md) · [第三方许可证](docs/THIRD-PARTY.zh-Hans.md) · [更新记录](CHANGELOG.zh-Hans.md)
 
 项目自身代码采用 MIT 许可证。第三方组件仍遵循各自的许可证（如随附的 PHPMailer 采用 LGPL-2.1），再分发时应保留相关许可证与版权声明。 [MIT](LICENSE) · [PHPMailer](vendor/mail/LICENSE)
 

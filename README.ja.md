@@ -14,16 +14,16 @@
 
 ## できること
 
-- **デザインも項目も自由に。** 項目の配置、余白、配色、文字、スマホ表示を細かく調整できます。84種類の見本のほか、[自分で作ったフォームを独自テンプレートとして追加・保存](docs/TEMPLATES.ja.md)し、再利用できます。
-- **既存サイトにそのまま組み込む。** 作ったフォームを今あるホームページの中に表示したり、独立したフォームページとして設置したりできます。[設置・埋め込み手順](docs/INSTALL.ja.md)
-- **個人情報を自分で管理する。** 編集内容はブラウザや手元に保存したファイルに残り、回答は利用者が選んだサーバーまたはAPIへ送信されます。開発者がフォームの設計データや回答を受け取る仕組みはありません。
+- **デザインも項目も自由に。** 項目の配置、余白、配色、文字、スマホ表示を細かく調整できます。84種類の見本のほか、[自分で作ったフォームを独自テンプレートとして追加・保存](https://takumi-dev.github.io/portable-form-builder/site/templates/ja.html)し、再利用できます。
+- **既存サイトにそのまま組み込む。** 作ったフォームを今あるホームページの中に表示したり、独立したフォームページとして設置したりできます。[設置・埋め込み手順](https://takumi-dev.github.io/portable-form-builder/site/install/ja.html)
+- **個人情報を自分で管理する。** 設置したフォームの回答は、メールで受け取るほか、MySQLデータベースやCSVファイル、SQLiteにも保存できます。自分で管理するサーバーに設置するセルフホスティング方式で、適切な設定のもとで個人情報を管理しながら利用できます。
 - **受付機能も備える。** 回答内容に応じた質問の切替、自動計算、確認画面、ファイル添付、回答の保存、メール通知に対応。出力回数の制限や強制的なロゴ表示はありません。
 
 実際の回答を受け付ける前に、ご自身の設置環境でHTTPS、データ保存先、迷惑送信対策、メール到達性を確認してください。
 
-[画像付きの使い方](docs/USER-GUIDE.ja.md) ・ [設置手順](docs/INSTALL.ja.md) ・ [個人情報の取り扱いと安全対策](SECURITY.ja.md)
+[画像付きの使い方](https://takumi-dev.github.io/portable-form-builder/site/guide/ja.html) ・ [設置手順](https://takumi-dev.github.io/portable-form-builder/site/install/ja.html) ・ [個人情報の取り扱いと安全対策](https://takumi-dev.github.io/portable-form-builder/site/security/ja.html)
 
-[メールの設定・迷惑メール対策](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=ja)
+[メールの設定・迷惑メール対策](https://takumi-dev.github.io/portable-form-builder/site/builder/mail-guide.html?ui=ja)
 
 編集画面とフォームの標準表示は、日本語・英語・中国語（簡体字・繁体字）・韓国語・スペイン語・フランス語・ドイツ語・ブラジルポルトガル語の9言語に対応します。編集画面の言語は上部から、フォームの言語は設定から個別に選択できます。テンプレートの文章や入力した内容は自動翻訳されません。設置・メール設定のガイドも9言語に対応しています。
 
@@ -59,13 +59,13 @@
 
 ## 業種別テンプレートを使う
 
-**写真付きの見本は[テンプレートギャラリー](https://takumi-dev.github.io/portable-form-builder/collection.html?ui=ja)で試せます。** 80種類を収録し、スマホ幅での確認や、ビルダーでの写真の差し替えができます。[写真の選び方](docs/TEMPLATES.ja.md)
+**写真付きの見本は[テンプレートギャラリー](https://takumi-dev.github.io/portable-form-builder/collection.html?ui=ja)で試せます。** 80種類を収録し、スマホ幅での確認や、ビルダーでの写真の差し替えができます。[写真の選び方](https://takumi-dev.github.io/portable-form-builder/site/templates/ja.html)
 
 全84種類のうち66種類が日本語です。美容、医療、飲食、宿泊、不動産、建築、士業、教育、保育・介護、IT、製造、小売、イベント、スポーツ、自動車、ペットの16業種に各4種類を追加しました。業種・用途・フォーム言語を組み合わせて探せます。
 
 **テンプレート → ＋ テンプレート追加** から編集中のフォームや外部のJSONを保存できます。「AI用の依頼書をコピー」には見本と仕様書が入ります。編集中の内容は含みません。マイテンプレートはブラウザ内に保存されるため、大切なものはJSONを控えてください。
 
-[追加マニュアルとAIへの依頼例](docs/TEMPLATES.ja.md) ・ [見本JSON](docs/template-example.json) ・ [作成仕様](docs/TEMPLATE-AGENT.ja.md)
+[追加マニュアルとAIへの依頼例](https://takumi-dev.github.io/portable-form-builder/site/templates/ja.html) ・ [見本JSON](docs/template-example.json) ・ [作成仕様（開発者向け）](docs/TEMPLATE-AGENT.ja.md)
 
 ## まず試す
 
@@ -83,11 +83,11 @@ npm run build
 3. 編集に戻り、項目を選んで名前や幅を変更します。幅は12分割で、6なら半分です。Shiftを押しながら複数選択できます。狭い画面では上部の＋と調整ボタンで左右のパネルを開きます。
 4. 設定で確認画面や送信後の文面を編集します。編集画面の言語と、フォームに表示される標準UIの言語は別設定です。入力したラベルや文章、テンプレート内容の自動翻訳は行いません。
 5. 左上のメニューで「JSONを保存」を選びます。再編集は「JSONを読込」です。自動保存は同じブラウザの1案件分です。テンプレートを切り替える前にも保存してください。
-6. 「出力」→「レンタルサーバーに設置」→「設置用ZIPを保存」を選び、画面を閉じる前にキーを控えます。「設置の流れを詳しく見る」で、転送から動作確認までの手順が開きます。ZIPを展開して install.html を開いても読めます。[設置条件とトラブル対処](docs/INSTALL.ja.md)もご覧ください。
+6. 「出力」→「レンタルサーバーに設置」→「設置用ZIPを保存」を選び、画面を閉じる前にキーを控えます。「設置の流れを詳しく見る」で、転送から動作確認までの手順が開きます。ZIPを展開して install.html を開いても読めます。[設置条件とトラブル対処](https://takumi-dev.github.io/portable-form-builder/site/install/ja.html)もご覧ください。
 
 **自動保存の警告が出たら**、ページを閉じずに警告内の「JSONを保存」を押し、ダウンロードしたファイルを確認してください。別のタブで保存内容が変わった場合も、開いているタブの編集内容をJSONで控えられます。
 
-開発者向けに[公開前の一括検査](docs/LOCAL.ja.md)を用意しました。書き出したZIPを使い、Dockerとブラウザの検査結果を別々に記録します。
+[公開前の一括検査（開発者向け）](docs/LOCAL.ja.md)も用意しています。書き出したZIPを使い、Dockerとブラウザの検査結果を別々に記録します。
 
 ## フォームの内容を残してデザインを試す
 
@@ -106,9 +106,16 @@ npm run build
 
 ## 動作確認環境
 
-開発時に、macOSのChrome・Firefox・Safari実機および自動検査のChromium・Firefox・WebKitで、PC・スマートフォン幅を確認しました。PHP 8.2〜8.5、Apache・nginx/PHP-FPM、CSV・SQLite・MySQL/MariaDB、HTTPSの共有レンタルサーバー、HTML・Bootstrap・Tailwind・WordPressへの埋め込みも検証しています。実際の運用前には、ご自身の設置環境でご確認ください。
+フォームの作成から設置まで、次の環境で動作を確認しています。
 
-不具合や改善のご提案は、使用ブラウザ・PHPのバージョン・再現手順とともに[Issue](https://github.com/takumi-dev/portable-form-builder/issues)へご投稿ください。利用者の個人情報や認証情報は記載しないでください。脆弱性は[非公開の報告手順](SECURITY.ja.md)をご利用ください。
+- **パソコン・スマートフォンの表示：** MacのChrome・Firefox・Safariで、パソコンとスマートフォンの画面幅を確認しました。自動検査でもChromium・Firefox・WebKitを使用しています。
+- **レンタルサーバーへの設置：** HTTPSに対応した共有レンタルサーバーでの設置のほか、PHP 8.2〜8.5、Apache、nginx/PHP-FPMを使った環境で検証しました。
+- **回答の保存：** CSVファイル、SQLite、MySQL・MariaDBデータベースへの保存を確認しました。
+- **既存サイトへの埋め込み：** 通常のHTMLページやWordPress、Bootstrap、Tailwindを使ったページで確認しました。
+
+実際に回答受付を始める前に、ご自身のホームページに設置して、送信やメールの受信などをお試しください。
+
+不具合や改善のご提案は、使用ブラウザ・PHPのバージョン・再現手順とともに[Issue](https://github.com/takumi-dev/portable-form-builder/issues)へご投稿ください。利用者の個人情報や認証情報は記載しないでください。脆弱性は[非公開の報告手順](https://takumi-dev.github.io/portable-form-builder/site/security/ja.html)をご利用ください。
 
 ## 既存サイトへの設置例（開発者向け）
 

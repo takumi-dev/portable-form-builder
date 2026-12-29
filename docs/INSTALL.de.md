@@ -76,7 +76,7 @@ Nutze entsprechend den Vorgaben des Anbieters Port 587 mit STARTTLS oder Port 46
 
 Sende eine Testmail an den Administrator und prüfe deinen Posteingang. Die Schaltfläche sendet genau eine feste Testnachricht an die Admin-Adresse, ohne automatische Antwort auszulösen. Falls nichts ankommt, prüfe auch den Spamordner.
 
-**[Anleitung zu E-Mail-Einstellungen und zur Vermeidung von Spam-Einstufungen](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=de)**
+**[Anleitung zu E-Mail-Einstellungen und zur Vermeidung von Spam-Einstufungen](https://takumi-dev.github.io/portable-form-builder/site/builder/mail-guide.html?ui=de)**
 
 ![Hilfe bei fehlenden E-Mails](images/mail-help-en.png)
 
@@ -133,7 +133,7 @@ Wählen Sie Vollständiges Formulardesign beibehalten, wenn auch Titel, Titelbil
 | --- | --- |
 | Seite öffnet sich nicht | URL, Ablageort der Dateien, PHP und HTTPS. |
 | Einrichtung geht nicht weiter | Einrichtungsschlüssel, PHP-Version, Speicherort. |
-| E-Mail fehlt | Empfänger, Spamordner, [E-Mail-Einstellungen und Spam-Hilfe](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=de). |
+| E-Mail fehlt | Empfänger, Spamordner, [E-Mail-Einstellungen und Spam-Hilfe](https://takumi-dev.github.io/portable-form-builder/site/builder/mail-guide.html?ui=de). |
 | Formular lässt sich nicht absenden | HTTPS, Annahmezeitraum, Pflichtfelder, Turnstile, Dateigröße. |
 
 Siehe auch [Sicherheit und Datenschutz](../SECURITY.de.md) und die [Bedienungsanleitung](USER-GUIDE.de.md).

@@ -64,7 +64,7 @@ For external SMTP use your provider's settings: STARTTLS on port 587 or TLS on p
 
 ![Mail configuration](images/setup-en.png)
 
-Send a test to the administrator and check your inbox and spam folder. The test sends a fixed message only to the administrator. For delivery problems, see the [email setup and spam prevention guide](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=en).
+Send a test to the administrator and check your inbox and spam folder. The test sends a fixed message only to the administrator. For delivery problems, see the [email setup and spam prevention guide](https://takumi-dev.github.io/portable-form-builder/site/builder/mail-guide.html?ui=en).
 
 ![Email troubleshooting](images/mail-help-en.png)
 
@@ -115,7 +115,7 @@ Choose Keep the full form design if you also want the title, cover and frame. Th
 | --- | --- |
 | Page cannot be opened | URL, upload folder, HTTPS and PHP |
 | Setup does not complete | Setup key, PHP version and storage path |
-| Email does not arrive | Recipient, spam folder and the [mail guide](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=en) |
+| Email does not arrive | Recipient, spam folder and the [mail guide](https://takumi-dev.github.io/portable-form-builder/site/builder/mail-guide.html?ui=en) |
 | Cannot submit | HTTPS, submission period, required fields, Turnstile, attachments |
 
 Read [security and privacy](../SECURITY.md) for data handling and protection.

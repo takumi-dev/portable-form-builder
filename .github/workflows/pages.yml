@@ -17,7 +17,7 @@ jobs:
       - run: npm ci && npm ci --prefix tests --ignore-scripts
       - run: npm test && npm run test:dom
       - run: node scripts/package-site.mjs
-      - run: node scripts/build-standalone-demo.mjs && node scripts/build-standalone-manuals.mjs && cp -R .tmp/standalone-demo .tmp/public-site/site
+      - run: node scripts/build-standalone-demo.mjs --public-root && node scripts/build-standalone-manuals.mjs && cp -R .tmp/standalone-demo .tmp/public-site/site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .tmp/public-site

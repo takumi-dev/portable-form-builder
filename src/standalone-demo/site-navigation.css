@@ -1,0 +1,32 @@
+/* Public documentation chrome mirrors the editor: blue mark, white toolbar,
+   neutral text, compact controls and the same nine-language selector. */
+.pf-site-header { box-sizing: border-box; width: 100%; min-height: 60px; padding: 10px clamp(14px, 2vw, 30px); border-bottom: 1px solid #dee2ea; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px 20px; background:#fff; color:#161922; font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; }
+.pf-site-header * { box-sizing:border-box; }
+.pf-site-header .pf-site-brand { display:inline-flex; align-items:center; gap:9px; white-space:nowrap; color:#161922; text-decoration:none; font-size:21px; font-weight:700; letter-spacing:-.8px; }
+.pf-site-brand svg { width:33px;height:35px;flex-shrink:0; }
+.pf-site-header .pf-site-links, .pf-site-header .pf-site-page-links { display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:0;padding:0;min-width:0; }
+.pf-site-header .pf-site-links { justify-content:flex-end; flex:1 1 auto; }
+.pf-site-header .pf-site-links a { font-size:14px; font-weight:500; color:#344258; text-decoration:none; padding:7px 2px; white-space:nowrap; background:none; border:0; border-radius:0; }
+.pf-site-header .pf-site-links a:hover, .pf-site-header .pf-site-links a[aria-current=page] { color:#1244fa; }
+.pf-site-header .pf-site-links a[aria-current=page] { font-weight:700; box-shadow:inset 0 -2px #1244fa; }
+.pf-site-header .pf-site-links .pf-site-cta { background:#1244fa; border:1px solid #1244fa; color:white; border-radius:8px; padding:9px 13px; font-weight:600; }
+.pf-site-header .pf-site-links .pf-site-cta:hover { color:white; background:#103dd9; }
+.pf-site-header .pf-site-github { font-weight:650!important; }
+.pf-site-header .pf-site-language { display:inline-flex;align-items:center;gap:4px;color:#495971;max-width:100%; }
+.pf-site-language svg { width:18px;height:18px;flex-shrink:0; }
+.pf-site-header select { font:inherit;color:#161922;background:white;border:1px solid #dee2ea;border-radius:8px;min-height:36px;max-width:155px;padding:6px;cursor:pointer; }
+.pf-site-header :is(a,select):focus-visible { outline:2px solid #1244fa;outline-offset:2px; }
+@media(max-width:800px){
+  .pf-site-header{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand language" "links links" "github builder";gap:6px 10px;padding:10px 14px}
+  .pf-site-header .pf-site-brand{grid-area:brand;font-size:19px;gap:6px}
+  .pf-site-brand svg{width:28px;height:30px}
+  .pf-site-header .pf-site-links{display:contents}
+  .pf-site-header .pf-site-page-links{grid-area:links;gap:3px 11px}
+  .pf-site-header .pf-site-language{grid-area:language;justify-self:end}
+  .pf-site-header select{max-width:124px}
+  .pf-site-header .pf-site-github{grid-area:github;justify-self:start}
+  .pf-site-header .pf-site-cta{grid-area:builder;justify-self:end}
+  .pf-site-header .pf-site-links a{font-size:13px}
+}
+@media(max-width:350px){.pf-site-header select{max-width:108px}.pf-site-language svg{display:none}.pf-site-header .pf-site-brand{font-size:17px}}
+@media print{.pf-site-header .pf-site-links{display:none}}

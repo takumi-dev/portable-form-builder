@@ -161,7 +161,7 @@ JSONはフォームの項目、デザイン、文面などをまとめた編集�
 - [ ] 迷惑送信対策を行い、個人情報の利用目的・管理方法を案内している。
 - [ ] 編集用JSONと初期設定キーを安全な場所に保管している。
 
-メールが届かない場合は [メール設定と迷惑メール対策](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=ja) を確認してください。
+メールが届かない場合は [メール設定と迷惑メール対策](https://takumi-dev.github.io/portable-form-builder/site/builder/mail-guide.html?ui=ja) を確認してください。
 
 回答先・メール認証・サーバー設定は設置先ごとに異なります。デモのプレビューに問題がなくても、必ずご自身の環境で確認しましょう。
 
