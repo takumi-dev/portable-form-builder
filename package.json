@@ -1,0 +1,24 @@
+{
+  "name": "portable-form-builder",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc --noEmit && node build.mjs",
+    "test": "npm run build && node --experimental-strip-types --test tests/model.mjs",
+    "browser": "node tests/browser.mjs",
+    "test:dom": "node --experimental-strip-types --test tests/dom.mjs && node --experimental-strip-types --test tests/response.mjs && node --test tests/setup.mjs && node --experimental-strip-types --test tests/dialog-locales.mjs && node --test tests/guide-locales.mjs",
+    "verify:release": "node scripts/verify-release.mjs",
+    "screens": "node tests/screens.mjs",
+    "browser:templates": "node --experimental-strip-types tests/template-browser.mjs",
+    "browser:large": "node --experimental-strip-types tests/browser-large.mjs",
+    "browser:embeds": "node tests/browser-embed.mjs"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "esbuild": "0.28.2",
+    "playwright": "1.66.1",
+    "typescript": "5.9.3"
+  }
+}

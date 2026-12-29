@@ -1,0 +1,51 @@
+name: Verify
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ["8.2", "8.3", "8.4", "8.5"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mbstring, fileinfo, curl, pdo_sqlite
+          coverage: none
+      - run: npm ci && npm ci --prefix tests --ignore-scripts
+      - run: npm test && npm run test:dom
+        env:
+          PORTABLE_KEEP_TEMPLATE_FIXTURES: ${{ matrix.php == '8.4' && '1' || '0' }}
+      - run: |
+          for file in .tmp/php/*.php .tmp/php/mail/*.php tests/*.php; do
+            php -l "$file" || exit 1
+          done
+      - run: node tests/php.mjs && php tests/mail.php
+      - if: matrix.php == '8.4'
+        run: docker compose --profile test run --rm verify-http
+      - if: matrix.php == '8.4'
+        run: |
+          docker pull php:8.3.36-fpm-bookworm
+          docker pull nginx:alpine
+          node scripts/verify-fpm.mjs
+      - if: matrix.php == '8.4'
+        run: |
+          docker pull mysql:8.4
+          PORTABLE_TEST_SUBNET=10.254.240.0/24 node scripts/verify-mysql.mjs
+      - if: matrix.php == '8.4'
+        run: npx playwright install --with-deps chromium firefox webkit && npm run browser && npm run browser:templates && npm run browser:large && node scripts/prepare-frameworks.mjs && npm run browser:embeds
+      - if: matrix.php == '8.4'
+        run: node scripts/build-standalone-demo.mjs && node scripts/build-standalone-manuals.mjs && node tests/standalone-demo.mjs
+      - if: matrix.php == '8.4'
+        run: |
+          docker pull wordpress:php8.3-apache
+          docker pull wordpress:cli-php8.3
+          docker pull mariadb:10.11
+          PORTABLE_TEST_SUBNET=10.254.240.0/24 node scripts/verify-wordpress.mjs

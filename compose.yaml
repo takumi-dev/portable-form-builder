@@ -1,0 +1,45 @@
+name: portable-form-builder-dev
+services:
+  editor:
+    image: nginx:alpine
+    ports:
+      - "127.0.0.1:4173:80"
+    volumes:
+      - ./dist:/usr/share/nginx/html:ro
+    restart: "no"
+  # Separate from the web root. Test exports and keys are never served by nginx.
+  verify-php:
+    image: ${PORTABLE_PHP_CLI_IMAGE:-php:8.4-cli}
+    profiles: ["test"]
+    network_mode: none
+    read_only: true
+    working_dir: /lab
+    tmpfs:
+      - /tmp:mode=1777
+    volumes:
+      - ./.tmp/php:/lab/export:ro
+      - ./.tmp/setup-key:/lab/setup-key:ro
+      - ./tests/requests.php:/lab/requests.php:ro
+      - ./tests/mail.php:/lab/mail.php:ro
+      - ./tests/capture.php:/lab/capture.php:ro
+    command:
+      - sh
+      - -ec
+      - |
+        for file in export/*.php export/mail/*.php; do php -l "$$file"; done
+        php requests.php export setup-key
+        php -d sendmail_path="php /lab/capture.php" mail.php export
+  # Actual HTTPS/Apache requests and mail() handoff, entirely on container loopback.
+  verify-http:
+    image: ${PORTABLE_PHP_HTTP_IMAGE:-php:8.4-apache}
+    profiles: ["test"]
+    network_mode: none
+    working_dir: /lab
+    volumes:
+      - ./.tmp/php:/lab/export:ro
+      - ./.tmp/setup-key:/lab/setup-key:ro
+      - ./tests/http.sh:/lab/http.sh:ro
+      - ./tests/http.php:/lab/http.php:ro
+      - ./tests/capture-http.php:/lab/capture-http.php:ro
+      - ./tests/smtp.php:/lab/smtp.php:ro
+    command: ["sh","/lab/http.sh"]

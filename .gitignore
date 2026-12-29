@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.tmp/
+.DS_Store
+*.zip
+.env*
+
+# Private development records must never enter the publication repository.
+/docs/DECISIONS.md
+/docs/TESTS.md
+/docs/test-results.txt
+/docs/verification/
+/docs/articles/
+/docs/images/*-before.png
+/docs/images/minimal-mobile-*.png
+/docs/images/system-chromium-*.png

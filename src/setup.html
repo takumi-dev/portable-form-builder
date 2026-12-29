@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="__LANG__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Portable Form · Form setup</title>
+<style>
+*{box-sizing:border-box}
+html{background:#f3f6fb;color:#191e32;font:15px/1.65 system-ui,-apple-system,sans-serif}
+body{margin:0}
+main{width:min(100% - 36px,960px);margin:32px auto 72px}
+header,.bar{display:flex;gap:12px;align-items:center;justify-content:space-between}
+header{padding:0 0 16px;border-bottom:1px solid #dbe2ef}
+.brand{font-size:21px;font-weight:750;letter-spacing:-.7px;display:flex;align-items:center;gap:10px}
+h1{font-size:clamp(24px,4vw,36px);letter-spacing:-.04em;margin:22px 0 16px}
+h2{font-size:18px;margin:0 0 16px;display:flex;align-items:center;gap:10px}
+h2 span{font-size:13px;line-height:26px;text-align:center;color:#1346e1;background:#e8efff;width:26px;border-radius:8px}
+section,aside{background:white;border:1px solid #e1e6f0;border-radius:16px;padding:24px;box-shadow:0 3px 12px #12386804}
+section+section,section+details{margin-top:16px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 308px;align-items:start;gap:20px}
+aside{position:sticky;top:16px}
+aside ol {padding-left:20px}
+aside li{margin-bottom:10px}
+aside li::marker{color:#1244fa;font-weight:700}
+a{color:#123fc7;text-underline-offset:3px;font-size:14px}
+#mailHint{background:#eef4ff;padding:12px 14px;border-radius:8px}
+#mailHint p{margin:0}
+#testStatus:not(:empty)+div{display:block}
+#test-help{display:none;margin-top:10px}
+@media(max-height:680px){aside{position:static}}
+label,legend{display:block;font-size:14px;font-weight:600}
+label{margin:0 0 14px}
+input,select,button{font:inherit;color:inherit;border:1px solid #cfd7e6;border-radius:8px;padding:9px 12px;background:white}
+input:not([type=checkbox],[type=radio]),select{display:block;width:100%;font-weight:400;margin-top:5px}
+input[type=checkbox],input[type=radio]{accent-color:#1244fa;width:17px;height:17px;margin:3px 8px 0 0;flex:none}
+button{cursor:pointer;font-weight:600;font-size:14px;white-space:normal}
+button:hover{background:#eff4ff}
+button:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:2px solid #2652ff;outline-offset:3px}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+.small,small,p,li,dd{font-size:13px;line-height:1.7;color:#4e5c74;font-weight:400}
+small{display:block;margin-top:5px}
+p{margin:6px 0 14px}
+.duo,.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modes{grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 15px}
+.modes label{border:1px solid #d8dfeb;border-radius:10px;padding:12px;margin:0;cursor:pointer}
+.modes label:has(:checked){border-color:#1244fa;background:#f2f6ff;color:#123cc8}
+.modes input{display:block;margin:0 0 6px}
+.check{display:flex;align-items:flex-start;font-weight:500}
+#smtp{background:#f4f7fc;border-radius:10px;padding:16px;margin-bottom:16px}
+#smtp p:last-child{margin-bottom:0}
+#save{background:#1244fa;color:white;border-color:#1244fa;width:100%;padding:13px}
+#test{color:#1244fa;border-color:#abbfff}
+#demo{padding:12px 16px;border-radius:8px;background:#fff2cb;color:#764510;font-size:14px;margin-bottom:15px}
+details{margin:12px 0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+dt{font-size:14px;font-weight:700;color:#183db7;margin-top:14px}
+dd{margin:4px 0 0}
+hr{border:0;border-top:1px solid #dde4ef;margin:18px 0}
+input:read-only:not([type=radio],[type=checkbox]){background:#f6f8fb}
+output:not(:empty){display:block;padding:12px;margin-top:12px;border-radius:9px;font-size:14px;background:#edf8f3;color:#066142}
+output[data-error=true]:not(:empty){color:#982637;background:#fff1f2}
+[hidden]{display:none!important}
+.language{min-width:128px;max-width:180px;margin:0;flex-shrink:1}
+.language select{margin-top:2px;padding:6px 8px;font-size:14px}
+@media(max-width:430px){header{gap:8px}.brand{font-size:17px}.language{min-width:104px;max-width:145px}.language select{font-size:14px}}
+@media(max-width:780px){.layout,.duo{grid-template-columns:1fr;gap:0}aside{position:static;margin:18px 0 0}main{margin-top:12px}aside,section{padding:18px}input:not([type=checkbox],[type=radio]),select{font-size:16px}.modes{grid-template-columns:1fr}.modes input{display:inline-block;margin:0 8px 0 0;vertical-align:middle}.modes small{display:inline;margin-left:6px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg viewBox="0 0 36 36" width="30" aria-hidden="true"><path fill="#1472ff" d="M1 34 8 14 34 2 30 23Z"/><path fill="#002cde" d="M1 34 34 2 20 26Z"/><path fill="#58a4ff" d="M12 24 30 23 19 18Z"/></svg>Portable Form</div><label class="language"><span data-i18n="language">Language</span><select id="language" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option><option value="ko">한국어</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt-BR">Português (Brasil)</option></select></label></header>
+<h1 data-i18n="title">Set up your form</h1>
+<p><a data-guide="install.html#where" href="install.html?ui=en#where" target="_blank" rel="noopener" data-i18n="guide">Installation guide ↗</a></p>
+<div id="demo" hidden data-i18n="preview">Preview only. No delivery or storage.</div>
+<noscript>JavaScript is required. JavaScriptを有効にしてください。</noscript>
+<div class="layout">
+<form method="post" autocomplete="off" novalidate>
+<input type="hidden" name="csrf" value="__CSRF__">
+<section>
+<h2><span>1</span><b data-i18n="verify">Verify installation</b></h2>
+<label><span data-i18n="key">Setup key</span><input type="password" name="key" required autocomplete="off"><small data-i18n="keyHelp">Use the one-time key shown when you exported the ZIP. Do not enter your email password here.</small></label>
+<label><span data-i18n="storage">Store responses in</span><select name="storage"><option value="csv">CSV</option><option value="sqlite">SQLite</option><option value="mysql">MySQL</option><option value="none" data-i18n="emailOnly">Email only</option></select></label>
+<fieldset id="mysql" hidden disabled>
+<div class="duo"><label><span data-i18n="dbHost">Host</span><input name="dbhost" value="localhost"></label><label><span data-i18n="dbName">Database</span><input name="dbname"></label></div>
+<div class="duo"><label><span data-i18n="user">User</span><input name="dbuser"></label><label><span data-i18n="dbPassword">Password</span><input type="password" name="dbpass" autocomplete="new-password"></label></div>
+</fieldset>
+</section>
+<section>
+<h2><span>2</span><b data-i18n="delivery">Email delivery</b></h2>
+<fieldset><legend class="small" data-i18n="method">Choose the method supported by your host.</legend>
+<div class="modes">
+<label><input type="radio" name="transport" value="off" checked><span data-i18n="off">No email</span><small data-i18n="offHelp">Storage only</small></label>
+<label><input type="radio" name="transport" value="local"><span data-i18n="local">Web host</span><small data-i18n="localHelp">PHP mail()</small></label>
+<label><input type="radio" name="transport" value="smtp"><span data-i18n="smtp">SMTP</span><small data-i18n="smtpHelp">Authenticated</small></label>
+</div></fieldset>
+<div id="mailHint" style="margin-bottom:16px">
+<p id="offHint" data-i18n="offHint">For storage only, go to step 3. If your host also provides email, try Web host for notifications.</p>
+<p id="smtpHint" hidden data-i18n="smtpHint">Find outgoing SMTP settings supplied by your mail provider.</p>
+<p id="hostHint" hidden data-i18n="hostHint">If your host allows PHP mail, start with these two addresses.</p>
+<a data-guide="mail-guide.html#method" href="mail-guide.html?ui=en#method" target="_blank" rel="noopener" data-i18n="emailGuide">Email settings explained ↗</a>
+</div>
+<fieldset id="mail" hidden disabled>
+<p id="local" data-i18n="hostMail">Use the web server's mail service. Check that your host permits PHP mail().</p>
+<div class="duo">
+<label><span data-i18n="admin">Admin inbox</span><input type="email" name="to" required placeholder="team@example.org"><small data-i18n="adminHelp">The inbox you read regularly.</small></label>
+<label><span data-i18n="from">From address</span><input type="email" name="from" required placeholder="form@example.org"><small data-i18n="fromHelp">Shown as the sender.</small></label>
+</div>
+<p data-i18n="sender">Use an authorized sender on your domain. Keep the visitor's address out of From.</p>
+<fieldset id="smtp" disabled hidden>
+<div class="duo"><label><span data-i18n="smtpHost">SMTP host</span><input required name="host" placeholder="smtp.example.org" autocapitalize="none" spellcheck="false"></label>
+<label><span data-i18n="port">Port and encryption</span><select name="port"><option value="587">587 · STARTTLS</option><option value="465">465 · TLS</option></select></label></div>
+<div class="duo"><label><span data-i18n="username">Username</span><input name="user" required autocapitalize="none" spellcheck="false"></label>
+<label><span data-i18n="smtpPassword">SMTP password</span><input type="password" required name="password" autocomplete="new-password"></label></div>
+<p data-i18n="passwordHelp">Restrict access to the private folder. The password is stored there in plaintext. An app password may be required. OAuth-only accounts are unsupported.</p>
+</fieldset>
+<label class="check"><input type="checkbox" name="replyTo" value="yes"><span data-i18n="replyTo">Use the visitor's address for Reply-To on admin emails</span></label>
+<label class="check"><input type="checkbox" name="reply" value="yes"><span data-i18n="reply">Send an automatic reply (requires Turnstile)</span></label>
+<p data-i18n="replyHelp">Both use the first non-empty email field in form order.</p>
+<details><summary data-i18n="conditional">Conditional recipient</summary><label><span data-i18n="fieldId">Field ID</span><input name="route"></label><label><span data-i18n="equals">Equals</span><input name="equals"></label><label><span data-i18n="email">Email</span><input type="email" name="destination"></label></details>
+<button type="button" id="test" data-i18n="sendTest">Send test to admin</button>
+<output id="testStatus" role="status"></output>
+<div id="test-help"><a data-guide="mail-guide.html#trouble" href="mail-guide.html?ui=en#trouble" target="_blank" rel="noopener" data-i18n="troubleshoot">Troubleshoot delivery ↗</a></div>
+</fieldset>
+</section>
+<section>
+<h2><span>3</span><b data-i18n="finish">Finish setup</b></h2>
+<details id="integration"><summary>Cloudflare Turnstile / Webhook</summary>
+<label><span data-i18n="siteKey">Site key</span><input name="site"></label><label><span data-i18n="secretKey">Secret key</span><input type="password" name="secret" autocomplete="new-password"></label>
+<label><span data-i18n="webhook">HTTPS webhook</span><input name="webhook" type="url" placeholder="https://example.org/hooks/form"></label>
+<p data-i18n="webhookHelp">A webhook sends the answers to this URL.</p>
+</details>
+<label class="check"><input type="checkbox" name="private" value="yes" required><span data-i18n="private">I verified that the storage location is private across all domains, including broader public_html roots.</span></label>
+<button id="save" type="submit" disabled data-i18n="save">Save and lock setup</button>
+<output id="saveStatus" role="status"></output>
+</section>
+</form>
+<aside>
+<h2 data-i18n="asideTitle">Test your email</h2>
+<ol><li data-i18n="asideInbox">Enter the inbox you read.</li><li data-i18n="asideSender">Send from an address authorized by your provider. Use Reply-To for visitors.</li><li data-i18n="asideTest">Send a test and check the inbox and spam folder before saving.</li></ol>
+<hr><b data-i18n="asideTrouble">If the message does not arrive</b><p data-i18n="asideTroubleHelp">Check the recipient and the spam folder, then follow the guide below.</p>
+<a data-guide="mail-guide.html#trouble" href="mail-guide.html?ui=en#trouble" target="_blank" rel="noopener noreferrer" data-i18n="troubleshoot">Troubleshoot delivery ↗</a>
+<p><a data-guide="mail-guide.html#support" href="mail-guide.html?ui=en#support" target="_blank" rel="noopener" data-i18n="contactHost">Use the provider inquiry template ↗</a></p>
+</aside>
+</div>
+<section id="done" hidden><h2 data-i18n="done">Setup complete</h2><p data-i18n="doneHelp">Test a submission, verify storage and delivery, then share the form URL below.</p><a href="./index.html" data-i18n="openForm">Open form</a></section>
+</main>
+<script nonce="__NONCE__">
+/* SETUP_SCRIPT */
+</script>
+</body></html>

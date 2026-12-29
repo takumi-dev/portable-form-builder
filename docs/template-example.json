@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "name": "ヘアサロンの予約",
+  "title": "ヘアサロンの予約",
+  "intro": "髪のお悩みや、なりたい雰囲気をお聞かせください。",
+  "button": "予約を申し込む",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "radio",
+      "label": "ご来店",
+      "hint": "",
+      "desktop": {
+        "width": 12
+      },
+      "options": [
+        "初めて",
+        "再来"
+      ],
+      "required": true
+    },
+    {
+      "id": "f2",
+      "type": "select",
+      "label": "メニュー",
+      "hint": "",
+      "desktop": {
+        "width": 12
+      },
+      "options": [
+        "カット",
+        "カラー",
+        "カットとカラー",
+        "パーマ"
+      ],
+      "required": true
+    },
+    {
+      "id": "f3",
+      "type": "date",
+      "label": "希望日",
+      "hint": "",
+      "desktop": {
+        "width": 6
+      },
+      "required": true
+    },
+    {
+      "id": "f4",
+      "type": "select",
+      "label": "希望時間帯",
+      "hint": "",
+      "desktop": {
+        "width": 6
+      },
+      "options": [
+        "午前",
+        "午後",
+        "夕方以降"
+      ],
+      "required": true
+    },
+    {
+      "id": "f5",
+      "type": "text",
+      "label": "お名前",
+      "hint": "",
+      "desktop": {
+        "width": 6
+      },
+      "required": true
+    },
+    {
+      "id": "f6",
+      "type": "tel",
+      "label": "電話番号",
+      "hint": "",
+      "desktop": {
+        "width": 6
+      },
+      "required": true
+    },
+    {
+      "id": "f7",
+      "type": "textarea",
+      "label": "ご希望のスタイル",
+      "hint": "",
+      "desktop": {
+        "width": 12
+      },
+      "required": false
+    }
+  ],
+  "lang": "ja",
+  "theme": {
+    "accent": "#824958",
+    "ink": "#101116",
+    "bg": "#ffffff",
+    "field": "#ffffff",
+    "line": "#bdc6d0",
+    "focus": "#824958",
+    "end": "#00aaff",
+    "gradient": false,
+    "radius": 2,
+    "padding": 42,
+    "gap": 27,
+    "weight": 1,
+    "size": 32,
+    "width": 680,
+    "font": "Mincho",
+    "input": "Underlined",
+    "layout": "Grid",
+    "align": "center",
+    "shadow": 10,
+    "border": 0,
+    "art": "petals",
+    "image": "",
+    "logo": "",
+    "css": "",
+    "hover": "#824958",
+    "error": "#bd2d34",
+    "disabled": "#e9ecf1",
+    "titleWeight": 500,
+    "buttonAlign": "center",
+    "buttonRadius": 32,
+    "buttonHeight": 52
+  },
+  "draft": false,
+  "confirm": true,
+  "start": "",
+  "end": "",
+  "limit": 0,
+  "addresses": "",
+  "review": {
+    "title": "入力内容の確認",
+    "body": "",
+    "color": "#111827",
+    "bg": "#ffffff"
+  },
+  "success": {
+    "title": "ご希望を受け付けました",
+    "body": "担当者からの連絡をもってご予約が確定します。",
+    "color": "#111827",
+    "bg": "#ffffff"
+  },
+  "error": {
+    "title": "送信できませんでした",
+    "body": "入力内容と通信状況をご確認ください。",
+    "color": "#111827",
+    "bg": "#ffffff"
+  },
+  "subject": "【ヘアサロンの予約】受付のお知らせ",
+  "mail": "{{answers}}",
+  "replyDesign": {
+    "title": "ご希望を受け付けました",
+    "body": "",
+    "color": "#824958",
+    "bg": "#ffffff"
+  },
+  "reply": "ヘアサロンの予約へのお申し込み・お問い合わせをありがとうございます。\n担当者からの連絡をもってご予約が確定します。"
+}

@@ -1,0 +1,35 @@
+name: Publish builder
+on: workflow_dispatch
+permissions:
+  contents: read
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci && npm ci --prefix tests --ignore-scripts
+      - run: npm test && npm run test:dom
+      - run: node scripts/package-site.mjs
+      - run: node scripts/build-standalone-demo.mjs && node scripts/build-standalone-manuals.mjs && cp -R .tmp/standalone-demo .tmp/public-site/site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .tmp/public-site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v4

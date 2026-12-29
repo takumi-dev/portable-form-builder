@@ -1,0 +1,69 @@
+name: portable-form-builder-wordpress-test
+services:
+  db:
+    image: mariadb:10.11
+    pull_policy: never
+    environment:
+      MARIADB_ROOT_PASSWORD: portable-wp-test-root
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: portable-wp-test-db
+    tmpfs:
+      - /var/lib/mysql:size=256m
+    healthcheck:
+      test: ["CMD-SHELL","mariadb-admin ping --silent"]
+      interval: 3s
+      timeout: 3s
+      retries: 25
+    networks: [qa]
+  wordpress:
+    image: wordpress:php8.3-apache
+    pull_policy: never
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: portable-wp-test-db
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_HTTP_BLOCK_EXTERNAL', true);
+        define('AUTOMATIC_UPDATER_DISABLED', true);
+        define('DISABLE_WP_CRON', true);
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - wp:/var/www/html
+      - ./.tmp/embeds:/var/www/html/portable:ro
+      - ./tests/wordpress-fetch.php:/lab/wordpress-fetch.php:ro
+      - ./tests/wordpress-ssl.sh:/lab/wordpress-ssl.sh:ro
+    networks: [qa]
+  cli:
+    image: wordpress:cli-php8.3
+    pull_policy: never
+    profiles: [fixture]
+    user: "33:33"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: portable-wp-test-db
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_HTTP_BLOCK_EXTERNAL', true);
+        define('AUTOMATIC_UPDATER_DISABLED', true);
+        define('DISABLE_WP_CRON', true);
+    working_dir: /var/www/html
+    depends_on:
+      wordpress:
+        condition: service_started
+    volumes:
+      - wp:/var/www/html
+      - ./tests/wordpress-content.html:/lab/wordpress-content.html:ro
+    networks: [qa]
+volumes:
+  wp:
+networks:
+  qa:
+    internal: true
+    ipam:
+      config:
+        - subnet: '${PORTABLE_TEST_SUBNET:?Choose an unused local test subnet}'

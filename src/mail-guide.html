@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>Portable Form · メールが届かないとき / Email help</title>
+<link rel="stylesheet" href="guide.css"></head>
+<body><main>
+<header><b>Portable Form</b><a id="language" href="#english" lang="en">English</a></header>
+<article id="start">
+<h1>問い合わせメールを自分に届ける</h1>
+<p>まず自分宛てに、テストメールを1通送ってみましょう。送ってみた方は、下から当てはまるものを選んでください。</p>
+<section id="trouble">
+<h2>テストの結果はどうでしたか？</h2>
+<details><summary>まだ送っていない</summary><p>下の<a href="#method">送信方法の選び方</a>から進みます。設定画面は閉じずに残しておくと、説明と見比べられます。</p></details>
+<details><summary>受信箱に届いた</summary><p>メールを開き、差出人が自分で指定したアドレスになっていれば、今回のテストは成功です。設定画面に戻って保存先の安全を確認し、設定を保存します。</p><p>最後に実際のフォームから架空の内容で1件送り、回答が届くか確認します。自動返信を使う場合は、フォームのメール欄に自分の別のアドレスを入れ、そちらにも届くか確認してください。テスト送信では自動返信は届きません。</p></details>
+<details><summary>迷惑メールフォルダに入った</summary><ol><li>自分が送ったテストメールかどうか、件名と差出人を確認します。</li><li>設定画面の「送信元のアドレス」が、契約先で送信を許可された自分のアドレスか確認します。入力者のアドレスや、受信に使っているだけの別サービスのアドレスにしていませんか？</li><li>合っていれば、<a href="#gmail">Gmailで結果を確認</a>するか、下の<a href="#support">問い合わせ文</a>を使って送信サービスの会社に相談します。</li></ol><p>自分の受信箱で「迷惑メールではない」と指定しても、ほかの人の受信箱で同じ扱いになるとは限りません。</p></details>
+<details><summary>送れたと表示されたのに、どこにもない</summary><ol><li>「通知を受け取るアドレス」を1文字ずつ確認します。複数のメールアカウントがある場合は、そのアドレスの受信箱を開きます。</li><li>迷惑メール、ごみ箱、振り分け先も含めて、件名 <code>Portable - delivery test</code> を探します。少し待ってから再確認します。</li><li>差出人の受信箱に、配達できなかったというお知らせが来ていないか確認します。届かなければ、送った日時を控えて<a href="#support">契約先に確認</a>します。</li></ol><p>「送信処理を受け付けました」はメールを送り出す段階まで進んだという意味です。受信先に届いたかどうかは、受信箱で確認します。</p></details>
+<details><summary>画面にエラーが出て、送れない</summary><p>「セットアップキー」と出たら、今回転送したZIPと一緒に表示されたキーをもう一度入力します。</p><p>「設置先のメール」を選んだ場合は、サーバー会社に「PHPからメールを送れますか？ 送信元に使えるアドレスはどれですか？」と聞いてください。</p><p>「外部SMTP」を選んだ場合は、<a href="#smtp">4つの入力欄</a>を確認します。パスワードがわからないときは推測せず、契約先の確認・再発行方法に従います。修正後は前のテストから15秒以上空けて試します。</p></details>
+<details><summary>自分には届くが、お客様への自動返信が届かない</summary><p>テストボタンは管理者宛ての確認専用です。「入力者にも受付メールを送る」を選び、自動送信の悪用を防ぐ Cloudflare Turnstile の2つのキーを設定します。実際のフォームで最初のメール欄に自分の別の受信アドレスを入れ、送信後に受信箱と迷惑メールを確認します。</p><p>すでに設定を保存している場合は、設定ファイルを削除せずに管理者へ相談してください。</p></details>
+</section>
+<section id="method"><h2><span class="n">01</span>どの方法で送りますか？</h2>
+<p><strong>ホームページの会社でメールアドレスも作った方</strong><br>まず「設置先のメール」を選びます。サーバー会社がフォームからの送信（PHP mail）を許可していれば、メールのパスワードを入力せずに試せます。</p>
+<p><strong>メールを別の会社で契約している方</strong><br>「外部SMTP」を選ぶと、その会社のメール送信機能を使えます。SMTPはメールを送り出す仕組みの名前です。</p>
+<details id="smtp"><summary>外部SMTPの4つの欄には何を入れる？</summary>
+<p>メール会社の管理画面や案内メールで「メールソフトの設定」を探します。「送信用」または「SMTP」と書かれた情報を使います。受信用のPOPやIMAPは使いません。</p>
+<dl><dt>SMTPサーバー</dt><dd>送信メールサーバー名。例は <code>smtp.example.org</code> です。</dd><dt>ポートと暗号化</dt><dd>契約先の指定に合わせて、587（STARTTLS）か465（TLS）を選びます。</dd><dt>ユーザー名</dt><dd>メール会社が指定するログイン名です。メールアドレス全体の場合もあります。</dd><dt>SMTPパスワード</dt><dd>メールを送るためのパスワードです。専用のアプリパスワードが必要な場合があります。フォームのセットアップキーとは別です。</dd></dl>
+<p>OAuthというログイン方法しか使えないサービスには対応していません。パスワードは設置先の非公開フォルダに平文で保存されます。ファイルへのアクセスを管理者だけに制限してください。</p></details>
+<p><strong>回答を保存するだけでよい方</strong><br>「CSV」などの保存先と「送信しない」を選べば、メールの設定はここで終わりです。</p></section>
+<section><h2><span class="n">02</span>2つのアドレスを入力する</h2>
+<p>お店のサイトで問い合わせを受ける例を見てみましょう。アドレスは説明用です。自分のものに置き換えてください。</p>
+<div class="example"><b>自分の受信箱に届くメールの例</b><dl><dt>差出人</dt><dd><code>form@example.org</code><br>お店が送信に使うアドレス</dd><dt>宛先</dt><dd><code>team@example.org</code><br>担当者が毎日読むアドレス</dd></dl></div>
+<ol><li><b>通知を受け取るアドレス</b>には、担当者が読む宛先を入れます。普段使う受信箱で構いません。</li><li><b>送信元のアドレス</b>には、手順1で選んだ会社から送信を許可された差出人を入れます。お客様のアドレスをここに入れると、お客様になりすましていると判断されることがあります。</li></ol>
+<p>届いた通知に「返信」を押してお客様に返したいときは、「管理者が『返信』を押すと入力者宛てにする（Reply-To）」にチェックします。返信前に宛先を確認してください。</p></section>
+<section><h2><span class="n">03</span>1通送って、受信箱を見る</h2>
+<p>初期設定画面で「管理者宛てにテスト送信」を押します。設定はまだ保存されません。画面を開いたまま、宛先に指定したメールの受信箱を確認します。</p>
+<a href="#trouble">テスト結果別の手順に戻る ↑</a></section>
+<section id="support"><h2>わからないときは、この文章で相談できます</h2>
+<p>「設置先のメール」ならサーバー会社に、「外部SMTP」ならメール会社に送ってください。角括弧の中は書き換えます。</p>
+<aside><address id="question">ホームページの問い合わせフォームから、［設置先のメール／外部SMTP］を使い、［日時］にテスト送信しました。結果は［届かない／迷惑メールに入る／送信エラー］です。
+この契約で送信元に使えるアドレスと、メールを送るために必要な設定を教えてください。SPF・DKIM・DMARCは設定済みですか？ 私の側で作業が必要な場合は、今のメールを使い続けながら設定する手順と、操作する画面を教えてください。</address></aside>
+<button id="copy" type="button">問い合わせ文をコピー</button> <small id="copied" role="status"></small>
+<p>パスワード、セットアップキー、実際のお客様の情報は送らないでください。</p></section>
+<section id="gmail"><h2>もう少し調べたい方へ</h2>
+<details><summary>パソコン版Gmailで、メールが信用されたか確認する</summary>
+<ol><li>テストメールを開きます。画面全体の右上ではなく、<strong>メール本文の上にある返信矢印の横</strong>の「︙」を押します。</li><li>「メッセージのソースを表示」を選びます。</li><li>新しい画面の上の方で、SPF、DKIM、DMARCの横にある英語を見ます。</li></ol>
+<dl><dt>PASS</dt><dd>その確認項目は合格です。合格しても必ず受信箱に届くとは限りません。</dd><dt>FAIL</dt><dd>確認に失敗しました。該当する項目名と結果を契約先に伝えます。</dd><dt>NONE・表示なし</dt><dd>設定や署名がない場合などがあります。契約先に確認します。</dd></dl>
+<p>メールのソース全文にはアドレスなどが含まれます。全文を公開しないでください。</p></details>
+<details><summary>SPF・DKIM・DMARCって何？</summary>
+<p>メールアドレスの @ より後ろの部分を「ドメイン」といいます。<code>form@example.org</code> なら <b>example.org</b> です。メールを受け取る側は、そのドメインを勝手に使う人がいないか確かめます。</p>
+<h3>SPF　ここから送っていい？</h3><p>送信に使ったサーバーが、配送用の差出人ドメインから許可されているか確かめます。配送用の差出人と、受信箱で見える差出人は異なる場合があります。</p>
+<h3>DKIM　署名は本物？</h3><p>送信サービスがメールに電子署名を付けます。受け取る側は、署名したドメインと、署名された部分が途中で書き換わっていないかを確認できます。</p>
+<h3>DMARC　表示された差出人とつながっている？</h3><p>SPFかDKIMの少なくとも一方が合格し、そのドメインと、受信箱で見える差出人のドメインがルールに沿って一致するかを確かめます。失敗した場合の扱いも、ドメインの管理者が指定できます。</p></details>
+<details><summary>契約先から「DNSを設定してください」と言われたら</summary>
+<p>DNSは、ドメインの設定を公開しておく仕組みです。設定がすでに済んでいることもあるので、先に契約先に確認します。</p>
+<ol><li>ドメインのDNSを管理しているサービスを確認し、今の設定を控えます。ホームページやメールの会社と別の場合もあります。</li><li>SPFは同じ名前に <code>v=spf1</code> で始まる設定を2つ作れません。すでにあれば、普段使っている他のメールにも影響がないよう、契約先にまとめ方を確認します。</li><li>DKIMはメール会社の画面で署名を有効にし、指示された名前と値だけを登録します。秘密鍵は公開しません。</li><li>DMARCをいきなり拒否設定にしたり、既存の設定を弱めたりしないでください。ほかの送信元も含めて管理者に相談します。</li></ol>
+<p>変更が反映されたら、同じフォームからもう一度テストします。</p></details></section>
+</article>
+<article id="english" lang="en"><h1>Get form notifications in your inbox</h1>
+<section><h2>1. Choose a sender</h2><p>Use Web host if your host allows PHP mail. For a separate mail provider, use its outgoing SMTP host, username, password and either 587 STARTTLS or 465 TLS. OAuth-only sign-in is unsupported. SMTP credentials are stored in plaintext outside the web root. Choose No email with CSV if you only need saved responses.</p>
+<h2>2. Set both addresses</h2><p>Admin inbox is the mailbox you check. From is an address your provider lets you send from. Use Reply-To if you want to reply to the visitor.</p>
+<h2>3. Send a test to yourself</h2><p>Check for “Portable - delivery test” before saving. This test does not send automatic replies. Verify the live form separately after setup.</p></section>
+<section><h2>Troubleshooting</h2>
+<details><summary>Sent, but missing</summary><p>Check the address, spam folder, filters and bounce notices. Ask your provider to trace the test by time. Never share passwords or the setup key.</p></details>
+<details><summary>In spam</summary><p>Check the authorized From address. In desktop Gmail choose More next to Reply → Show original. Ask your provider to check the results. SPF verifies the sending server for the envelope domain. DKIM verifies a signature. DMARC needs a passing SPF or DKIM domain aligned with the visible From. Passing does not guarantee inbox placement.</p></details>
+<details><summary>Authentication failed</summary><p>Ask your provider to confirm its sending settings and DNS instructions. Keep one SPF record per name and preserve existing senders. Enable DKIM signing, never publish private keys and check all senders before changing DMARC enforcement.</p></details></section></article>
+<footer><a href="https://support.google.com/mail/answer/81126?hl=ja">Google メール送信者のガイドライン</a> · <a href="https://support.google.com/mail/answer/29436?hl=ja">Gmail 詳細ヘッダー</a> · <a href="https://www.rfc-editor.org/rfc/rfc7208.html">SPF RFC 7208</a></footer>
+</main>
+<script>
+document.getElementById('copy').onclick=async()=>{
+ const question=document.getElementById('question'),status=document.getElementById('copied');
+ try{
+ await navigator.clipboard.writeText(question.textContent);
+ status.textContent='コピーしました。角括弧の中を書き換えてください。';
+ }catch{
+ const range=document.createRange();
+ range.selectNodeContents(question);
+ const selection=window.getSelection();
+ selection.removeAllRanges();selection.addRange(range);
+ status.textContent='選択した文章を手動でコピーしてください。';
+ }
+};
+</script><script src="guide.js"></script></body></html>

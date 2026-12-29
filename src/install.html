@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Portable Form · フォームの設置手順 / Installation</title>
+<link rel="stylesheet" href="guide.css"></head>
+<body><main>
+<header><b>Portable Form</b><a id="language" href="#english" lang="en">English</a></header>
+<article id="start">
+<h1>作ったフォームをサイトに置く</h1>
+<p>レンタルサーバーをお使いの方は、次の5つを順に進めてください。説明では、サイトの中に <code>contact</code> という新しいフォルダを作ります。</p>
+<nav><a href="#transfer">転送する場所</a><a href="#where">設定画面の開き方</a><a href="#help">うまくいかないとき</a><a href="#api">外部APIを選んだ方</a></nav>
+<div class="tools"><b>設置チェックリスト</b><output id="count" aria-live="polite">0 / 5</output></div>
+<progress max="5" value="0" aria-label="完了した手順"></progress>
+<small>チェックはこのページを開いている間だけ残ります。</small>
+<section><h2><span class="n">01</span>契約中のサーバーを確認する</h2>
+<p>ホームページを置いている会社の管理画面を開きます。PHPは、フォームの回答を受け取って処理するための機能です。次の3点を確認します。</p>
+<ul><li>サイトのアドレスが <code>https://</code> で始まる。</li><li>PHP 8.2以上を使える。</li><li>回答や設定を、ウェブから見えない場所に保存できる。</li></ul>
+<details><summary>3つ目がわからない。何と聞けばいい？</summary>
+<p>サーバー会社のサポートに、次の文章を送ってください。</p>
+<aside>PHPフォームを設置します。公開フォルダ（DOCUMENT_ROOT）の外（入れ子の public_html があればその外）に、PHPから非公開フォルダを作成して書き込めますか？ その保存場所は、ほかのドメインからも閲覧できませんか？ PHP 8.2以上で mbstring、fileinfo、session を利用できますか？</aside>
+<p>非公開であることがわからない場合は、設置を止めて回答を待ちます。メールだけを使う場合も、設定の保管場所が必要です。</p></details>
+<label class="check"><input type="checkbox">サーバーが3つの条件を満たすことを確認した</label></section>
+<section><h2><span class="n">02</span>ZIPとセットアップキーを保管する</h2>
+<p>編集画面の右上で「出力」を押し、「レンタルサーバーに設置」を選んで「設置用ZIPを保存」を押します。ZIPは、必要なファイルを1つにまとめたものです。</p>
+<div class="example"><b>パソコンに保存するもの</b><dl><dt>portable-form.zip</dt><dd>サーバーに置くファイル一式です。ブラウザのダウンロード履歴から保存場所を開けます。</dd><dt>セットアップキー</dt><dd>初期設定をする人だけが使う合鍵です。画面を閉じる前にパスワード管理アプリなどへ控えます。</dd></dl></div>
+<p>キーはZIPを作るたびに変わります。初期設定前に紛失した場合は、もう一度出力して、新しいZIPとキーをセットで使ってください。編集中のデータも残したい場合は、左上のメニューから「JSONを保存」を選びます。</p>
+<label class="check"><input type="checkbox">ZIPと、このZIP用のキーを別々に保管した</label></section>
+<section id="transfer"><h2><span class="n">03</span>ZIPを開いて中身を転送する</h2>
+<ol><li>パソコンでZIPを展開します。Macではダブルクリック、Windowsでは右クリックして「すべて展開」を選びます。</li>
+<li>契約先のファイルマネージャー、または転送ソフト（SFTP・FTPS）を開きます。サイトの公開フォルダを探します。名前は契約先により異なります。</li>
+<li>公開フォルダの中に、新しい空の <code>contact</code> フォルダを作ります。すでに使っているフォルダには上書きしません。</li>
+<li>展開したフォルダを開き、<strong>中にあるファイルとフォルダをすべて</strong>選び、サーバーの <code>contact</code> の中に転送します。</li></ol>
+<div class="example"><b>転送後のサーバーで見える場所の例</b><p><code>public_html/contact/index.html</code><br><code>public_html/contact/setup.php</code><br><code>public_html/contact/mail/</code></p><small>これは一部です。ほかのファイルも必要です。<code>contact/portable-form/setup.php</code> のようにフォルダが二重になっていないか確認します。</small></div>
+<aside class="warn">セットアップキー、編集用の <code>project.json</code>、ZIPそのものはサーバーに置かないでください。</aside>
+<label class="check"><input type="checkbox">サーバーの contact の直下に index.html と setup.php がある</label></section>
+<section id="where"><h2><span class="n">04</span>ブラウザで初期設定を開く</h2>
+<p>アドレス欄に、ご自身のサイトのURLと設置したフォルダ名、その後ろに <code>/setup.php</code> を入力します。パソコン上のファイルを直接開いても設定はできません。</p>
+<div class="example">
+<label for="folder"><b>設置したフォルダのURLを入れて確認</b></label>
+<input id="folder" type="url" autocomplete="off" spellcheck="false" placeholder="https://example.org/contact/">
+<small>例のドメインを自分のものに置き換えます。ここで入力した内容は送信しません。キーは入れないでください。</small>
+<p id="bad-url" role="alert" hidden>https:// から始まるフォルダのURLを入力します。ファイル名、パスワード、? 以降の文字は除いてください。</p>
+<dl id="locations" aria-live="polite"><dt>管理者が開く</dt><dd><code id="setup-url">https://example.org/contact/setup.php</code></dd><dt>利用者が開く</dt><dd><code id="form-url">https://example.org/contact/index.html</code></dd></dl></div>
+<p>「フォームの初期設定」が表示されたら、手順2のキーを入力します。最初は「CSV」を選ぶと、回答を表形式のファイルに保存できます。</p>
+<ul><li><b>メールが要らない</b>場合は「送信しない」のまま進みます。</li><li><b>メールでも受け取りたい</b>場合は送信方法を選び、「管理者宛てにテスト送信」を押します。自分の受信箱に届くまで保存を待ちます。<a href="mail-guide.html" target="_blank" rel="noopener">メール設定を順に見る ↗</a></li></ul>
+<p>手順1で保存先の安全を確認できたらチェックを入れて、「設定を保存してロック」を押します。保存後はこの画面から設定を変更できません。</p>
+<label class="check"><input type="checkbox">設置完了の画面が表示された</label></section>
+<section><h2><span class="n">05</span>自分で1件送ってみる</h2>
+<p>「フォームを開く」を押して、氏名欄に「テスト」、メール欄には自分で確認できるアドレスを入力し、送信します。通知を使う場合は、回答内容が自分に届くか確認します。自動返信を使う場合は入力者側の受信箱も確認します。</p>
+<p>CSVを選んだ場合は、公開フォルダの外（入れ子の public_html があればその外）の <code>.portable-</code> から始まる非公開フォルダで、回答が1件増えたか確認します。隠しファイルの表示が必要な場合があります。</p>
+<p>確認が済んだら、サイトの「お問い合わせ」ボタンから <strong>index.html</strong> にリンクします。<code>setup.php</code> は管理者の初期設定専用です。</p>
+<details><summary>今あるページの途中にフォームを表示したい</summary><p>ビルダーの「出力」→「既存ページに埋め込む」を開き、フォームを置いた場所に合わせてコードをコピーします。たとえば、サイトの一番上にある contact フォルダなら <code>/contact/</code> を指定します。元のページのHTMLで、表示したい場所に貼り付けます。別のフォームの中は避けてください。埋め込んだページでもう一度テストします。</p></details>
+<label class="check"><input type="checkbox">利用者が開くページから送信し、回答を確認した</label></section>
+<section id="help"><h2>うまくいかないとき</h2>
+<details><summary>404 と表示される</summary><p>初期設定の前なら、手順3で確認したフォルダ名と、ブラウザのURLが一致するか確認してください。設定を保存した後は、他の人が再設定できないように setup.php は404になります。利用者向けの index.html を開きます。</p></details>
+<details><summary>503 や「×」が表示される</summary><p>手順1の問い合わせ文を使い、表示された「×」の項目も伝えてください。フォルダを誰でも書き込める状態に変更しないでください。</p></details>
+<details><summary>PHPの文字列が見える、ファイルがダウンロードされる</summary><p>設置を中断し、転送したファイルを公開場所から外してください。PHPを使えるか契約先に確認し、新しいZIPとキーでやり直します。</p></details>
+<details><summary>フォームに「送信しました」と表示されたのに届かない</summary><p>まず保存先に回答があるか確認します。重複を避けるため、何度も送信せずに<a href="mail-guide.html#trouble">届かない場合の確認手順</a>を開きます。</p></details>
+</section>
+</article>
+<article id="api"><h2>外部APIを選んだ方</h2>
+<p>すでに回答を受け取る仕組みを用意している場合の手順です。通常のレンタルサーバー版は手順1～5で完了です。</p>
+<ol><li>「出力」で、回答を受け取るHTTPSのURLを指定します。URLは公開されます。秘密のキーは入力しません。</li><li>ZIPを展開し、中身を新しいフォルダに転送します。この方式にはセットアップキーや setup.php はありません。</li><li>index.html からテスト送信し、指定先で受信を確認します。入力の検証、保存、メール通知、不正送信対策は受信側で設定します。</li></ol></article>
+<article id="english" lang="en"><h1>Install your form</h1>
+<ol><li>Confirm HTTPS, PHP 8.2+, sessions, mbstring and fileinfo. Ask your host to confirm that PHP can create private storage above the document root, inaccessible from every domain.</li>
+<li>Choose Export → Web hosting. Save the ZIP and its matching setup key separately. Each new export generates a different key.</li>
+<li>Extract the archive. Upload all contents via your host’s file manager or SFTP into a new empty folder such as <code>contact</code> in the public site folder. Keep the ZIP, project JSON and key off the server.</li>
+<li>Visit <code>https://example.org/contact/setup.php</code> on your own domain. Enter the key, choose storage and optionally <a href="mail-guide.html#english">test delivery</a>. Verify private storage before saving. Saving locks setup and makes this URL return 404.</li>
+<li>Open <code>https://example.org/contact/index.html</code> on your domain. Submit a test and verify storage and delivery. Link to that page or copy the optional embed code from Export.</li></ol>
+<h2 id="english-api">External API</h2><p>Use an existing public HTTPS endpoint without secrets. Extract the ZIP and upload its contents into an empty site folder. No PHP setup or key is included. Test from index.html and check receipt at the endpoint. Your API handles validation, anti-abuse, storage and delivery.</p></article>
+</main>
+<script>
+const boxes=document.querySelectorAll('.check input');
+function countSteps(){
+ const n=Array.from(boxes).filter(el=>el.checked).length;
+ document.querySelector('progress').value=n;
+ document.getElementById('count').textContent=n+' / '+boxes.length;
+}
+boxes.forEach(box=>box.onchange=countSteps);
+countSteps();
+const folder=document.getElementById('folder');
+folder.oninput=()=>{
+ let valid=false;
+ try{
+ const u=new URL(folder.value.trim()||folder.placeholder);
+ valid=u.protocol==='https:'&&!u.username&&!u.password&&!u.search&&!u.hash&&!u.pathname.endsWith('.php')&&!/\.html?$/i.test(u.pathname);
+ if(valid){
+ const base=u.href.replace(/\/?$/,'/');
+ document.getElementById('setup-url').textContent=base+'setup.php';
+ document.getElementById('form-url').textContent=base+'index.html';
+ }
+ }catch{}
+ document.getElementById('bad-url').hidden=valid;
+ document.getElementById('locations').hidden=!valid;
+};
+</script><script src="guide.js"></script></body></html>

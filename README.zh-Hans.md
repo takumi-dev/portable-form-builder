@@ -1,0 +1,98 @@
+# Portable Form Builder
+
+[English](README.md) · [日本語](README.ja.md) · 简体中文 · [繁體中文](README.zh-Hant.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português (Brasil)](README.pt-BR.md)
+
+**[打开在线表单编辑器](https://takumi-dev.github.io/portable-form-builder/?ui=zh-Hans)**
+
+[官方网站](https://takumi-dev.github.io/portable-form-builder/site/?lang=zh-Hans) · [试用网页内嵌表单](https://takumi-dev.github.io/portable-form-builder/site/embed-demo.html?lang=zh-Hans) · [图文使用手册](https://takumi-dev.github.io/portable-form-builder/site/guide/zh-Hans.html)
+
+您可以直接在在线演示中制作表单、预览效果，并下载用于安装的 ZIP 文件。不需要在电脑安装软件。
+
+**自由设计，完整导出，自主部署。**
+
+在浏览器中制作联系表单、预约表单、申请和多步骤问卷。完成后可下载文件并安装到自己的网站或虚拟主机，也能将表单显示在已有网页中。
+
+无需注册账号，即可使用从设计到导出的所有功能，没有导出次数限制或强制品牌标识。
+
+## 可以做什么
+
+- **自由设计。** 调整字段位置、间距、字体、颜色和响应式布局，从 84 个模板开始，也可以[添加、导入并保存自己的模板](docs/TEMPLATES.zh-Hans.md)，反复使用。
+- **嵌入现有网站。** 将完成的表单作为独立页面使用，或显示在已有网站的页面中。[安装与嵌入说明](docs/INSTALL.zh-Hans.md)。
+- **由您掌控数据。** 设计内容保存在浏览器或您保存的 JSON 中；表单回答由您选择的服务器或接收系统处理，不会发送至开发者的服务器。
+- 支持条件字段、计算、确认页、附件、数据保存和邮件通知，无导出次数限制或强制品牌标记。
+- 编辑器界面语言与表单运行时语言是独立设置，均可选择英语、日语、简体中文、繁体中文、韩语、西班牙语、法语、德语和巴西葡萄牙语，共 9 种语言。更改界面语言不会自动翻译您编写的字段、提示或已有模板。安装和邮件设置向导也支持这 9 种语言。
+
+## 界面预览（以下截图为英文版）
+
+![桌面表单编辑器](docs/images/editor-en.png)
+
+| 手机预览 | 部署 ZIP 导出 | 初次设置 |
+| --- | --- | --- |
+| ![移动设备预览](docs/images/mobile-en.png) | ![ZIP 导出设置](docs/images/export-en.png) | ![服务器上的初次设置向导](docs/images/setup-en.png) |
+
+正式收集回答前，请在自己的部署环境中确认 HTTPS、私有存储、防滥用措施和邮件送达。不要在编辑器或项目 JSON 中保存密码、密钥或其他敏感信息。
+
+[从制作表单到发布](docs/INSTALL.zh-Hans.md) · [编辑器操作手册](docs/USER-GUIDE.zh-Hans.md) · [个人信息与安全](SECURITY.zh-Hans.md)
+
+[邮件设置与防垃圾邮件指南](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=zh-Hans)
+
+## 模板
+
+内置 84 个可编辑的起点，其中 80 个带有照片。您可以按行业、用途及表单语言筛选，先预览再应用设计或替换整个表单。模板保留其原始语言，修改其中的文字即可适合目标读者。
+
+**[交互式模板图库](https://takumi-dev.github.io/portable-form-builder/collection.html?ui=zh-Hans)** · [照片和模板编辑说明](docs/TEMPLATES.zh-Hans.md)
+
+![模板浏览器](docs/images/templates-en.png)
+
+| 企业咨询 | 会议报名 |
+| --- | --- |
+| ![企业咨询表单模板](docs/images/template-1-en.png) | ![会议报名表单模板](docs/images/template-2-en.png) |
+
+## 开始使用
+
+1. [打开在线表单编辑器](https://takumi-dev.github.io/portable-form-builder/?ui=zh-Hans)，选择一个模板或开始新表单。
+2. 添加、选择并修改问题，设置名称、宽度、必填项、样式和颜色。在预览中检查不同屏幕尺寸和确认页面。预览不会提交真实回答。
+3. 将项目 JSON 保存在电脑中，以便以后再次编辑。并通过「导出」直接下载部署 ZIP。
+4. 在主机上新建文件夹，上传 ZIP 解压后的所有内容。使用 PHP 版时，将导出时显示的安装密钥妥善记录在电脑中。使用安装密钥前往设置页面，选择回答的保存和邮件通知方式，确认可以安全接收回答后再公开表单。
+
+**[查看完整的操作手册](docs/USER-GUIDE.zh-Hans.md)** · **[逐步安装和发布表单](docs/INSTALL.zh-Hans.md)**
+
+## 已测试环境
+
+开发期间测试了 macOS 上实际安装的 Chrome、Firefox 和 Safari，以及自动化测试中的 Chromium、Firefox、WebKit 的桌面和手机尺寸。也验证了 PHP 8.2–8.5、Apache、nginx/PHP-FPM、CSV、SQLite、MySQL/MariaDB、HTTPS 共享主机以及 HTML、Bootstrap、Tailwind 和 WordPress 嵌入。正式收集回答前，请确认自己的部署环境。
+
+遇到问题时，请在 [Issue](https://github.com/takumi-dev/portable-form-builder/issues) 中提供浏览器、PHP 版本及复现步骤，不要附上真实回答或凭据。安全漏洞请按[安全说明](SECURITY.zh-Hans.md)私下报告。
+
+## 开发者资料
+
+<details>
+<summary>本地运行、部署与嵌入、技术规范和测试</summary>
+
+若需本地运行，安装 Node 24 和 npm 后，在项目根目录运行：
+
+```sh
+npm ci
+npm run build
+```
+
+在现代浏览器打开 `dist/index.html`，或通过 HTTPS 提供 `dist/`。
+
+### 部署与嵌入
+
+将解压后的表单放入现有网站同源的 HTTPS 路径，例如 `contact/`。在 HTML 正文内（而不是另一个表单内部）添加：
+
+```html
+<script src="./contact/form.js" data-mode="namespace"></script>
+```
+
+可以用 `data-mode="shadow"` 隔离宿主网站的 CSS，或使用 iframe。静态 API 模式发送 multipart/form-data；您的服务端需实现权限校验、防滥用、限流、数据存储和通知。不要在 URL 中包含 API 密钥。
+
+### 技术规范及许可证
+
+[运行时契约](docs/CONTRACT.zh-Hans.md) · [版本 1 JSON 结构](src/schema.json) · [模板制作规则](docs/TEMPLATE-AGENT.zh-Hans.md) · [第三方许可证](docs/THIRD-PARTY.zh-Hans.md) · [更新记录](CHANGELOG.zh-Hans.md)
+
+项目自身代码采用 MIT 许可证。第三方组件仍遵循各自的许可证（如随附的 PHPMailer 采用 LGPL-2.1），再分发时应保留相关许可证与版权声明。 [MIT](LICENSE) · [PHPMailer](vendor/mail/LICENSE)
+
+[本地预览、Docker 及测试步骤](docs/LOCAL.zh-Hans.md)
+
+</details>
