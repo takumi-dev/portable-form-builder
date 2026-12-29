@@ -122,6 +122,7 @@ test("integer arithmetic bounds", () => {
 test("snippets", () => {
   assert.match(snippet("../forms/", "php", false), /__DIR__/);
   assert.match(snippet("/forms/", "shadow", false), /data-mode="shadow"/);
+  assert.match(snippet("/forms/", "fields", false), /data-mode="fields"/);
   assert.match(snippet("https://example.org/x/", "iframe", false), /iframe/);
   assert.throws(() => snippet('foo"/', "namespace", false));
   assert.throws(() => snippet("./", "php", true));

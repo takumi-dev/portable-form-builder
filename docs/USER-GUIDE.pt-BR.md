@@ -137,6 +137,20 @@ Para o procedimento completo, consulte o [manual de instalação](INSTALL.pt-BR.
 
 ![Guia de instalação](images/install-en.png)
 
+## Mostrar apenas os campos em um site existente
+
+Em Exportar, abra Incorporar em uma página existente e escolha **Apenas campos (sem moldura externa)**. O título, a capa, o fundo, a moldura e a sombra do formulário ficam ocultos, deixando o fundo do site visível. O formulário ocupa a largura disponível e herda a tipografia básica. Rótulos, campos, botão de envio, validação e confirmação permanecem; as cores dos campos e botões seguem o design escolhido.
+
+Escolha Manter o design completo se desejar mostrar também o título, a capa e a moldura. A página independente não muda.
+
+[Testar as duas aparências no exemplo](https://takumi-dev.github.io/portable-form-builder/site/embed-demo.html?lang=pt-BR)
+
+| Apenas campos (sem moldura) | Design completo |
+| --- | --- |
+| ![Apenas campos (sem moldura)](images/embedded-fields-en.png) | ![Design completo](images/embedded-design-en.png) |
+
+![Escolher o modo de exibição na exportação](images/embed-settings-en.png)
+
 ## 10. Lista de verificação antes de publicar
 
 - [ ] O formulário instalado na hospedagem abre por HTTPS.

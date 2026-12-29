@@ -36,6 +36,18 @@
 
 [郵件設定與避免垃圾郵件的指南](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=zh-Hant)
 
+## 在現有網頁中僅顯示輸入項目
+
+在匯出畫面開啟「嵌入現有頁面」，選擇 **僅顯示輸入項目（無外框）**。表單標題、封面、背景、外框及陰影會隱藏，保留網站背景。表單使用頁面可用寬度，並繼承基本字型。問題標籤、輸入項目、送出按鈕、驗證和確認畫面均保留，輸入項目及按鈕色彩維持表單設定。
+
+如果也想顯示表單標題、封面和外框，請選擇保留完整表單設計。獨立頁面不受影響。
+
+[在實際範例中切換兩種顯示效果](https://takumi-dev.github.io/portable-form-builder/site/embed-demo.html?lang=zh-Hant)
+
+| 僅顯示輸入項目（無外框） | 完整表單設計 |
+| --- | --- |
+| ![僅顯示輸入項目（無外框）](docs/images/embedded-fields-en.png) | ![完整表單設計](docs/images/embedded-design-en.png) |
+
 ## 範本
 
 內建 84 個可編輯的起點，其中 80 個附有照片。可依產業、用途與表單語言篩選，先預覽再套用設計或取代整份表單。範本保留原始語言，修改其中的文字即可符合目標讀者。
@@ -82,7 +94,7 @@ npm run build
 將解壓縮的表單放在既有網站同源的 HTTPS 路徑，例如 `contact/`。在 HTML 主體中（不可在另一個表單內部）加入：
 
 ```html
-<script src="./contact/form.js" data-mode="namespace"></script>
+<script src="./contact/form.js" data-mode="fields"></script>
 ```
 
 可用 `data-mode="shadow"` 隔離宿主網站的 CSS，或是使用 iframe。靜態 API 模式送出 multipart/form-data；您的伺服器須負責驗證、防濫用、速率限制、資料儲存及通知。請勿將 API 金鑰放在 URL 中。

@@ -113,6 +113,20 @@ Bestätige den privaten Speicherort mit dem Kontrollkästchen und speichere. Die
 
 Entferne anschließend `setup.php`. Nun kannst du die Formularadresse auf deiner Website oder in sozialen Netzwerken teilen. Verschiebe die Antwort-CSV nicht in den öffentlichen Ordner.
 
+## Nur Eingabefelder auf einer bestehenden Website anzeigen
+
+Öffnen Sie beim Export die Einbettung und wählen Sie **Nur Felder (ohne äußeren Rahmen)**. Titel, Titelbild, Hintergrund, Außenrahmen und Schatten des Formulars werden ausgeblendet, der Seitenhintergrund bleibt sichtbar. Das Formular nutzt die verfügbare Breite und übernimmt die grundlegende Schrift der Website. Beschriftungen, Felder, Absenden, Validierung und Bestätigung bleiben erhalten; die gewählten Farben für Felder und Schaltflächen bleiben bestehen.
+
+Wählen Sie Vollständiges Formulardesign beibehalten, wenn auch Titel, Titelbild und Rahmen sichtbar sein sollen. Die eigenständige Seite bleibt unverändert.
+
+[Beide Darstellungen im Beispiel ausprobieren](https://takumi-dev.github.io/portable-form-builder/site/embed-demo.html?lang=de)
+
+| Nur Felder (ohne Rahmen) | Vollständiges Design |
+| --- | --- |
+| ![Nur Felder (ohne Rahmen)](images/embedded-fields-en.png) | ![Vollständiges Design](images/embedded-design-en.png) |
+
+![Anzeige beim Export auswählen](images/embed-settings-en.png)
+
 ## Bei Problemen
 
 | Symptom | Zuerst prüfen |

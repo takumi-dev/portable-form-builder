@@ -30,6 +30,18 @@ Crea formularios de contacto, reservas, solicitudes y cuestionarios de varios pa
 
 [Manual de uso del editor](docs/USER-GUIDE.es.md) · [Guía paso a paso de creación e instalación](docs/INSTALL.es.md) · [Guía de correo y cómo evitar que llegue a spam](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=es)
 
+## Mostrar solo los campos en una web existente
+
+En Exportar, abre Insertar en una página existente y elige **Solo campos (sin marco exterior)**. Se ocultan el título, la portada, el fondo, el marco y la sombra, de modo que se ve el fondo de la página. El formulario ocupa el ancho disponible y hereda la tipografía básica. Se conservan las etiquetas, campos, botón de envío, validación y confirmación; los colores de campos y botones respetan el diseño configurado.
+
+Elige Conservar el diseño completo si también quieres el título, la portada y el marco. La página independiente no cambia.
+
+[Probar las dos apariencias en el ejemplo](https://takumi-dev.github.io/portable-form-builder/site/embed-demo.html?lang=es)
+
+| Solo campos (sin marco) | Diseño completo |
+| --- | --- |
+| ![Solo campos (sin marco)](docs/images/embedded-fields-en.png) | ![Diseño completo](docs/images/embedded-design-en.png) |
+
 ## Plantillas
 
 Hay 84 diseños editables, 80 de ellos con fotografías. Filtra por sector, finalidad e idioma del formulario, prueba una plantilla y aplica solo el diseño o sustituye todo el formulario. Cada plantilla conserva su idioma original; puedes personalizar el texto.
@@ -71,7 +83,7 @@ Abre `dist/index.html?ui=es` en un navegador moderno o sirve `dist/` mediante HT
 Sube los archivos extraídos a una ruta HTTPS del mismo origen, por ejemplo `contact/`. Añade esto al body de la página, no dentro de otro formulario:
 
 ```html
-<script src="./contact/form.js" data-mode="namespace"></script>
+<script src="./contact/form.js" data-mode="fields"></script>
 ```
 
 Puedes usar `data-mode="shadow"` para aislar el CSS del sitio, elegir la herencia de estilos o utilizar un iframe o PHP include. El modo API estático envía multipart/form-data; el endpoint debe encargarse de validación, protección contra abusos, limitación de peticiones, almacenamiento y notificaciones. No incluyas secretos de API en la URL, el editor ni el JSON del proyecto.

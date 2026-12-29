@@ -556,7 +556,7 @@ test("Portable Form shows the installation path first and keeps embed settings o
   assert.ok(q("#endpoint").hidden);
   set("#mode", "php");
   set("#package", "api");
-  assert.equal(q("#mode").value, "namespace");
+  assert.equal(q("#mode").value, "fields");
   assert.equal(q("#endpoint").hidden, false);
   assert.equal(q(".install-link").getAttribute("href"), "install.html?ui=ja#api");
   const n = downloads.length;

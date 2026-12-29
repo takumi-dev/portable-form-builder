@@ -113,6 +113,20 @@ Ouvrez le formulaire (par exemple `https://example.org/contact/index.html`) et s
 
 Après vérification, supprimez `setup.php`. Vous pouvez partager l’adresse du formulaire sur votre site ou les réseaux sociaux. Ne déplacez pas le fichier CSV des réponses dans le dossier public.
 
+## Afficher seulement les champs sur un site existant
+
+Dans Exporter, ouvrez Intégrer à une page existante et choisissez **Champs seuls (sans cadre extérieur)**. Le titre, la couverture, le fond, le cadre et l’ombre du formulaire disparaissent, laissant visible le fond du site. Le formulaire occupe la largeur disponible et hérite de la police de base. Les libellés, champs, bouton d’envoi, validation et confirmation restent présents; les couleurs des champs et boutons suivent vos réglages.
+
+Choisissez Conserver le design complet si vous souhaitez également le titre, la couverture et le cadre. La page autonome ne change pas.
+
+[Essayer les deux affichages dans l’exemple](https://takumi-dev.github.io/portable-form-builder/site/embed-demo.html?lang=fr)
+
+| Champs seuls (sans cadre) | Design complet |
+| --- | --- |
+| ![Champs seuls (sans cadre)](images/embedded-fields-en.png) | ![Design complet](images/embedded-design-en.png) |
+
+![Choisir le mode d’affichage à l’exportation](images/embed-settings-en.png)
+
 ## En cas de problème
 
 | Symptôme | Première vérification |

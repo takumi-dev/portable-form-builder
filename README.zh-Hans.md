@@ -36,6 +36,18 @@
 
 [邮件设置与防垃圾邮件指南](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=zh-Hans)
 
+## 在现有网页中仅显示输入项
+
+在导出界面打开“嵌入现有页面”，选择 **仅显示输入项（无外框）**。表单标题、封面、背景、外框和阴影会隐藏，保留网站背景。表单使用页面可用宽度并继承基本字体。问题标签、输入项、提交按钮、验证和确认页面均保留，输入项及按钮颜色仍采用表单设置。
+
+如果还希望显示表单标题、封面和外框，请选择保留完整表单设计。独立页面不受影响。
+
+[在实际示例中切换两种显示效果](https://takumi-dev.github.io/portable-form-builder/site/embed-demo.html?lang=zh-Hans)
+
+| 仅显示输入项（无外框） | 完整表单设计 |
+| --- | --- |
+| ![仅显示输入项（无外框）](docs/images/embedded-fields-en.png) | ![完整表单设计](docs/images/embedded-design-en.png) |
+
 ## 模板
 
 内置 84 个可编辑的起点，其中 80 个带有照片。您可以按行业、用途及表单语言筛选，先预览再应用设计或替换整个表单。模板保留其原始语言，修改其中的文字即可适合目标读者。
@@ -82,7 +94,7 @@ npm run build
 将解压后的表单放入现有网站同源的 HTTPS 路径，例如 `contact/`。在 HTML 正文内（而不是另一个表单内部）添加：
 
 ```html
-<script src="./contact/form.js" data-mode="namespace"></script>
+<script src="./contact/form.js" data-mode="fields"></script>
 ```
 
 可以用 `data-mode="shadow"` 隔离宿主网站的 CSS，或使用 iframe。静态 API 模式发送 multipart/form-data；您的服务端需实现权限校验、防滥用、限流、数据存储和通知。不要在 URL 中包含 API 密钥。

@@ -47,6 +47,18 @@ The editor and built-in form controls support English, Japanese, Simplified Chin
 | --- | --- |
 | ![English business inquiry template](docs/images/template-1-en.png) | ![English conference registration template](docs/images/template-2-en.png) |
 
+## Show only the fields on an existing website
+
+For an existing page, open Embed in an existing page under Export and choose **Fields only (no outer frame)**. The form's own title, cover, background, border and shadow disappear; the host page's background remains visible. The form fills the available width and inherits the site's basic typography. Question labels, inputs, the submit button, validation and confirmation remain, with the configured input and button colors.
+
+Choose Keep the full form design if you also want the title, cover and frame. The standalone form page is unchanged.
+
+[Try both appearances in the live sample](https://takumi-dev.github.io/portable-form-builder/site/embed-demo.html?lang=en)
+
+| Fields only (no frame) | Full form design |
+| --- | --- |
+| ![Fields only (no frame)](docs/images/embedded-fields-en.png) | ![Full form design](docs/images/embedded-design-en.png) |
+
 ## Templates
 
 Open the [interactive template gallery](https://takumi-dev.github.io/portable-form-builder/collection.html?ui=en) (or **dist/collection.html** locally) for 80 photo layouts. Try the controls, switch to a phone width and open a design in the editor. Use **Cover → Choose a photo** to swap the image. [Photo guide](docs/TEMPLATES.md)
@@ -102,7 +114,7 @@ If something does not work, please [open an Issue](https://github.com/takumi-dev
 Upload a namespace-mode package to a same-origin folder named `contact`. Insert this at the desired location in the page body, not the head or inside another form.
 
 ```html
-<script src="./contact/form.js" data-mode="namespace"></script>
+<script src="./contact/form.js" data-mode="fields"></script>
 ```
 
 Use `data-mode="shadow"` for Shadow DOM. Choose Inherit at export for host typography. For strict visual isolation, use an iframe. Script embeds resolve their assets relative to the script URL. Use a PHP include only inside a document root that maps to the same public URL path.

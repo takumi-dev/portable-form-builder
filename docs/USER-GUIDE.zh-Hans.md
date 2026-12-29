@@ -137,6 +137,20 @@ JSON 文件是表单字段、设计、配置的集合，是可编辑的项目，
 
 ![安装指南](images/install-en.png)
 
+## 在现有网页中仅显示输入项
+
+在导出界面打开“嵌入现有页面”，选择 **仅显示输入项（无外框）**。表单标题、封面、背景、外框和阴影会隐藏，保留网站背景。表单使用页面可用宽度并继承基本字体。问题标签、输入项、提交按钮、验证和确认页面均保留，输入项及按钮颜色仍采用表单设置。
+
+如果还希望显示表单标题、封面和外框，请选择保留完整表单设计。独立页面不受影响。
+
+[在实际示例中切换两种显示效果](https://takumi-dev.github.io/portable-form-builder/site/embed-demo.html?lang=zh-Hans)
+
+| 仅显示输入项（无外框） | 完整表单设计 |
+| --- | --- |
+| ![仅显示输入项（无外框）](images/embedded-fields-en.png) | ![完整表单设计](images/embedded-design-en.png) |
+
+![在导出界面选择显示方式](images/embed-settings-en.png)
+
 ## 10. 发布前检查清单
 
 - [ ] 实际部署的表单可以通过 HTTPS 打开。

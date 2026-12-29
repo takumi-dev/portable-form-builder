@@ -487,5 +487,11 @@ export function styles(
     if (f.mobile) apply(f.id, f.mobile);
   });
   rules.push("}");
+  // An embedded form can use its host page's outer layout without losing fields,
+  // validation, confirmation screens, or the user's selected input styling.
+  rule(".pf-embedded-fields", "font:inherit");
+  rule(".pf-embedded-fields .pf-card", "display:block;width:100%;max-width:none;margin:0;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;outline:none;overflow:visible");
+  rule(".pf-embedded-fields .pf-inner", "padding:0");
+  rule(".pf-embedded-fields .pf-heading, .pf-embedded-fields .pf-cover", "display:none!important");
   return rules.join("\n");
 }

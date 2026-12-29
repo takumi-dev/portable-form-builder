@@ -32,6 +32,18 @@ Prüfe vor der Annahme echter Antworten HTTPS, privaten Datenspeicher, Missbrauc
 
 [Bedienungsanleitung](docs/USER-GUIDE.de.md) · [Installationsanleitung](docs/INSTALL.de.md) · [Sicherheit](SECURITY.de.md) · [E-Mail-Einstellungen und Spam-Hilfe](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=de)
 
+## Nur Eingabefelder auf einer bestehenden Website anzeigen
+
+Öffnen Sie beim Export die Einbettung und wählen Sie **Nur Felder (ohne äußeren Rahmen)**. Titel, Titelbild, Hintergrund, Außenrahmen und Schatten des Formulars werden ausgeblendet, der Seitenhintergrund bleibt sichtbar. Das Formular nutzt die verfügbare Breite und übernimmt die grundlegende Schrift der Website. Beschriftungen, Felder, Absenden, Validierung und Bestätigung bleiben erhalten; die gewählten Farben für Felder und Schaltflächen bleiben bestehen.
+
+Wählen Sie Vollständiges Formulardesign beibehalten, wenn auch Titel, Titelbild und Rahmen sichtbar sein sollen. Die eigenständige Seite bleibt unverändert.
+
+[Beide Darstellungen im Beispiel ausprobieren](https://takumi-dev.github.io/portable-form-builder/site/embed-demo.html?lang=de)
+
+| Nur Felder (ohne Rahmen) | Vollständiges Design |
+| --- | --- |
+| ![Nur Felder (ohne Rahmen)](docs/images/embedded-fields-en.png) | ![Vollständiges Design](docs/images/embedded-design-en.png) |
+
 ## Vorlagen
 
 84 bearbeitbare Vorlagen sind enthalten, davon 80 mit Fotos. Filtere nach Branche, Zweck und Formularsprache, prüfe eine Vorschau und übernimm nur das Design oder das gesamte Formular. Vorlagen behalten ihre ursprüngliche Sprache; Texte lassen sich individuell anpassen.
@@ -80,7 +92,7 @@ npm run build
 Lade die entpackten Dateien in einen HTTPS-Pfad gleichen Ursprungs hoch, zum Beispiel `contact/`. Füge Folgendes in den HTML-Body ein, nicht innerhalb eines anderen Formulars:
 
 ```html
-<script src="./contact/form.js" data-mode="namespace"></script>
+<script src="./contact/form.js" data-mode="fields"></script>
 ```
 
 Mit `data-mode="shadow"` kannst du das CSS der Hostseite isolieren; alternativ ist ein iframe möglich. Der statische API-Modus sendet multipart/form-data. Der Endpunkt muss Validierung, Missbrauchsschutz, Ratenbegrenzung, Speicherung und Benachrichtigungen übernehmen. API-Geheimnisse dürfen nicht in die URL gelangen.

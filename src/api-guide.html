@@ -7,6 +7,6 @@
 <p>このZIPは、回答を受け取るサービスを別に用意した方向けです。セットアップキーは使いません。フォームを表示するページと送信先の両方にHTTPSが必要です。</p>
 <section><h2>フォームをサイトに置く</h2>
 <ol><li>サイトの公開フォルダに、新しい空のフォルダを作ります。例は <code>contact</code> です。</li><li>ZIPを展開し、中身をすべて新しいフォルダに転送します。ZIPそのものや、編集用のJSONは転送しません。</li><li>ご自身のサイトの <code>/contact/index.html</code> を開き、架空のデータで送信します。出力時に指定した送信先で、回答が1件届いたか確認します。</li></ol>
-<p>受信側では、フォームからの送信を許可し、入力の検証、不正送信対策、保存、メール通知を設定します。送信先URLは誰でも見ることができるので、秘密のキーは含めないでください。</p></section></article>
+<p>受信側では、フォームからの送信を許可し、入力の検証、不正送信対策、保存、メール通知を設定します。送信先URLは誰でも見ることができるので、秘密のキーは含めないでください。</p></section><section><h2>既存ページにフォームを表示する</h2><p>出力画面の「既存ページに埋め込む」で「入力欄だけ（外枠なし・おすすめ）」を選ぶと、フォーム独自のタイトル・カバー・背景・外枠を表示せず、既存サイトの背景を利用します。元のデザインを保ちたい場合は「フォーム全体のデザインを維持」を選んでください。</p></section></article>
 <article id="english" lang="en"><h1>Install the API version</h1><p>Extract the ZIP and upload its contents to a new empty directory. Keep your project JSON private. Serve the form page and endpoint over HTTPS. Open index.html from your site and test a submission. Check the destination you supplied during export. The receiving API must handle CORS, validation, anti-abuse, storage and notifications. Keep secrets out of the public endpoint URL. No setup key is needed.</p></article>
 </main><script src="guide.js"></script></body></html>

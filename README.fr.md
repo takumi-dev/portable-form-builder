@@ -32,6 +32,18 @@ Avant d’accepter de vraies réponses, vérifiez HTTPS, le stockage privé, les
 
 [Manuel d’utilisation](docs/USER-GUIDE.fr.md) · [Guide d’installation](docs/INSTALL.fr.md) · [Sécurité](SECURITY.fr.md) · [Configuration des e-mails et prévention du spam](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=fr)
 
+## Afficher seulement les champs sur un site existant
+
+Dans Exporter, ouvrez Intégrer à une page existante et choisissez **Champs seuls (sans cadre extérieur)**. Le titre, la couverture, le fond, le cadre et l’ombre du formulaire disparaissent, laissant visible le fond du site. Le formulaire occupe la largeur disponible et hérite de la police de base. Les libellés, champs, bouton d’envoi, validation et confirmation restent présents; les couleurs des champs et boutons suivent vos réglages.
+
+Choisissez Conserver le design complet si vous souhaitez également le titre, la couverture et le cadre. La page autonome ne change pas.
+
+[Essayer les deux affichages dans l’exemple](https://takumi-dev.github.io/portable-form-builder/site/embed-demo.html?lang=fr)
+
+| Champs seuls (sans cadre) | Design complet |
+| --- | --- |
+| ![Champs seuls (sans cadre)](docs/images/embedded-fields-en.png) | ![Design complet](docs/images/embedded-design-en.png) |
+
 ## Modèles
 
 84 modèles modifiables sont inclus, dont 80 avec des photos. Filtrez par secteur, usage et langue du formulaire, testez le modèle, puis appliquez uniquement son design ou remplacez le formulaire complet. La langue d’origine de chaque modèle est conservée ; personnalisez les textes selon vos besoins.
@@ -80,7 +92,7 @@ Ouvrez `dist/index.html` dans un navigateur récent ou hébergez le contenu de `
 Téléversez les fichiers extraits dans un répertoire HTTPS de même origine, par exemple `contact/`. Ajoutez ce code dans le corps HTML de la page, pas dans un autre formulaire :
 
 ```html
-<script src="./contact/form.js" data-mode="namespace"></script>
+<script src="./contact/form.js" data-mode="fields"></script>
 ```
 
 Utilisez `data-mode="shadow"` pour isoler le CSS du site hôte, ou un iframe. En mode API statique, le formulaire envoie multipart/form-data. L’endpoint doit gérer la validation, les abus, les limites de requêtes, le stockage et les notifications. Ne placez jamais de secret d’API dans une URL.

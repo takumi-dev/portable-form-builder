@@ -45,6 +45,18 @@
 | --- | --- |
 | ![日本語の美容室予約フォーム](docs/images/template-1-ja.png) | ![日本語の宿泊相談フォーム](docs/images/template-2-ja.png) |
 
+## 既存のホームページに入力欄だけを載せる
+
+フォームをすでにあるページに入れる場合は、出力画面の「既存ページに埋め込む」で **入力欄だけ（外枠なし・おすすめ）** を選ぶと、フォーム独自のタイトル、カバー画像、背景、枠線と影が消え、サイト側の背景がそのまま見えます。ページに合わせて横幅が広がり、文字の基本設定もサイトから引き継ぎます。質問のラベル・入力欄・送信ボタン・入力チェック・確認画面は残り、入力欄やボタンの色はフォームで選んだ設定のままです。
+
+フォームのタイトルやカバーも表示したい場合は「フォーム全体のデザインを維持」を選択してください。単独ページの表示には影響しません。
+
+[実際の見え方を切り替えて試す](https://takumi-dev.github.io/portable-form-builder/site/embed-demo.html?lang=ja)
+
+| 入力欄だけ（外枠なし） | フォーム全体のデザイン |
+| --- | --- |
+| ![入力欄だけ（外枠なし）](docs/images/embedded-fields-ja.png) | ![フォーム全体のデザイン](docs/images/embedded-design-ja.png) |
+
 ## 業種別テンプレートを使う
 
 **写真付きの見本は[テンプレートギャラリー](https://takumi-dev.github.io/portable-form-builder/collection.html?ui=ja)で試せます。** 80種類を収録し、スマホ幅での確認や、ビルダーでの写真の差し替えができます。[写真の選び方](docs/TEMPLATES.ja.md)
@@ -105,7 +117,7 @@ npm run build
 専用フォルダ `contact/` に展開したファイルを置き、HTMLの本文（body）の表示したい位置に次を挿入します。headや別のフォームの中には置かないでください。
 
 ```html
-<script src="./contact/form.js" data-mode="shadow"></script>
+<script src="./contact/form.js" data-mode="fields"></script>
 ```
 
 ページ側のCSSを反映したい場合は「出力」→「既存ページに埋め込む」で「サイトの文字設定に合わせる」 を選びます。完全に別ページとして管理したい場合は iframe を選びます。詳細は[出力とデータ仕様（開発者向け）](docs/CONTRACT.ja.md)を参照してください。

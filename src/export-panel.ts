@@ -21,7 +21,8 @@ export function exportPanel(
   const link = (api: boolean) =>
     `<a class="install-link" href="${guide(api)}" target="_blank" rel="noopener noreferrer">${t("設置の流れを詳しく見る", "Open installation guide")} ↗</a>`;
   const methods = [
-    ["namespace", "元のデザインで表示（標準）", "Default · scoped CSS"],
+    ["fields", "入力欄だけ（外枠なし・おすすめ）", "Fields only (no outer frame)"],
+    ["namespace", "フォーム全体のデザインを維持", "Keep the full form design"],
     ["inherit", "サイトの文字設定に合わせる", "Use site typography"],
     [
       "shadow",
@@ -52,6 +53,7 @@ export function exportPanel(
  <summary>${t("既存ページに埋め込む（任意）", "Embed in an existing page (optional)")}</summary>
  <p>${t("フォームを単独のページで使う場合、ここは不要です。ページの途中に表示するときだけ設定します。", "Skip this for a standalone form. Use it to insert the form into another page.")}</p>
  <label><span>${t("表示方法", "Display mode")}</span><select id="mode">${methods.map(([id, jp, en]) => `<option value="${id}">${t(jp, en)}</option>`).join("")}</select></label>
+ <p id="mode-help">${t("入力欄だけを選ぶと、フォームのタイトル・カバー・外枠・背景・影を表示せず、既存サイトの中に自然に配置できます。質問のラベル、入力欄、送信ボタンはそのままです。単独のフォームページには影響しません。", "Fields only hides the form title, cover, outer border, background and shadow. Question labels, inputs and submit button remain. The standalone form page is unchanged.")}</p>
  <label><span>${t("フォームを置くフォルダへのパス", "Path to the form folder")}</span><input id="path" spellcheck="false" value="./contact/"></label>
  <p>${t("元のページと同じ階層に contact フォルダを作る例です。末尾に / を付けます。", "This example places the contact folder next to the page. Include the trailing slash.")}</p>
  <textarea id="code" readonly spellcheck="false" aria-label="${t("埋め込みコード", "Embed code")}"></textarea>
@@ -78,7 +80,7 @@ export function exportPanel(
     get("zip-error").hidden = true;
     get("copy-result").textContent = "";
     mode.querySelector<HTMLOptionElement>('[value="php"]')!.disabled = api;
-    if (api && mode.value === "php") mode.value = "namespace";
+    if (api && mode.value === "php") mode.value = "fields";
     get("steps").innerHTML = (
       api
         ? [

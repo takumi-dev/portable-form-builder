@@ -1,5 +1,7 @@
-import {languages,strings,landing} from "./site-locales.js";
-const requested = new URLSearchParams(location.search).get("lang");
+import {languages,strings,landing,embedPresentation} from "./site-locales.js";
+const params = new URLSearchParams(location.search);
+const requested = params.get("lang");
+const fullDesign = params.get("frame") === "design";
 const pick = code => languages.find(([key])=>key.toLowerCase()===code?.toLowerCase())?.[0];
 const browserLang=navigator.language;
 const lang = pick(requested) || pick(browserLang) || (/^zh-(TW|HK|MO)/i.test(browserLang)?"zh-Hant":browserLang.startsWith("zh")?"zh-Hans":browserLang.startsWith("pt")?"pt-BR":pick(browserLang.split("-")[0])) || "en";
@@ -11,7 +13,7 @@ chooser.setAttribute("aria-label",a[41]);
 for(const [code,name] of languages){
   const option=new Option(name,code,code===lang,code===lang);option.lang=code;chooser.add(option);
 }
-chooser.addEventListener("change",()=>{location.search="?lang="+encodeURIComponent(chooser.value)});
+chooser.addEventListener("change",()=>{location.search="?lang="+encodeURIComponent(chooser.value)+(fullDesign?"&frame=design":"")});
 const github=document.createElement("a");
 github.href="https://github.com/takumi-dev/portable-form-builder";
 github.textContent="GitHub";
@@ -46,7 +48,28 @@ if(mount){
   document.title=a[39]+" · Portable Form";
   const script=document.createElement("script");
   script.src="example/"+lang+"/form.js";
-  script.dataset.mode="shadow";
+  const presentation = embedPresentation[lang];
+  const switcher = document.createElement("div");
+  switcher.className = "embed-presentation";
+  const choices = document.createElement("div");
+  choices.className = "embed-choices";
+  for (const [i,title] of presentation.slice(0,2).entries()) {
+    const link = document.createElement("a");
+    link.href = "?lang=" + encodeURIComponent(lang) + (i ? "&frame=design" : "");
+    link.textContent = title;
+    link.setAttribute("aria-current", Boolean(i) === fullDesign ? "page" : "false");
+    choices.append(link);
+  }
+  const description = document.createElement("p");
+  description.textContent = presentation[2];
+  switcher.append(choices,description);
+  mount.before(switcher);
+  // The switcher and embedded form remain in the same grid column.
+  const column = document.createElement("div");
+  column.className = "embed-column";
+  switcher.before(column);
+  column.append(switcher,mount);
+  script.dataset.mode=fullDesign?"shadow":"fields";
   mount.append(script);
 }else{
   const hero=document.querySelector(".hero");

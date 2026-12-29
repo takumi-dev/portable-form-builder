@@ -30,6 +30,18 @@
 
 [편집기 사용 설명서](docs/USER-GUIDE.ko.md) · [제작부터 설치까지 단계별 안내](docs/INSTALL.ko.md) · [메일 설정 및 스팸 방지 가이드](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=ko)
 
+## 기존 홈페이지에 입력 항목만 표시하기
+
+내보내기에서 기존 페이지에 삽입을 열고 **입력 항목만 (외곽 테두리 없음)**을 선택하면 양식 자체의 제목, 표지, 배경, 테두리와 그림자가 숨겨집니다. 사이트의 배경을 유지하며 사용할 수 있는 너비와 기본 글꼴을 따릅니다. 질문 이름, 입력 항목, 제출 버튼, 유효성 검사 및 확인 화면은 그대로 유지되고 입력 항목과 버튼의 색은 양식 설정을 따릅니다.
+
+제목, 표지, 테두리까지 표시하려면 전체 양식 디자인 유지를 선택하세요. 독립형 양식 페이지는 변경되지 않습니다.
+
+[실제 예시에서 두 표시 방식 사용하기](https://takumi-dev.github.io/portable-form-builder/site/embed-demo.html?lang=ko)
+
+| 입력 항목만 (테두리 없음) | 전체 양식 디자인 |
+| --- | --- |
+| ![입력 항목만 (테두리 없음)](docs/images/embedded-fields-en.png) | ![전체 양식 디자인](docs/images/embedded-design-en.png) |
+
 ## 템플릿
 
 편집 가능한 기본 템플릿 84개 중 80개는 사진을 포함합니다. 업종, 용도, 양식 언어로 검색하고 미리 본 후 디자인만 적용하거나 양식 전체를 바꿀 수 있습니다. 템플릿은 원래 언어로 제공되지만 필요한 문구를 직접 수정할 수 있습니다.
@@ -71,7 +83,7 @@ npm run build
 압축 해제한 양식을 기존 사이트와 같은 오리진의 HTTPS 경로(예: `contact/`)에 업로드합니다. 다른 양식 내부가 아닌 HTML body에 다음 코드를 추가하세요.
 
 ```html
-<script src="./contact/form.js" data-mode="namespace"></script>
+<script src="./contact/form.js" data-mode="fields"></script>
 ```
 
 기존 사이트 CSS와 격리하려면 `data-mode="shadow"` 또는 iframe을 사용하고, 스타일 상속이나 PHP include 방식도 선택할 수 있습니다. 정적 API 모드는 multipart/form-data를 전송합니다. 검증, 악용 방지, 요청 제한, 데이터 저장 및 알림은 수신 엔드포인트에서 담당해야 합니다. API 키를 URL, 편집기 또는 프로젝트 JSON에 넣지 마세요.

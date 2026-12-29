@@ -3,6 +3,8 @@
   const codes = ["en","zh-Hans","zh-Hant","ko","es","fr","de","pt-BR"];
   const languages = [["ja","日本語"],["en","English"],["zh-Hans","简体中文"],["zh-Hant","繁體中文"],["ko","한국어"],["es","Español"],["fr","Français"],["de","Deutsch"],["pt-BR","Português (Brasil)"]];
   const data = {
+    "embedTitle": ["Embed in an existing page (optional)", "嵌入现有页面（可选）", "嵌入現有頁面（選用）", "기존 페이지에 삽입(선택)", "Insertar en una página existente (opcional)", "Intégrer à une page existante (facultatif)", "In eine bestehende Seite einbetten (optional)", "Incorporar em uma página existente (opcional)"],
+    "embedText": ["Fields only hides the form title, cover, outer border, background and shadow. Question labels, inputs and submit button remain. The standalone form page is unchanged.", "仅显示输入项时，表单标题、封面、外框、背景和阴影将隐藏。问题标签、输入项和提交按钮仍然显示。独立表单页面保持不变。", "僅顯示輸入項目時，表單標題、封面、外框、背景和陰影會隱藏。問題標籤、輸入項目與送出按鈕仍然顯示。獨立表單頁面不變。", "입력 항목만 선택하면 양식 제목, 표지, 외곽 테두리, 배경과 그림자가 숨겨집니다. 질문 이름, 입력 항목과 제출 버튼은 그대로 표시됩니다. 독립형 양식 페이지는 변경되지 않습니다.", "Solo campos oculta el título, la portada, el marco exterior, el fondo y la sombra. Se mantienen las etiquetas, los campos y el botón de envío. La página independiente no cambia.", "Le mode Champs seuls masque le titre, la couverture, le cadre extérieur, le fond et l’ombre. Les libellés, champs et bouton d’envoi sont conservés. La page autonome reste inchangée.", "Nur Felder blendet Titel, Titelbild, Außenrahmen, Hintergrund und Schatten aus. Beschriftungen, Eingabefelder und Absenden-Schaltfläche bleiben erhalten. Die eigenständige Seite bleibt unverändert.", "Apenas campos oculta o título, a capa, a moldura, o fundo e a sombra. Os rótulos, campos e botão de envio permanecem. A página independente não muda."],
     "installTitle": ["Install your form", "安装表单", "安裝表單", "양식 설치", "Instalar el formulario", "Installer votre formulaire", "Formular installieren", "Instalar seu formulário"],
     "installIntro": ["Follow the five steps in order. This example uses a new folder named contact.", "请依次完成以下五个步骤。示例使用名为 contact 的新文件夹。", "請依序完成以下五個步驟。範例使用名為 contact 的新資料夾。", "다음 다섯 단계를 순서대로 진행하세요. 예제에서는 contact라는 새 폴더를 사용합니다.", "Sigue los cinco pasos en orden. Este ejemplo usa una carpeta nueva llamada contact.", "Suivez les cinq étapes dans l’ordre. Cet exemple utilise un nouveau dossier contact.", "Führen Sie die fünf Schritte nacheinander aus. Das Beispiel verwendet einen neuen Ordner contact.", "Siga as cinco etapas em ordem. O exemplo usa uma nova pasta chamada contact."],
     "checklist": ["Installation checklist", "安装检查清单", "安裝檢查清單", "설치 체크리스트", "Lista de instalación", "Liste de vérification", "Installations-Checkliste", "Lista de instalação"],
@@ -119,11 +121,11 @@
       section(4,"setup",paragraph("setupText") + '<div class="example"><label for="translated-folder"><b>' + t("folder") + '</b></label><input id="translated-folder" type="url" autocomplete="off" spellcheck="false" placeholder="https://example.org/contact/"><small>' + t("folderNote") + '</small><p data-bad-url role="alert" hidden>' + t("badUrl") + '</p><dl data-locations aria-live="polite"><dt>' + t("admin") + '</dt><dd><code data-setup-url>https://example.org/contact/setup.php</code></dd><dt>' + t("visitor") + '</dt><dd><code data-form-url>https://example.org/contact/index.html</code></dd></dl></div><p>' + go("#trouble","mailLink") + '</p>',"where") +
       section(5,"testForm",paragraph("testText")) +
       '<section data-anchor="help"><h2>' + t("trouble") + '</h2><ul>' + ["notFound","serverError","phpVisible","mailMissing"].map(k => '<li>' + t(k) + '</li>').join("") + '</ul><p>' + go("#trouble","mailLink") + '</p></section>' +
-      '<section id="english-api" data-anchor="api"><h2>' + t("apiTitle") + '</h2>' + paragraph("apiIntro") + paragraph("apiSteps") + '</section>';
+      '<section id="english-api" data-anchor="api"><h2>' + t("apiTitle") + '</h2>' + paragraph("apiIntro") + paragraph("apiSteps") + '</section>' + '<section><h2>' + t("embedTitle") + '</h2>' + paragraph("embedText") + '</section>';
   }
   function installApi() {
     return '<h1>' + t("apiTitle") + '</h1>' + paragraph("apiIntro") +
-      '<section data-anchor="api"><h2>' + t("transfer") + '</h2>' + paragraph("apiSteps") + '</section>';
+      '<section data-anchor="api"><h2>' + t("transfer") + '</h2>' + paragraph("apiSteps") + '</section>' + '<section><h2>' + t("embedTitle") + '</h2>' + paragraph("embedText") + '</section>';
   }
   function mailGuide() {
     return '<h1>' + t("mailTitle") + '</h1>' + paragraph("mailIntro") +

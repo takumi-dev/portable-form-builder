@@ -12,6 +12,14 @@ const { project, scope: key, mode, api } = CONFIG;
 // Standalone sample mode uses the same embedded controls, but never opens a delivery channel.
 const endpoint = CONFIG.preview === true ? "" : api || new URL("submit.php", script.src).href;
 const external = CONFIG.preview !== true && !!api;
+const displayMode = script.dataset.mode || mode;
+const fieldsOnly = displayMode === "fields";
+function applyPresentation(root: HTMLElement) {
+  if (!fieldsOnly) return;
+  root.classList.add("pf-embedded-fields");
+  const form = root.querySelector("form");
+  if (form && project.title.trim()) form.setAttribute("aria-label", project.title);
+}
 const base = new URL(".", script.src),
   host = document.createElement("div"),
   mount = document.createElement("div");
@@ -31,6 +39,7 @@ if (existing instanceof HTMLElement && existing.dataset.portable === key) {
     new URL("hills.jpg", base).href,
     instance,
   );
+  applyPresentation(existing);
   existing.inert = false;
 } else {
   if (project.theme.logo)
@@ -40,7 +49,7 @@ if (existing instanceof HTMLElement && existing.dataset.portable === key) {
   }
   script.before(host);
   const target =
-    (script.dataset.mode || mode) === "shadow"
+    (displayMode === "shadow" || fieldsOnly)
       ? host.attachShadow({ mode: "open" })
       : host;
   const link = document.createElement("link");
@@ -57,4 +66,5 @@ if (existing instanceof HTMLElement && existing.dataset.portable === key) {
     new URL("hills.jpg", base).href,
     instance,
   );
+  applyPresentation(mount);
 }

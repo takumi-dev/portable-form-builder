@@ -32,6 +32,15 @@ try{
   await page.locator(".demo-link").click();
   const card=page.locator(".pf-card");await card.waitFor();
   assert.equal(await page.locator("#embedded").evaluate(el=>[...el.children].some(child=>!!child.shadowRoot)),true);
+  const frameProperties = () => card.evaluate(el=>({border:getComputedStyle(el).borderTopWidth,background:getComputedStyle(el).backgroundColor,heading:getComputedStyle(el.querySelector(".pf-heading")).display}));
+  assert.deepEqual(await frameProperties(),{border:"0px",background:"rgba(0, 0, 0, 0)",heading:"none"});
+  await page.locator(".embed-choices a").nth(1).click();
+  await card.waitFor();
+  assert.notEqual((await frameProperties()).background,"rgba(0, 0, 0, 0)");
+  assert.notEqual((await frameProperties()).heading,"none");
+  await page.locator(".embed-choices a").first().click();
+  await card.waitFor();
+  assert.deepEqual(await frameProperties(),{border:"0px",background:"rgba(0, 0, 0, 0)",heading:"none"});
   await page.locator("[name=fworkshop]").selectOption({label:a[25]});
   await page.locator("[name=fguest]").fill("Test Visitor");
   await page.locator("[name=fdate]").fill("2027-02-01");

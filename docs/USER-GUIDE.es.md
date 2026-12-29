@@ -137,6 +137,20 @@ Para seguir el proceso completo, consulta el [manual de instalación](INSTALL.es
 
 ![Guía de instalación](images/install-en.png)
 
+## Mostrar solo los campos en una web existente
+
+En Exportar, abre Insertar en una página existente y elige **Solo campos (sin marco exterior)**. Se ocultan el título, la portada, el fondo, el marco y la sombra, de modo que se ve el fondo de la página. El formulario ocupa el ancho disponible y hereda la tipografía básica. Se conservan las etiquetas, campos, botón de envío, validación y confirmación; los colores de campos y botones respetan el diseño configurado.
+
+Elige Conservar el diseño completo si también quieres el título, la portada y el marco. La página independiente no cambia.
+
+[Probar las dos apariencias en el ejemplo](https://takumi-dev.github.io/portable-form-builder/site/embed-demo.html?lang=es)
+
+| Solo campos (sin marco) | Diseño completo |
+| --- | --- |
+| ![Solo campos (sin marco)](images/embedded-fields-en.png) | ![Diseño completo](images/embedded-design-en.png) |
+
+![Elegir el modo de visualización en Exportar](images/embed-settings-en.png)
+
 ## 10. Lista de comprobación antes de publicar
 
 - [ ] El formulario real instalado se abre mediante HTTPS.

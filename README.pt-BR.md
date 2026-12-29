@@ -32,6 +32,18 @@ Antes de aceitar respostas reais, verifique HTTPS, armazenamento privado, prote�
 
 [Manual de uso](docs/USER-GUIDE.pt-BR.md) · [Guia de instalação](docs/INSTALL.pt-BR.md) · [Segurança](SECURITY.pt-BR.md) · [Configuração de e-mail e prevenção de spam](https://takumi-dev.github.io/portable-form-builder/mail-guide.html?ui=pt-BR)
 
+## Mostrar apenas os campos em um site existente
+
+Em Exportar, abra Incorporar em uma página existente e escolha **Apenas campos (sem moldura externa)**. O título, a capa, o fundo, a moldura e a sombra do formulário ficam ocultos, deixando o fundo do site visível. O formulário ocupa a largura disponível e herda a tipografia básica. Rótulos, campos, botão de envio, validação e confirmação permanecem; as cores dos campos e botões seguem o design escolhido.
+
+Escolha Manter o design completo se desejar mostrar também o título, a capa e a moldura. A página independente não muda.
+
+[Testar as duas aparências no exemplo](https://takumi-dev.github.io/portable-form-builder/site/embed-demo.html?lang=pt-BR)
+
+| Apenas campos (sem moldura) | Design completo |
+| --- | --- |
+| ![Apenas campos (sem moldura)](docs/images/embedded-fields-en.png) | ![Design completo](docs/images/embedded-design-en.png) |
+
 ## Modelos
 
 Há 84 modelos editáveis, dos quais 80 incluem fotografias. Filtre por setor, finalidade e idioma do formulário, experimente o modelo e aplique somente o design ou substitua o formulário completo. Os modelos conservam seus idiomas originais; você pode personalizar os textos.
@@ -77,7 +89,7 @@ Abra `dist/index.html` em um navegador moderno ou hospede `dist/` por HTTPS. Con
 Envie os arquivos extraídos para um caminho HTTPS de mesma origem, por exemplo `contact/`. Adicione o código ao corpo HTML da página, não dentro de outro formulário:
 
 ```html
-<script src="./contact/form.js" data-mode="namespace"></script>
+<script src="./contact/form.js" data-mode="fields"></script>
 ```
 
 Use `data-mode="shadow"` para isolar o CSS do site hospedeiro ou um iframe. Também há opções de estilos herdados e inclusão PHP. O modo API estático envia multipart/form-data; o endpoint deve cuidar de validação, proteção contra abuso, limites de requisições, armazenamento e notificações. Não inclua segredos de API na URL.

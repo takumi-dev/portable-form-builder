@@ -95,6 +95,20 @@ After checking the private storage location, tick the confirmation box and save.
 
 Share your form URL from your website or social media. Keep stored answers outside the public directory.
 
+## Show only the fields on an existing website
+
+For an existing page, open Embed in an existing page under Export and choose **Fields only (no outer frame)**. The form's own title, cover, background, border and shadow disappear; the host page's background remains visible. The form fills the available width and inherits the site's basic typography. Question labels, inputs, the submit button, validation and confirmation remain, with the configured input and button colors.
+
+Choose Keep the full form design if you also want the title, cover and frame. The standalone form page is unchanged.
+
+[Try both appearances in the live sample](https://takumi-dev.github.io/portable-form-builder/site/embed-demo.html?lang=en)
+
+| Fields only (no frame) | Full form design |
+| --- | --- |
+| ![Fields only (no frame)](images/embedded-fields-en.png) | ![Full form design](images/embedded-design-en.png) |
+
+![Choose the display mode in Export](images/embed-settings-en.png)
+
 ## Troubleshooting
 
 | Problem | Check first |

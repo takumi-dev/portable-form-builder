@@ -11,7 +11,8 @@ import { industries } from "../src/japan.ts";
 const extras = UI_LOCALES.filter(({code}) => !["en", "ja"].includes(code));
 test("all gallery, export and personal-library chrome has seven additional locale entries", () => {
   const pairs = Object.values(industries).concat(categories, [
-    ["Default · scoped CSS", "元のデザインで表示（標準）"],
+    ["Fields only (no outer frame)", "入力欄だけ（外枠なし・おすすめ）"],
+    ["Keep the full form design", "フォーム全体のデザインを維持"],
     ["Use site typography", "サイトの文字設定に合わせる"],
     ["Isolate styles with Shadow DOM", "ページのCSSの影響を抑える（Shadow DOM）"],
     ["Display in an iframe", "別のページとして表示（iframe）"],
@@ -87,7 +88,7 @@ for (const {code} of UI_LOCALES) {
       assert.equal(q("#mount .pf-title").textContent,initialTitle);
       click('[data-act="export"]');
       assert.equal(q("#download").textContent.trim(),tr("Download ZIP","設置用ZIPを保存"));
-      assert.equal(q("#mode option").textContent,tr("Default · scoped CSS","元のデザインで表示（標準）"));
+      assert.equal(q("#mode option").textContent,tr("Fields only (no outer frame)","入力欄だけ（外枠なし・おすすめ）"));
       const pack = q("#package"); pack.value = "api"; pack.dispatchEvent(new w.Event("change",{bubbles:true}));
       q("#url").value = "http://invalid.example";
       click("#download");

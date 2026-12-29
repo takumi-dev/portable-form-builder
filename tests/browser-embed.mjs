@@ -30,7 +30,7 @@ try{
    if(m&&files[m[1]]?.[m[2]]&&mime[extname(m[2])])return route.fulfill({contentType:mime[extname(m[2])],body:Buffer.from(files[m[1]][m[2]])});
    return route.abort();
  });
- for(const mode of ["namespace","inherit","shadow","iframe"]){
+ for(const mode of ["fields","namespace","inherit","shadow","iframe"]){
    await page.goto("https://editor.invalid/");
    await page.locator('[data-act="export"]:visible').first().click();
    await page.locator("#package").selectOption("api");
@@ -48,6 +48,10 @@ try{
      assert.match(name,/^[a-zA-Z0-9_.-]+$/);writeFileSync(join(dir,name),value);
    }
  }
+ // Fields-only is for embedding, not the standalone form page.
+ await page.goto("https://embed.invalid/fields/index.html");
+ await page.locator(".pf-card .pf-heading").waitFor();
+ assert.equal(await page.locator(".pf-embedded-fields").count(),0);
  const results=[];
  for(const framework of ["plain","bootstrap","tailwind"]){
   const cls=framework==="bootstrap"?"container py-4":framework==="tailwind"?"mx-auto max-w-4xl px-4 py-6 text-slate-800 bg-slate-50":"plain";
@@ -78,8 +82,12 @@ try{
       if(!i)firstId=id;else if(mode!=="iframe")assert.notEqual(id,firstId,"Same-document labels need distinct ids");
       const layout=await root.evaluate(el=>{const r=el.getBoundingClientRect();const input=[...el.querySelectorAll("input:not([name=website_check]),button,textarea")].filter(x=>x.getClientRects().length);return {width:r.width,outside:input.filter(x=>{const t=x.getBoundingClientRect();return t.left<r.left-1||t.right>r.right+1;}).length,font:getComputedStyle(el).fontFamily};});
       assert.ok(layout.width>0&&layout.outside===0,framework+"/"+mode+"/"+device+" field overflow");
-      if(mode==="inherit")assert.match(layout.font,/Georgia/);
+      if(mode==="inherit"||mode==="fields")assert.match(layout.font,/Georgia/);
       else if(mode!=="iframe")assert.doesNotMatch(layout.font,/Georgia/);
+      if(mode==="fields"){
+        const style=await root.evaluate(el=>({border:getComputedStyle(el).borderTopWidth,background:getComputedStyle(el).backgroundColor,shadow:getComputedStyle(el).boxShadow,heading:getComputedStyle(el.querySelector(".pf-heading")).display,padding:getComputedStyle(el.querySelector(".pf-inner")).padding}));
+        assert.deepEqual(style,{border:"0px",background:"rgba(0, 0, 0, 0)",shadow:"none",heading:"none",padding:"0px"});
+      }
       await root.getByPlaceholder("Enter your first name").fill("Embed "+i);
       await root.getByPlaceholder("Enter your last name").fill("Sample");
       await root.getByPlaceholder("Enter your email address").fill("visitor@example.org");

@@ -48,6 +48,11 @@ function href(input, locale) {
     const tail = input.startsWith(githubSite) ? input.slice(githubSite.length) : input.startsWith(standalone) ? input.slice(standalone.length) : input.startsWith(pages) ? input.slice(pages.length) : input.slice(7);
     const url = new URL(tail || ".", pages);
     const path = url.pathname.slice(new URL(pages).pathname.length);
+    if (path === "site/embed-demo.html") {
+      const q = new URLSearchParams(url.search);
+      const lang = languages.includes(q.get("lang")) ? q.get("lang") : locale;
+      return "../embed-demo.html?lang=" + lang + (q.get("frame")==="design" ? "&frame=design" : "");
+    }
     const mapped = {
       "": "/builder/index.html",
       "index.html": "/builder/index.html",
