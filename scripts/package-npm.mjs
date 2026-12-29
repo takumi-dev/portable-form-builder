@@ -15,14 +15,14 @@ const tag = `v${version}`;
 const repo = 'https://github.com/takumi-dev/portable-form-builder';
 const raw = 'https://raw.githubusercontent.com/takumi-dev/portable-form-builder';
 const filenames = ['index.html', 'collection.html', 'gallery.html', 'install.html', 'mail-guide.html', 'setup-preview.html', 'template-agent.md', ...['ja','zh-Hans','zh-Hant','ko','es','fr','de','pt-BR'].map(code => `template-agent-${code}.md`), 'template-example.json', 'THIRD-PARTY.txt', 'LICENSE'];
-function copy(path) {
+function copy(path, sourcePath = path) {
   const dst = resolve(stage, path);
   if (!dst.startsWith(stage + '/')) throw Error('Invalid package path');
   mkdirSync(dirname(dst), { recursive: true });
-  copyFileSync(resolve(root, path), dst);
+  copyFileSync(resolve(root, sourcePath), dst);
 }
 try {
-  for (const name of filenames) copy(`dist/${name}`);
+  for (const name of filenames) copy(`dist/${name}`, name === 'LICENSE' ? 'LICENSE' : `dist/${name}`);
   copy('LICENSE');
   // Include only checked-in public docs; draft reports and local credentials are excluded.
   const docs = execFileSync('git', ['ls-files', '-z', 'docs/'], { encoding: 'utf8' }).split('\0').filter(Boolean);
