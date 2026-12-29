@@ -1,6 +1,6 @@
 {
   "name": "portable-form-builder",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "license": "MIT",
   "scripts": {
@@ -12,7 +12,8 @@
     "screens": "node tests/screens.mjs",
     "browser:templates": "node --experimental-strip-types tests/template-browser.mjs",
     "browser:large": "node --experimental-strip-types tests/browser-large.mjs",
-    "browser:embeds": "node tests/browser-embed.mjs"
+    "browser:embeds": "node tests/browser-embed.mjs",
+    "package:npm": "node scripts/package-npm.mjs"
   },
   "devDependencies": {
     "ajv": "8.20.0",
@@ -38,16 +39,9 @@
     "no-code",
     "offline"
   ],
-  "files": [
-    "dist/",
-    "docs/",
-    "README*.md",
-    "CHANGELOG*.md",
-    "SECURITY*.md",
-    "LICENSE"
-  ],
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
-  }
+  },
+  "private": true
 }

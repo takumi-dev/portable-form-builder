@@ -65,3 +65,4 @@ jobs:
       - run: npm ci && npm ci --prefix tests --ignore-scripts
       - run: npm test && npm run test:dom
       - run: node scripts/package-site.mjs && node scripts/build-standalone-demo.mjs --public-root && node scripts/build-standalone-manuals.mjs
+      - run: npm run package:npm
