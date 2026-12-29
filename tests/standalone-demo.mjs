@@ -47,6 +47,7 @@ try{
   assert.equal(await page.locator("#embedded").evaluate(el=>[...el.children].some(child=>!!child.shadowRoot)),true);
   const frameProperties = () => card.evaluate(el=>({border:getComputedStyle(el).borderTopWidth,background:getComputedStyle(el).backgroundColor,heading:getComputedStyle(el.querySelector(".pf-heading")).display}));
   assert.deepEqual(await frameProperties(),{border:"0px",background:"rgba(0, 0, 0, 0)",heading:"none"});
+  assert.equal(await page.locator(".pf-btn").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(18, 68, 250)");
   await page.locator(".embed-choices a").nth(1).click();
   await card.waitFor();
   assert.notEqual((await frameProperties()).background,"rgba(0, 0, 0, 0)");
@@ -54,6 +55,7 @@ try{
   await page.locator(".embed-choices a").first().click();
   await card.waitFor();
   assert.deepEqual(await frameProperties(),{border:"0px",background:"rgba(0, 0, 0, 0)",heading:"none"});
+  assert.equal(await page.locator(".pf-btn").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(18, 68, 250)");
   await page.locator("[name=fworkshop]").selectOption({label:a[25]});
   await page.locator("[name=fguest]").fill("Test Visitor");
   await page.locator("[name=fdate]").fill("2027-02-01");
@@ -91,6 +93,14 @@ try{
   await checkNavigation(lang);
   const trouble=page.locator("article:visible").locator("#trouble,[data-anchor=trouble]");
   assert.equal(await trouble.locator("details").count(),6);
+  const toc=page.locator(".interactive-toc");await toc.waitFor();
+  assert.ok(await toc.locator("a").count()>=5);
+  const firstLink=toc.locator("a").first();
+  const id=decodeURIComponent((await firstLink.getAttribute("href")).slice(1));
+  await firstLink.click();
+  assert.equal(await page.evaluate(()=>decodeURIComponent(location.hash.slice(1))),id);
+  assert.equal(await page.locator("article:visible").locator("h2[id=\""+id+"\"]").count(),1);
+
   await trouble.locator("summary").first().click();
   assert.equal(await trouble.locator("details").first().evaluate(el=>el.open),true);
   await page.setViewportSize({width:375,height:812});
@@ -99,6 +109,7 @@ try{
   await page.locator("#guide-locale").selectOption(next);
   assert.equal(await page.locator("html").getAttribute("lang"),next);
   assert.equal(await page.locator("article:visible").count(),1);
+  assert.ok(await toc.locator("a").count()>=5);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
   await page.setViewportSize({width:1280,height:900});
   await page.goto("https://demo.invalid/builder/install.html?ui="+lang);

@@ -32,4 +32,8 @@ const zip = zipSync(entries, { level: 6, mtime: new Date(2026, 0, 1) });
 const hash = createHash("sha256").update(zip).digest("hex");
 writeFileSync(".tmp/" + file, zip);
 writeFileSync(".tmp/" + file + ".sha256", hash + "  " + file + "\n");
+// Stable browser-download URL, independent of the local versioned artifact.
+const download = "portable-form-builder.zip";
+writeFileSync(dir + "/" + download, zip);
+writeFileSync(dir + "/" + download + ".sha256", hash + "  " + download + "\n");
 console.log(file, hash);

@@ -58,7 +58,7 @@ function language() {
     get("#featured").append(button);
     return {button,i};
   });
-  get("header span").textContent = labels[0];
+  get(".page-title").textContent = labels[0];
   get("#edit").textContent = labels[1];
   get("nav h1").textContent = labels[2];
   jump.setAttribute("aria-label", labels[3]);
@@ -81,6 +81,7 @@ function show(index: number) {
 ui.onchange = () => {
   if (!isUiLocale(ui.value)) return;
   locale = ui.value;
+  try { const url = new URL(location.href); url.searchParams.set("ui", locale); history.replaceState(null, "", url.href); } catch {}
   language();
 };
 phone.onclick = () =>

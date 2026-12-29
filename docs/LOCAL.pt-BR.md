@@ -18,7 +18,13 @@
 
 ### Iniciar e parar o editor
 
-Para uma cópia limpa do repositório em um computador de desenvolvimento, instale Node 24, npm e unzip; execute os comandos abaixo.
+Apenas para desenvolvimento, instale Node.js, npm e unzip. O editor no navegador e os formulários exportados não precisam de Node.js.
+
+- **Requisitos de todos os testes automáticos (arquivo de bloqueio atual):** Node.js a partir de 22.22.2 na série 22.x, a partir de 24.15.0 na série 24.x ou a partir de 26.0.0. O intervalo é definido pelas dependências dos testes DOM.
+- **Versões verificadas localmente:** Node 22.23.4 e 26.15.1 (build, testes de modelo e DOM e geração do site). Node 22.18.0 passou apenas no build e nos testes de modelo; não atende às condições de dependência do DOM.
+- A CI usa Node 24 na matriz de versões do PHP e verifica separadamente o build, os testes automáticos e a geração do site com Node 22 e 26. Não é necessário fixar uma versão específica.
+
+Para uma cópia limpa do repositório, execute os comandos abaixo.
 
 ```sh
 npm ci

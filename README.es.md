@@ -12,6 +12,16 @@ Elige un diseño, cambia las preguntas, los colores y la distribución y descarg
 
 Crea formularios de contacto, reservas, solicitudes y cuestionarios de varios pasos en el navegador. Conserva una copia editable para cambiarla más adelante. No hay límites de exportación ni marcas obligatorias. Las respuestas de los visitantes se guardan en tu propio alojamiento web.
 
+## Usar el editor en tu propio ordenador (versión descargable)
+
+Puedes utilizar el editor localmente, en lugar de abrir la versión en línea.
+
+1. [Descarga el ZIP listo para usar](https://takumi-dev.github.io/portable-form-builder/portable-form-builder.zip).
+2. Descomprime el archivo ZIP descargado.
+3. Haz doble clic en `index.html` de la carpeta extraída para abrirlo en el navegador.
+
+No necesitas instalar Node.js ni npm, ni escribir comandos. Este ZIP contiene el propio editor. Para instalar un formulario creado, descarga el ZIP de instalación correspondiente desde **Exportar**.
+
 ## Qué puedes hacer
 
 - **Personaliza el diseño.** Ajusta los campos, espacios, colores, tipografía y apariencia en móvil. Empieza con 84 diseños, o [añade, importa y guarda tus propias plantillas reutilizables](https://takumi-dev.github.io/portable-form-builder/site/templates/es.html).
@@ -74,6 +84,7 @@ Durante el desarrollo se comprobaron los siguientes entornos:
 - **Alojamiento:** Instalación en alojamiento compartido con HTTPS y pruebas con PHP 8.2–8.5, Apache y nginx/PHP-FPM.
 - **Guardar las respuestas:** Archivos CSV, SQLite, MySQL y MariaDB.
 - **Integración en páginas existentes:** HTML, WordPress, Bootstrap y Tailwind.
+- **Compilación del código fuente (para desarrolladores):** Compilación y pruebas automáticas superadas con Node.js 22.23.4 y 26.15.1; también se probó la versión 24 con GitHub Actions. Consulta la [guía para desarrolladores](docs/LOCAL.es.md) para más detalles.
 
 Prueba la instalación y el envío de respuestas en tu propio alojamiento antes de recibir datos reales.
 
@@ -84,14 +95,29 @@ Si encuentras un problema, [abre un Issue](https://github.com/takumi-dev/portabl
 <details>
 <summary>Ejecución local, integración en sitios existentes, API y referencias técnicas</summary>
 
-Con Node 24 y npm instalados, ejecuta en el directorio del proyecto:
+### Compilar desde el código fuente (para desarrolladores)
 
-```sh
-npm ci
-npm run build
-```
+Estos pasos sirven para modificar el código fuente y compilar el editor. No hacen falta para usar la versión descargable ya preparada.
 
-Abre `dist/index.html?ui=es` en un navegador moderno o sirve `dist/` mediante HTTPS. Consulta la [guía de desarrollo local y Docker](docs/LOCAL.es.md). La exportación HTML/CSS/JavaScript incluye un backend PHP opcional para alojar por cuenta propia, con CSV, SQLite, MySQL y notificaciones. También está disponible el modo estático para un endpoint HTTPS propio.
+1. En el [repositorio de GitHub](https://github.com/takumi-dev/portable-form-builder), selecciona Code → Download ZIP y descomprime el código o ejecuta `git clone https://github.com/takumi-dev/portable-form-builder.git`.
+2. Instala la versión LTS (soporte a largo plazo) desde el [sitio oficial de Node.js](https://nodejs.org/). Normalmente incluye npm.
+3. Abre una terminal (por ejemplo, PowerShell en Windows) y comprueba la instalación:
+
+   ```sh
+   node -v
+   npm -v
+   ```
+
+4. En la terminal, entra en la carpeta del proyecto que contiene `package.json` y ejecuta:
+
+   ```sh
+   npm ci
+   npm run build
+   ```
+
+5. Al terminar, abre el archivo generado `dist/index.html` en el navegador o sirve `dist/` mediante HTTPS. Consulta la [guía de desarrollo local y Docker](docs/LOCAL.es.md).
+
+La exportación HTML/CSS/JavaScript incluye un backend PHP opcional para alojar por cuenta propia, con CSV, SQLite, MySQL y notificaciones. También está disponible el modo estático para un endpoint HTTPS propio.
 
 Sube los archivos extraídos a una ruta HTTPS del mismo origen, por ejemplo `contact/`. Añade esto al body de la página, no dentro de otro formulario:
 

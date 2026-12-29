@@ -18,7 +18,13 @@
 
 ### Lancer et arrêter l’éditeur
 
-Pour une copie propre du dépôt sur une machine de développement, installez Node 24, npm et unzip, puis lancez les commandes suivantes.
+Pour le développement uniquement, installez Node.js, npm et unzip. L’éditeur dans le navigateur et les formulaires exportés n’ont pas besoin de Node.js.
+
+- **Prérequis de tous les tests automatiques (fichier de verrouillage actuel) :** Node.js 22.22.2 ou ultérieur dans la série 22.x, 24.15.0 ou ultérieur dans la série 24.x, ou 26.0.0 ou ultérieur. Cette plage est déterminée par les dépendances des tests DOM.
+- **Versions vérifiées localement :** Node 22.23.4 et 26.15.1 (build, tests du modèle et du DOM, génération du site). Node 22.18.0 a réussi le build et les tests du modèle uniquement ; il ne satisfait pas aux prérequis du DOM.
+- La CI utilise Node 24 dans la matrice des versions de PHP et vérifie séparément le build, les tests automatiques et la génération du site avec Node 22 et 26. Il n’est pas nécessaire de fixer une version précise.
+
+Sur une copie propre du dépôt, lancez les commandes suivantes.
 
 ```sh
 npm ci

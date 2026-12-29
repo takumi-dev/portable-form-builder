@@ -14,6 +14,16 @@
 
 无需注册账号，即可使用从设计到导出的所有功能，没有导出次数限制或强制品牌标识。
 
+## 在自己的电脑上使用编辑器（下载版）
+
+除了直接使用在线版，也可以将编辑器下载到自己的电脑使用。
+
+1. [下载已构建、可直接使用的 ZIP](https://takumi-dev.github.io/portable-form-builder/portable-form-builder.zip)。
+2. 解压下载的 ZIP 文件。
+3. 双击解压文件夹中的 `index.html`，用浏览器打开。
+
+不需要安装 Node.js、npm 或输入命令。此 ZIP 是编辑器本身。制作完成的表单安装包需要在编辑器的 **导出** 功能中另外下载。
+
 ## 可以做什么
 
 - **自由设计。** 调整字段位置、间距、字体、颜色和响应式布局，从 84 个模板开始，也可以[添加、导入并保存自己的模板](https://takumi-dev.github.io/portable-form-builder/site/templates/zh-Hans.html)，反复使用。
@@ -77,6 +87,7 @@
 - **网站托管：** 在支持 HTTPS 的共享主机上安装表单，并验证 PHP 8.2–8.5、Apache 和 nginx/PHP-FPM 环境。
 - **保存回答：** CSV 文件、SQLite、MySQL 和 MariaDB 数据库。
 - **嵌入现有网站：** 普通 HTML 网页、WordPress、Bootstrap 和 Tailwind。
+- **源代码构建（面向开发者）：** Node.js 22.23.4 和 26.15.1 的构建及自动化测试已通过，GitHub Actions 中也验证了 24 版本。详情请参阅[开发者指南](docs/LOCAL.zh-Hans.md)。
 
 正式收集回答之前，请先在自己的网站上安装表单，测试提交和邮件接收等功能。
 
@@ -87,14 +98,27 @@
 <details>
 <summary>本地运行、部署与嵌入、技术规范和测试</summary>
 
-若需本地运行，安装 Node 24 和 npm 后，在项目根目录运行：
+### 从源代码构建（面向开发者）
 
-```sh
-npm ci
-npm run build
-```
+如果需要修改源代码并自行构建编辑器，请按以下步骤操作。直接使用下载版无需进行这些操作。
 
-在现代浏览器打开 `dist/index.html`，或通过 HTTPS 提供 `dist/`。
+1. 在 [GitHub 仓库](https://github.com/takumi-dev/portable-form-builder)选择 Code → Download ZIP 并解压源代码，或运行 `git clone https://github.com/takumi-dev/portable-form-builder.git`。
+2. 从 [Node.js 官方网站](https://nodejs.org/)安装 LTS（长期支持）版本，通常会一并安装 npm。
+3. 打开终端（Windows 可以使用 PowerShell），检查安装是否成功：
+
+   ```sh
+   node -v
+   npm -v
+   ```
+
+4. 在终端切换至包含 `package.json` 的项目文件夹，依次运行：
+
+   ```sh
+   npm ci
+   npm run build
+   ```
+
+5. 构建完成后，在浏览器打开生成的 `dist/index.html`，或通过 HTTPS 提供 `dist/`。
 
 ### 部署与嵌入
 

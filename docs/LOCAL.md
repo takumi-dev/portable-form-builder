@@ -17,7 +17,13 @@ English · [日本語](LOCAL.ja.md) · [简体中文](LOCAL.zh-Hans.md) · [繁�
 
 ### Start and stop the editor
 
-For a clean checkout on a development computer, install Node 24, npm and unzip, then run the following commands.
+For development only, install npm and unzip with Node.js. The browser builder and exported forms do not need Node.js.
+
+- **Full automated test requirements (current lockfile):** Node.js 22.22.2 or later in the 22.x series, 24.15.0 or later in the 24.x series, or 26.0.0 or later. These ranges come from the DOM test dependencies.
+- **Verified locally:** Node 22.23.4 and 26.15.1 (build, model and DOM tests, and site generation). Node 22.18.0 passed the build and model tests only; it is outside the DOM test dependency range.
+- CI uses Node 24 in the PHP-version matrix and separately checks builds, automated tests and site generation with Node 22 and 26. None is a mandatory fixed version.
+
+For a clean checkout, run:
 
 ```sh
 npm ci

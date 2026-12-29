@@ -3,29 +3,56 @@
 <title>Portable Form · 画面プレビュー</title>
 <style>
 *{box-sizing:border-box}
-body{background:#e9edf4;color:#122034;margin:0;font:14px/1.6 system-ui,-apple-system,sans-serif}
-header{display:flex;align-items:center;padding:14px 3vw;gap:24px;background:#fff;border-bottom:1px solid #d6dfef;flex-wrap:wrap}
-b{font-size:20px;letter-spacing:-.03em}
-nav{display:flex;gap:6px;overflow-x:auto;max-width:100%}
-button{font:inherit;font-weight:550;color:inherit;border:0;white-space:nowrap;padding:8px 13px;cursor:pointer;border-radius:8px;background:none}
-button[aria-pressed=true]{background:#e6edff;color:#113ac9}
-button:hover{background:#f1f4fb}
-main{padding:16px;display:flex;align-items:center;flex-direction:column;gap:12px}
-footer{font-size:13px;color:#53647b;text-align:center}
-#screen{background:white;box-shadow:0 6px 24px #162f5518;border-radius:10px;overflow:hidden}
+:root{--blue:#1244fa;--line:#dee2ea;color:#161922;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+body{background:#f2f5fa;margin:0}
+header{display:flex;align-items:center;justify-content:space-between;min-height:60px;padding:10px 20px;gap:10px 16px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand,.title,.locale-control{display:flex;align-items:center;gap:9px;min-width:0}.brand{font-size:21px;font-weight:700;letter-spacing:-.8px;white-space:nowrap}.brand svg{width:33px;height:35px;flex:none}.page-title{font-size:14px;color:#495971;border-left:1px solid var(--line);padding-left:12px}.locale-control{gap:4px;color:#495971}.locale-control svg{width:18px;height:18px;flex:none}
+nav{display:flex;gap:4px;overflow-x:auto;max-width:100%;flex-basis:100%;padding:3px 0 2px}
+button,select{font:inherit;font-weight:500;color:inherit;border:1px solid var(--line);white-space:nowrap;padding:7px 12px;min-height:36px;cursor:pointer;border-radius:8px;background:white}
+select{padding:6px;max-width:155px}
+button[aria-pressed=true]{background:#e8efff;color:var(--blue);border-color:var(--blue)}
+button:hover:not([aria-pressed=true]){background:#f5f7fc;border-color:#c4cce0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+main{padding:20px;display:flex;align-items:center;flex-direction:column;gap:12px}
+footer{font-size:13px;color:#536073;text-align:center;max-width:800px}
+#screen{background:white;box-shadow:0 6px 24px #162f5518;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 iframe{display:block;border:0;transform-origin:top left;background:white}
-@media(max-width:700px){header{padding:10px;gap:6px}main{padding:12px}b{font-size:17px}button{font-size:13px;padding:6px 10px}}
+@media(max-width:700px){header{padding:10px 14px;gap:6px}main{padding:12px}.brand{font-size:19px;gap:6px}.brand svg{width:28px;height:30px}.page-title{font-size:12px;padding-left:8px}button{font-size:13px;padding:6px 10px}select{max-width:126px}}
+@media(max-width:355px){.title{flex-basis:100%;flex-wrap:wrap}.page-title{border:0;padding:0}.locale-control svg{display:none}}
 </style></head>
-<body><header><b>Portable Form</b><nav aria-label="表示する画面"></nav></header>
+<body><header><div class="title"><b class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#1472ff" d="M1 34 8 14 34 2 30 23Z"/><path fill="#002cde" d="M1 34 34 2 20 26Z"/><path fill="#58a4ff" d="M12 24 30 23 19 18Z"/></svg>Portable Form</b><span class="page-title">画面プレビュー</span></div><div class="locale-control"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="tour-language" aria-label="表示言語"></select></div><nav aria-label="表示する画面"></nav></header>
 <main><div id="screen"></div><footer>実装版のプレビューです。内容は切り替えるたびにリセットされます。メールの送信・設定の保存は行いません。</footer></main>
 <script>
 const build=__GALLERY_DATA__
-const screens=[['編集画面',1440,960],['テンプレート',1440,960],['スマートフォン',390,900],['設置先のメール',1152,1024],['外部SMTP',1152,1200],['迷惑メール対策',960,1000],['出力',1152,960],['設置の流れ',960,1000]]
-const nav=document.querySelector('nav'),panel=document.querySelector('#screen')
-let current=0
+const screens=[[1440,960],[1440,960],[390,900],[1152,1024],[1152,1200],[960,1000],[1152,960],[960,1000]]
+const locales=[['en','English'],['ja','日本語'],['zh-Hans','简体中文'],['zh-Hant','繁體中文'],['ko','한국어'],['es','Español'],['fr','Français'],['de','Deutsch'],['pt-BR','Português (Brasil)']]
+const labels={
+ ja:['画面プレビュー','表示する画面','表示言語','実装版のプレビューです。内容は切り替えるたびにリセットされます。メールの送信・設定の保存は行いません。','編集画面','テンプレート','スマートフォン','設置先のメール','外部SMTP','迷惑メール対策','出力','設置の流れ'],
+ en:['Screen tour','Choose a screen','Display language','Interactive preview only. Switching screens resets the sample. No emails or settings are saved.','Editor','Templates','Phone','Server mail','External SMTP','Spam prevention','Export','Installation'],
+ 'zh-Hans':['界面预览','选择界面','显示语言','仅供交互预览。切换界面会重置示例，不发送邮件或保存设置。','编辑器','模板','手机','服务器邮件','外部 SMTP','防垃圾邮件','导出','安装步骤'],
+ 'zh-Hant':['介面預覽','選擇介面','顯示語言','僅供互動預覽。切換介面會重設範例，不寄送郵件或儲存設定。','編輯器','範本','手機','伺服器郵件','外部 SMTP','防垃圾郵件','匯出','安裝步驟'],
+ ko:['화면 미리 보기','화면 선택','표시 언어','대화형 미리 보기입니다. 화면을 바꾸면 예제가 초기화됩니다. 이메일을 보내거나 설정을 저장하지 않습니다.','편집기','템플릿','모바일','서버 메일','외부 SMTP','스팸 방지','내보내기','설치 단계'],
+ es:['Vista previa','Elegir pantalla','Idioma','Vista previa interactiva. Al cambiar de pantalla se reinicia el ejemplo. No se envían correos ni se guardan ajustes.','Editor','Plantillas','Móvil','Correo del servidor','SMTP externo','Prevención de spam','Exportar','Instalación'],
+ fr:['Aperçu des écrans','Choisir un écran','Langue','Aperçu interactif uniquement. Changer d’écran réinitialise l’exemple. Aucun e-mail envoyé ni réglage enregistré.','Éditeur','Modèles','Mobile','E-mail du serveur','SMTP externe','Prévention du spam','Exporter','Installation'],
+ de:['Bildschirmtour','Ansicht wählen','Anzeigesprache','Interaktive Vorschau. Ein Ansichtswechsel setzt das Beispiel zurück. Es werden keine E-Mails gesendet oder Einstellungen gespeichert.','Editor','Vorlagen','Mobil','Server-Mail','Externes SMTP','Spamschutz','Export','Installation'],
+ 'pt-BR':['Prévia de telas','Escolher tela','Idioma','Apenas uma prévia interativa. Mudar de tela redefine o exemplo. Nenhum e-mail é enviado nem configuração salva.','Editor','Modelos','Celular','E-mail do servidor','SMTP externo','Prevenção de spam','Exportar','Instalação']
+}
+const nav=document.querySelector('nav'),panel=document.querySelector('#screen'),select=document.querySelector('#tour-language')
+const valid=code=>Object.hasOwn(labels,code)
+const requested=new URLSearchParams(location.search).get('ui')
+let locale=valid(requested)?requested:'ja',current=0
+for(const [code,name] of locales){const option=new Option(name,code);option.lang=code;select.add(option)}
+function language(){
+ const l=labels[locale]
+ document.documentElement.lang=locale;document.title='Portable Form · '+l[0]
+ document.querySelector('.page-title').textContent=l[0]
+ nav.setAttribute('aria-label',l[1]);select.setAttribute('aria-label',l[2]);select.value=locale
+ document.querySelector('footer').textContent=l[3]
+ Array.from(nav.children).forEach((b,i)=>b.textContent=l[i+4])
+}
 function resize(){
- const [,width,height]=screens[current],ratio=Math.min(1,(innerWidth-34)/width,(innerHeight-150)/height)
- const scale=Math.max(Math.min((innerWidth-34)/width,0.72),ratio)
+ const [width,height]=screens[current],ratio=Math.min(1,(innerWidth-42)/width,Math.max(1,innerHeight-document.querySelector('header').offsetHeight-78)/height)
+ const scale=Math.max(Math.min((innerWidth-42)/width,0.72),ratio)
  panel.style.width=width*scale+'px';panel.style.height=height*scale+'px'
  panel.firstElementChild.style.transform='scale('+scale+')'
 }
@@ -33,19 +60,22 @@ function show(i,hash=""){
  current=i
  for(const [j,b] of Array.from(nav.children).entries())b.setAttribute('aria-pressed',String(i===j))
  const frame=document.createElement('iframe')
- const [name,width,height]=screens[i]
+ const [width,height]=screens[i],name=labels[locale][i+4]
  frame.width=width;frame.height=height;frame.title=name;frame.name="portable-tour"
  frame.setAttribute('sandbox','allow-scripts')
  const code=i===6?'document.querySelector("[data-act=export]").click()':i===1?'document.querySelector("#project").click();document.querySelector("dialog [data-act=templates]").click()':i===2?'document.querySelector("[data-act=preview]").click()':i===3?'document.querySelector("[value=local]").click()':i===4?'document.querySelector("[value=smtp]").click()':''
  const src=i<3||i===6?build.editor:i===5?build.help:i===7?build.install:build.setup
+ const selector=i<3||i===6?'#ui-language':i===3||i===4?'#language':'#guide-locale'
+ const chooseLanguage=`{const control=document.querySelector(${JSON.stringify(selector)});if(control&&control.value!==${JSON.stringify(locale)}){control.value=${JSON.stringify(locale)};control.dispatchEvent(new Event("change",{bubbles:true}))}};`
  const navigate=`window.addEventListener("message",e=>{if(e.source===parent&&/^#[a-z-]+$/.test(e.data?.section))location.hash=e.data.section});document.addEventListener("click",e=>{
    const link=e.target.closest("a");
    if(!link)return;
    const href=link.getAttribute("href");
+   if(!href)return;
    if(href.startsWith("#")){e.preventDefault();location.hash=href}
    else if(/^(install|mail-guide)[.]html/.test(href)){e.preventDefault();parent.postMessage({guide:href},"*")}
  });`
- frame.srcdoc=src.replace(/<\/body>\s*<\/html>\s*$/i,()=>'<script>'+navigate+code+'<\/script></body></html>')
+ frame.srcdoc=src.replace(/<\/body>\s*<\/html>\s*$/i,()=>'<script>'+navigate+chooseLanguage+code+'<\/script></body></html>')
  if(hash)frame.onload=()=>frame.contentWindow.postMessage({section:hash},"*")
  panel.replaceChildren(frame)
  resize()
@@ -53,9 +83,12 @@ function show(i,hash=""){
 window.addEventListener("message",event=>{
  if(event.source!==panel.firstElementChild?.contentWindow)return
  const guide=event.data?.guide
- if(typeof guide!=="string"||!/^(install|mail-guide)[.]html(#[a-z-]+)?$/.test(guide))return
- show(guide.startsWith("install")?7:5,guide.includes("#")?guide.slice(guide.indexOf("#")):"")
+ if(typeof guide!=="string"||!/^(install|mail-guide)[.]html(?:\?ui=(?:en|ja|zh-Hans|zh-Hant|ko|es|fr|de|pt-BR))?(#[a-z-]+)?$/.test(guide))return
+ const url=new URL(guide,'https://guide.invalid/')
+ const code=url.searchParams.get('ui');if(valid(code)){locale=code;language()}
+ show(url.pathname==='/install.html'?7:5,url.hash)
 })
-screens.forEach(([label],i)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>show(i);nav.append(b)})
-show(0);window.onresize=resize
+screens.forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.onclick=()=>show(i);nav.append(b)})
+select.onchange=()=>{if(!valid(select.value))return;locale=select.value;try{const url=new URL(location.href);url.searchParams.set('ui',locale);history.replaceState(null,'',url.href)}catch{}language();show(current)}
+language();show(0);window.onresize=resize
 </script></body></html>

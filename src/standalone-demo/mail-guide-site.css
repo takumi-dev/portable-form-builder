@@ -1,6 +1,6 @@
 /* Layout additions for the interactive email guide, using manual.css as its base. */
 .mail-guide-page [hidden] { display: none !important; }
-.mail-guide-page main { max-width: 960px; }
+.mail-guide-page main { max-width: 1160px; }
 .mail-guide-page article h1 { margin-top: 0; }
 .mail-guide-page article section + section { margin-top: 36px; }
 .mail-guide-page article details { margin: 10px 0; }
@@ -36,3 +36,7 @@
 .mail-guide-page input[type=checkbox] { flex:none;width:18px;height:18px;accent-color:#1244fa; }
 .mail-guide-page input[type=url] { display:block;width:100%;padding:10px 12px;font:inherit;border:1px solid #dee2ea;border-radius:8px; }
 .mail-guide-page article .warn { color:#73470a;background:#fff4df;border-color:#daa243; }
+
+.mail-guide-page .interactive-content { min-width:0; }
+.mail-guide-page .interactive-toc { align-self:start; }
+.mail-guide-page article section > h2 { scroll-margin-top:16px; }

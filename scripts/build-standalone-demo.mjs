@@ -19,9 +19,10 @@ function onlineGuide(name, destDir, prefix){
   if (!raw.includes(guideHeader) || !/<style>[\s\S]*?<\/style>/.test(raw) || !raw.includes("</main>")) throw Error("Interactive guide markup changed: "+name);
   const page=name==="mail-guide.html"?"mail":"install-interactive";
   writeFileSync(join(destDir,name),raw
-    .replace(/<style>[\s\S]*?<\/style>/, `<link rel="stylesheet" href="${prefix}manual.css"><link rel="stylesheet" href="${prefix}mail-guide-site.css"><link rel="stylesheet" href="${prefix}site-navigation.css"><script src="${prefix}site-navigation.js" type="module"></script>`)
-    .replace(guideHeader, `<body class="mail-guide-page"><header class="pf-site-header" data-site-base="${prefix}" data-page="${page}"><b>Portable Form</b><a id="language" href="#english" lang="en">English</a></header>\n<main>`)
-    .replace(/(<footer>[\s\S]*?<\/footer>)\s*<\/main>/, '</main>\n$1'));
+    .replace(/<style>[\s\S]*?<\/style>/, `<link rel="stylesheet" href="${prefix}manual.css"><link rel="stylesheet" href="${prefix}mail-guide-site.css"><link rel="stylesheet" href="${prefix}site-navigation.css"><script src="${prefix}site-navigation.js" type="module"></script><script src="${prefix}interactive-guide.js" type="module"></script>`)
+    .replace(guideHeader, `<body class="mail-guide-page"><header class="pf-site-header" data-site-base="${prefix}" data-page="${page}"><b>Portable Form</b><a id="language" href="#english" lang="en">English</a></header>\n<main><div class="layout interactive-layout"><aside class="interactive-toc" hidden></aside><div class="interactive-content">`)
+    .replace(/(<footer>[\s\S]*?<\/footer>)\s*<\/main>/, '</main>\n$1')
+    .replace('</main>', '</div></div></main>'));
 }
 for(const name of ["mail-guide.html","install.html"]){
   onlineGuide(name,builder,"../");
@@ -29,14 +30,14 @@ for(const name of ["mail-guide.html","install.html"]){
 }
 copyFileSync(join(base,"mail-guide-site.css"),join(dest,"mail-guide-site.css"));
 copyFileSync("LICENSE", join(builder,"LICENSE"));
-for (const name of ["index.html", "embed-demo.html", "site.css", "site.js", "site-locales.js", "site-navigation.js", "site-navigation.css"])
+for (const name of ["index.html", "embed-demo.html", "site.css", "site.js", "site-locales.js", "site-navigation.js", "site-navigation.css", "interactive-guide.js"])
   copyFileSync(join(base, name), join(dest,name));
 
 const runtime = (await build({entryPoints:["src/embed.ts"],bundle:true,write:false,format:"iife",target:"es2022",minify:true})).outputFiles[0].text;
 const field = (id,type,label,hint="",extra={})=>({id,type,label,hint,desktop:{width:12},...extra});
 for (const [lang] of languages) {
   const a = strings(lang);
-  const screen=(title,body)=>({title,body,color:"#173934",bg:"#ffffff"});
+  const screen=(title,body)=>({title,body,color:"#161922",bg:"#ffffff"});
   const p=parse(JSON.stringify({
     version:1, name:"Mori workshop demo",lang,
     title:a[21],
@@ -51,7 +52,7 @@ for (const [lang] of languages) {
       field("ftotal","calc",a[31],"",{source:"fcount",factor:3500}),
       field("fnote","textarea",a[32],a[33]),
     ],
-    theme:{...theme,image:"",logo:"",accent:"#416b5c",focus:"#416b5c",hover:"#254b40",ink:"#183a32",bg:"#ffffff",field:"#faf9f6",line:"#c3ccc3",art:"none",width:620,padding:24,radius:14,shadow:0,border:1,size:30},
+    theme:{...theme,image:"",logo:"",accent:"#1244fa",focus:"#1244fa",hover:"#103dd9",ink:"#161922",bg:"#ffffff",field:"#f8faff",line:"#dee2ea",art:"none",width:620,padding:24,radius:14,shadow:0,border:1,size:30},
     review:screen(a[34],a[35]),
     success:screen(a[36],a[37]),
     error:screen(a[38],""),

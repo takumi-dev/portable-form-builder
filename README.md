@@ -14,6 +14,16 @@ Build a contact form, quote request or multi-step application in your browser. S
 
 Use every feature, from designing a form to exporting it, without creating an account.
 
+## Use the builder on your computer (download version)
+
+You can also use the builder locally instead of opening the online version.
+
+1. [Download the ready-to-use ZIP](https://takumi-dev.github.io/portable-form-builder/portable-form-builder.zip).
+2. Extract (unzip) the downloaded file.
+3. Double-click `index.html` in the extracted folder to open it in your browser.
+
+There is no need to install Node.js or npm, or type commands. This ZIP contains the builder itself. To install a form you create, download its separate deployment ZIP from **Export** in the builder.
+
 ## What you can do
 
 - **Make it your own.** Fine-tune field placement, typography, colors and responsive layouts. Start with 84 templates or [create, import and save your own reusable templates](https://takumi-dev.github.io/portable-form-builder/site/templates/en.html).
@@ -71,14 +81,7 @@ Browse 84 starting points, including 66 Japanese-language forms. The new set cov
 
 **[Try the online builder](https://takumi-dev.github.io/portable-form-builder/?ui=en)** — no installation, account or local build is needed. Choose a template, edit your form and preview it in the browser. This is the full builder, not just a screenshot or read-only demo: you can save the editable project JSON and download a ready-to-deploy PHP or static/API ZIP directly from **Export**. Preview does not send responses, and exporting does not publish your form; unzip and upload it to your own host. Keep the setup key for PHP exports.
 
-If you want to run the builder locally instead, install Node 24 and npm and run the following in the project directory.
-
-```sh
-npm ci
-npm run build
-```
-
-Open `dist/index.html` locally in a modern browser or serve the contents of `dist/` over HTTPS. Select **Templates → Estimate → Replace form** to start a quote request. Save your current design as JSON first. Choose **Preview**, set Hours to 12, and check that the estimate becomes 960. Choose Other to reveal the additional brief. Preview never delivers a response.
+Select **Templates → Estimate → Replace form** to start a quote request. Save your current design as JSON first. Choose **Preview**, set Hours to 12, and check that the estimate becomes 960. Choose Other to reveal the additional brief. Preview never delivers a response.
 
 1. Choose the editor language in the header. Select a field to edit its label, 12-column span and appearance. Shift-click to select several fields. Drag from Fields or Layers, or use the up/down buttons. Use the device buttons for field overrides.
 2. Select Settings for review screens, draft opt-in, notifications and acceptance dates. Form language switches built-in runtime controls independently of the editor language. Your entered labels, messages and template text are not automatically translated.
@@ -111,6 +114,7 @@ We checked the following during development so you can see what has been tried:
 - **Web hosting:** Installation on HTTPS shared hosting, plus PHP 8.2–8.5 with Apache and nginx/PHP-FPM.
 - **Saving responses:** CSV files, SQLite, MySQL and MariaDB databases.
 - **Embedding:** Ordinary HTML pages, WordPress, Bootstrap and Tailwind.
+- **Building from source (for developers):** Build and automated checks passed on Node.js 22.23.4 and 26.15.1; Node.js 24 was also tested in GitHub Actions. See the [developer guide](docs/LOCAL.md) for details.
 
 Before accepting real responses, test installation and submissions in your own hosting environment.
 
@@ -136,13 +140,35 @@ Use `data-mode="shadow"` for Shadow DOM. Choose Inherit at export for host typog
 
 Serve the static form page over HTTPS. The package posts `multipart/form-data` to a public HTTPS endpoint with no cookies. Insecure HTTP pages show a setup notice rather than collecting responses. Return a 2xx response without redirect and configure CORS. The endpoint owns validation, anti-abuse controls, rate limits, storage, and delivery. Use field IDs from the project. Never put an API secret in the URL.
 
+## Build from source (for developers)
+
+Use these steps if you want to modify the source code and build the editor yourself. They are not needed for the ready-to-use download version.
+
+1. In the [GitHub repository](https://github.com/takumi-dev/portable-form-builder), choose Code → Download ZIP and extract the source, or run `git clone https://github.com/takumi-dev/portable-form-builder.git`.
+2. Install the LTS (long-term support) release from the [official Node.js website](https://nodejs.org/). npm is normally included.
+3. Open a terminal (for example, PowerShell on Windows) and check the installation:
+
+   ```sh
+   node -v
+   npm -v
+   ```
+
+4. In the terminal, navigate to the project folder containing `package.json` and run:
+
+   ```sh
+   npm ci
+   npm run build
+   ```
+
+5. When the build finishes, open the generated `dist/index.html` in your browser, or serve `dist/` over HTTPS.
+
 ## Developer reference (for developers)
 
 [Local build, testing and Docker](docs/LOCAL.md)
 
 [Version 1 schema](src/schema.json) · [Runtime contract](docs/CONTRACT.md) · [Security and privacy](https://takumi-dev.github.io/portable-form-builder/site/security/en.html)
 
-The TypeScript modules are source interfaces. This repository is a buildable application, with no published npm API. The following runs with Node 24 in the repository.
+The TypeScript modules are source interfaces. This repository is a buildable application, with no published npm API. The following runs with Node.js from the project folder.
 
 ```sh
 node --experimental-strip-types --input-type=module <<'JS'

@@ -49,3 +49,19 @@ jobs:
           docker pull wordpress:cli-php8.3
           docker pull mariadb:10.11
           PORTABLE_TEST_SUBNET=10.254.240.0/24 node scripts/verify-wordpress.mjs
+  # PHP matrix above exercises Node 24; verify the other supported modern
+  # Node branches independently without multiplying the expensive PHP jobs.
+  node-compatibility:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 26]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci && npm ci --prefix tests --ignore-scripts
+      - run: npm test && npm run test:dom
+      - run: node scripts/package-site.mjs && node scripts/build-standalone-demo.mjs --public-root && node scripts/build-standalone-manuals.mjs

@@ -18,7 +18,13 @@
 
 ### Editor starten und stoppen
 
-Bei einem frischen Checkout auf einem Entwicklungsrechner installieren Sie Node 24, npm und unzip und führen folgende Befehle aus.
+Nur für die Entwicklung benötigen Sie Node.js, npm und unzip. Der Editor im Browser und exportierte Formulare benötigen kein Node.js.
+
+- **Voraussetzungen für alle automatischen Tests (aktuelle Lockdatei):** Node.js ab 22.22.2 in der Reihe 22.x, ab 24.15.0 in der Reihe 24.x oder ab 26.0.0. Die DOM-Testabhängigkeiten bestimmen diesen Bereich.
+- **Lokal geprüfte Versionen:** Node 22.23.4 und 26.15.1 (Build, Modell- und DOM-Tests sowie Seitengenerierung). Node 22.18.0 besteht nur Build und Modelltests; es liegt außerhalb des DOM-Abhängigkeitsbereichs.
+- CI nutzt Node 24 in der PHP-Versionsmatrix und prüft Build, automatische Tests und Seitengenerierung separat mit Node 22 und 26. Eine bestimmte Version muss nicht festgelegt werden.
+
+Führen Sie bei einem frischen Checkout folgende Befehle aus.
 
 ```sh
 npm ci

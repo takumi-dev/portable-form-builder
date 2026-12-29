@@ -14,6 +14,16 @@
 
 不需註冊帳號，就能使用從設計到匯出的所有功能，沒有匯出次數限制或強制品牌標誌。
 
+## 在自己的電腦上使用編輯器（下載版）
+
+除了直接使用線上版，也可以將編輯器下載到自己的電腦使用。
+
+1. [下載已建置、可直接使用的 ZIP](https://takumi-dev.github.io/portable-form-builder/portable-form-builder.zip)。
+2. 解壓縮下載的 ZIP 檔案。
+3. 連按兩下解壓縮資料夾內的 `index.html`，以瀏覽器開啟。
+
+不需安裝 Node.js、npm 或輸入命令。此 ZIP 是編輯器本身；完成表單後的安裝用 ZIP 則需從編輯器的 **匯出** 功能另外下載。
+
 ## 可以做什麼
 
 - **自由設計。** 調整欄位位置、間距、字型、配色及響應式版面，從 84 個範本開始，也可以[新增、匯入並儲存自己的範本](https://takumi-dev.github.io/portable-form-builder/site/templates/zh-Hant.html)，重複使用。
@@ -77,6 +87,7 @@
 - **網站代管：** 在支援 HTTPS 的共享主機上安裝表單，並驗證 PHP 8.2–8.5、Apache 及 nginx/PHP-FPM 環境。
 - **儲存回覆：** CSV 檔案、SQLite、MySQL 和 MariaDB 資料庫。
 - **嵌入既有網站：** 一般 HTML 網頁、WordPress、Bootstrap 及 Tailwind。
+- **原始碼建置（開發者專用）：** Node.js 22.23.4 和 26.15.1 的建置及自動化測試均已通過，GitHub Actions 中也驗證了 24 版本。詳情請參閱[開發者指南](docs/LOCAL.zh-Hant.md)。
 
 正式收集回覆之前，請先在自己的網站上安裝表單，測試送出及電子郵件接收等功能。
 
@@ -87,14 +98,27 @@
 <details>
 <summary>本機執行、部署與嵌入、技術規格及測試</summary>
 
-如需在本機執行，安裝 Node 24 和 npm 後，在專案根目錄執行：
+### 從原始碼建置（開發者專用）
 
-```sh
-npm ci
-npm run build
-```
+若要修改原始碼並自行建置編輯器，請依下列步驟操作。直接使用下載版無須進行這些步驟。
 
-在現代瀏覽器開啟 `dist/index.html`，或透過 HTTPS 提供 `dist/`。
+1. 在 [GitHub 儲存庫](https://github.com/takumi-dev/portable-form-builder)選擇 Code → Download ZIP 並解壓縮原始碼，或執行 `git clone https://github.com/takumi-dev/portable-form-builder.git`。
+2. 從 [Node.js 官方網站](https://nodejs.org/)安裝 LTS（長期支援）版本，通常會一併安裝 npm。
+3. 開啟終端機（Windows 可使用 PowerShell），確認安裝是否成功：
+
+   ```sh
+   node -v
+   npm -v
+   ```
+
+4. 在終端機切換至含有 `package.json` 的專案資料夾，依序執行：
+
+   ```sh
+   npm ci
+   npm run build
+   ```
+
+5. 建置完成後，在瀏覽器開啟產生的 `dist/index.html`，或透過 HTTPS 提供 `dist/`。
 
 ### 部署與嵌入
 

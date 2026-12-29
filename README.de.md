@@ -12,6 +12,16 @@ Erstelle Kontaktformulare, Reservierungen, Anträge und mehrstufige Fragebögen 
 
 Nutze alle Funktionen von der Formularerstellung bis zum Export ohne Registrierung.
 
+## Den Formulareditor auf deinem Computer nutzen (Download-Version)
+
+Statt den Online-Editor zu öffnen, kannst du ihn auch lokal auf deinem Computer verwenden.
+
+1. [Lade die fertige ZIP-Datei herunter](https://takumi-dev.github.io/portable-form-builder/portable-form-builder.zip).
+2. Entpacke die heruntergeladene ZIP-Datei.
+3. Doppelklicke auf `index.html` im entpackten Ordner, um die Datei im Browser zu öffnen.
+
+Node.js, npm und Kommandozeilenbefehle sind dafür nicht nötig. Das ZIP enthält den Editor selbst. Die ZIP-Datei zur Installation eines erstellten Formulars lädst du separat über **Exportieren** herunter.
+
 ## Was du damit machen kannst
 
 - **Gestalte nach deinen Vorstellungen.** Passe Felder, Abstände, Farben, Typografie und responsive Layouts an. Wähle aus 84 Vorlagen oder [füge eigene wiederverwendbare Vorlagen hinzu, importiere und speichere sie](https://takumi-dev.github.io/portable-form-builder/site/templates/de.html).
@@ -75,6 +85,7 @@ Diese Umgebungen wurden während der Entwicklung geprüft:
 - **Webhosting:** Installation auf HTTPS-Shared-Hosting sowie Tests mit PHP 8.2–8.5, Apache und nginx/PHP-FPM.
 - **Antworten speichern:** CSV-Dateien, SQLite, MySQL und MariaDB.
 - **Einbindung:** Normale HTML-Seiten, WordPress, Bootstrap und Tailwind.
+- **Build aus dem Quellcode (für Entwickler):** Build und automatisierte Prüfungen mit Node.js 22.23.4 und 26.15.1 bestanden, zusätzlich Node.js 24 in GitHub Actions getestet. Details siehe [Entwickleranleitung](docs/LOCAL.de.md).
 
 Prüfe die Installation und das Absenden auf deinem eigenen Webhosting, bevor du echte Antworten annimmst.
 
@@ -85,14 +96,27 @@ Bei Problemen [öffne ein Issue](https://github.com/takumi-dev/portable-form-bui
 <details>
 <summary>Lokale Ausführung, Einbettung und Spezifikationen</summary>
 
-Installiere Node 24 und npm und führe im Projektverzeichnis Folgendes aus:
+### Aus dem Quellcode erstellen (für Entwickler)
 
-```sh
-npm ci
-npm run build
-```
+Wenn du den Quellcode ändern und den Editor selbst erstellen möchtest, gehe wie folgt vor. Für die fertige Download-Version brauchst du diese Schritte nicht.
 
-Öffne `dist/index.html` in einem aktuellen Browser oder stelle `dist/` über HTTPS bereit. Siehe die [Anleitung zur lokalen Ausführung und Docker](docs/LOCAL.de.md).
+1. Wähle im [GitHub-Repository](https://github.com/takumi-dev/portable-form-builder) Code → Download ZIP und entpacke den Quellcode oder führe `git clone https://github.com/takumi-dev/portable-form-builder.git` aus.
+2. Installiere die LTS-Version (Langzeitunterstützung) von der [offiziellen Node.js-Website](https://nodejs.org/). npm ist normalerweise enthalten.
+3. Öffne ein Terminal (unter Windows zum Beispiel PowerShell) und überprüfe die Installation:
+
+   ```sh
+   node -v
+   npm -v
+   ```
+
+4. Wechsle im Terminal in den Projektordner mit `package.json` und führe die Befehle aus:
+
+   ```sh
+   npm ci
+   npm run build
+   ```
+
+5. Öffne nach dem Build die erzeugte Datei `dist/index.html` im Browser oder stelle `dist/` über HTTPS bereit. Siehe die [Anleitung zur lokalen Ausführung und Docker](docs/LOCAL.de.md).
 
 ### Bereitstellung und Einbettung
 

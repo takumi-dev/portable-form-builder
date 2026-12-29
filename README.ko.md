@@ -12,6 +12,16 @@
 
 브라우저에서 문의, 예약, 신청 및 여러 단계의 설문을 만들 수 있습니다. 나중에 편집할 수 있는 파일로 보관할 수 있으며 내보내기 횟수 제한이나 브랜드 강제 표시가 없습니다. 방문자의 응답은 직접 관리하는 호스팅 서버에 저장합니다.
 
+## 내 컴퓨터에서 편집기 사용하기 (다운로드 버전)
+
+온라인 버전 대신 자신의 컴퓨터에 받아 편집기를 사용할 수 있습니다.
+
+1. [바로 사용할 수 있는 ZIP 파일을 다운로드](https://takumi-dev.github.io/portable-form-builder/portable-form-builder.zip)합니다.
+2. 다운로드한 ZIP 파일의 압축을 풉니다.
+3. 압축을 푼 폴더에서 `index.html`을 더블 클릭해 브라우저로 엽니다.
+
+Node.js나 npm을 설치하거나 명령어를 입력할 필요가 없습니다. 이 ZIP은 편집기 자체입니다. 제작한 양식의 설치용 ZIP은 편집기의 **내보내기**에서 별도로 다운로드합니다.
+
 ## 할 수 있는 일
 
 - **자유롭게 디자인하세요.** 질문, 배치, 간격, 색상, 글꼴 및 모바일 화면을 조정합니다. 84개 디자인을 이용하거나 [나만의 템플릿을 추가·가져오기·저장](https://takumi-dev.github.io/portable-form-builder/site/templates/ko.html)하여 재사용할 수 있습니다.
@@ -74,6 +84,7 @@
 - **웹 호스팅:** HTTPS 공유 호스팅에 설치했으며 PHP 8.2–8.5, Apache, nginx/PHP-FPM 환경에서도 테스트했습니다.
 - **응답 저장:** CSV 파일, SQLite, MySQL 및 MariaDB 데이터베이스를 확인했습니다.
 - **기존 홈페이지 삽입:** 일반 HTML, WordPress, Bootstrap, Tailwind를 사용한 페이지에서 확인했습니다.
+- **소스 코드 빌드(개발자용):** Node.js 22.23.4와 26.15.1에서 빌드 및 자동화 테스트를 통과했으며 GitHub Actions에서는 24 버전도 확인했습니다. 자세한 내용은 [개발자 안내](docs/LOCAL.ko.md)를 참고하세요.
 
 실제 응답을 접수하기 전에 자신의 홈페이지에 양식을 설치하고 제출과 메일 수신을 확인하세요.
 
@@ -84,14 +95,29 @@
 <details>
 <summary>로컬 실행, 기존 웹사이트 삽입, API 및 기술 자료</summary>
 
-Node 24와 npm이 설치된 환경의 프로젝트 루트에서 실행하세요.
+### 소스 코드로 빌드하기 (개발자용)
 
-```sh
-npm ci
-npm run build
-```
+소스 코드를 수정해 편집기를 직접 빌드하려면 다음 단계를 진행합니다. 완성된 다운로드 버전에는 필요하지 않습니다.
 
-최신 브라우저로 `dist/index.html?ui=ko`를 열거나 `dist/`를 HTTPS로 호스팅합니다. [로컬 개발 환경 및 Docker](docs/LOCAL.ko.md)를 참고하세요. HTML/CSS/JavaScript의 내보내기에는 선택 사항인 PHP 백엔드가 들어갑니다. 자신의 서버에서 CSV, SQLite, MySQL 저장 및 메일 알림이 가능하며 자체 HTTPS 엔드포인트를 사용하는 정적 모드도 제공합니다.
+1. [GitHub 저장소](https://github.com/takumi-dev/portable-form-builder)의 Code → Download ZIP을 선택하여 소스 코드의 압축을 풀거나 `git clone https://github.com/takumi-dev/portable-form-builder.git`를 실행합니다.
+2. [Node.js 공식 사이트](https://nodejs.org/)에서 LTS(장기 지원) 버전을 설치합니다. npm은 일반적으로 함께 설치됩니다.
+3. 터미널(Windows에서는 PowerShell 등)을 열고 설치되었는지 확인합니다.
+
+   ```sh
+   node -v
+   npm -v
+   ```
+
+4. 터미널에서 `package.json` 파일이 있는 프로젝트 폴더로 이동하고 다음 명령어를 순서대로 실행합니다.
+
+   ```sh
+   npm ci
+   npm run build
+   ```
+
+5. 빌드가 끝나면 생성된 `dist/index.html`을 브라우저로 열거나 `dist/`를 HTTPS로 호스팅합니다. [로컬 개발 환경 및 Docker](docs/LOCAL.ko.md)를 참고하세요.
+
+HTML/CSS/JavaScript의 내보내기에는 선택 사항인 PHP 백엔드가 들어갑니다. 자신의 서버에서 CSV, SQLite, MySQL 저장 및 메일 알림이 가능하며 자체 HTTPS 엔드포인트를 사용하는 정적 모드도 제공합니다.
 
 압축 해제한 양식을 기존 사이트와 같은 오리진의 HTTPS 경로(예: `contact/`)에 업로드합니다. 다른 양식 내부가 아닌 HTML body에 다음 코드를 추가하세요.
 

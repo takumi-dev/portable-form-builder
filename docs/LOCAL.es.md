@@ -18,7 +18,13 @@
 
 ### Iniciar y detener el editor
 
-En un equipo de desarrollo y con una copia limpia del repositorio, instala Node 24, npm y unzip, y ejecuta:
+Solo para desarrollo, instala Node.js, npm y unzip. El editor en el navegador y los formularios exportados no necesitan Node.js.
+
+- **Requisitos de todas las pruebas automáticas (archivo de bloqueo actual):** Node.js desde 22.22.2 en la serie 22.x, desde 24.15.0 en la serie 24.x o desde 26.0.0. El rango lo determinan las dependencias de las pruebas DOM.
+- **Versiones verificadas localmente:** Node 22.23.4 y 26.15.1 (compilación, pruebas de modelo y DOM, y generación del sitio). Node 22.18.0 superó solo la compilación y las pruebas de modelo; queda fuera del rango de las dependencias DOM.
+- La CI usa Node 24 en la matriz de versiones de PHP y comprueba por separado la compilación, las pruebas automáticas y la generación del sitio con Node 22 y 26. No hace falta fijar una versión concreta.
+
+Con una copia limpia del repositorio, ejecuta:
 
 ```sh
 npm ci
