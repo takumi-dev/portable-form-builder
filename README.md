@@ -162,6 +162,9 @@ Use these steps if you want to modify the source code and build the editor yours
 
 5. When the build finishes, open the generated `dist/index.html` in your browser, or serve `dist/` over HTTPS.
 
+To use the prebuilt editor in an npm project, run `npm install portable-form-builder` and open `node_modules/portable-form-builder/dist/index.html` in your browser. No build is required. The package contains the built browser assets, not a JavaScript import API.
+
+
 ## Developer reference (for developers)
 
 [Local build, testing and Docker](docs/LOCAL.md)

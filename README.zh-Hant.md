@@ -139,3 +139,5 @@
 [本機預覽、Docker 與測試步驟](docs/LOCAL.zh-Hant.md)
 
 </details>
+
+在 npm 專案中執行 `npm install portable-form-builder`，再用瀏覽器開啟 `node_modules/portable-form-builder/dist/index.html`。無需建置；此套件提供預先建置的瀏覽器檔案，而非 JavaScript 匯入 API。

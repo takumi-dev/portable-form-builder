@@ -2,7 +2,6 @@
   "name": "portable-form-builder",
   "version": "0.1.0",
   "type": "module",
-  "private": true,
   "license": "MIT",
   "scripts": {
     "build": "tsc --noEmit && node build.mjs",
@@ -20,5 +19,35 @@
     "esbuild": "0.28.2",
     "playwright": "1.66.1",
     "typescript": "5.9.3"
+  },
+  "description": "Portable, self-hosted form builder with a browser editor, templates and PHP or static export.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/takumi-dev/portable-form-builder.git"
+  },
+  "homepage": "https://takumi-dev.github.io/portable-form-builder/",
+  "bugs": {
+    "url": "https://github.com/takumi-dev/portable-form-builder/issues"
+  },
+  "keywords": [
+    "form-builder",
+    "self-hosted",
+    "php",
+    "html",
+    "forms",
+    "no-code",
+    "offline"
+  ],
+  "files": [
+    "dist/",
+    "docs/",
+    "README*.md",
+    "CHANGELOG*.md",
+    "SECURITY*.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }

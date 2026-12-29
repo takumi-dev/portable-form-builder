@@ -132,3 +132,5 @@ HTML/CSS/JavaScript의 내보내기에는 선택 사항인 PHP 백엔드가 들�
 </details>
 
 프로젝트의 자체 코드는 MIT 라이선스를 따릅니다. 타사 구성 요소는 각자의 라이선스를 유지합니다. 재배포할 때 관련 라이선스와 저작권 고지 사항을 보존하세요. [MIT](LICENSE) · [타사 라이선스](docs/THIRD-PARTY.ko.md) · [PHPMailer(LGPL-2.1)](vendor/mail/LICENSE).
+
+npm 프로젝트에서는 `npm install portable-form-builder`를 실행하고 브라우저에서 `node_modules/portable-form-builder/dist/index.html`을 열면 됩니다. 빌드가 필요 없으며 JavaScript import API가 아닌 빌드된 브라우저 파일을 제공합니다.

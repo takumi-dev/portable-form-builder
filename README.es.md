@@ -132,3 +132,5 @@ Puedes usar `data-mode="shadow"` para aislar el CSS del sitio, elegir la herenci
 </details>
 
 El código propio del proyecto utiliza la licencia MIT. Los componentes de terceros conservan sus propias licencias. Conserva los avisos de copyright y las licencias aplicables al redistribuir. [MIT](LICENSE) · [Licencias de terceros](docs/THIRD-PARTY.es.md) · [PHPMailer (LGPL-2.1)](vendor/mail/LICENSE).
+
+En un proyecto npm, ejecuta `npm install portable-form-builder` y abre `node_modules/portable-form-builder/dist/index.html` en el navegador. No hace falta compilar: el paquete contiene archivos web ya compilados, no una API JavaScript de importación.

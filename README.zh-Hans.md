@@ -139,3 +139,5 @@
 [本地预览、Docker 及测试步骤](docs/LOCAL.zh-Hans.md)
 
 </details>
+
+在 npm 项目中运行 `npm install portable-form-builder`，然后在浏览器打开 `node_modules/portable-form-builder/dist/index.html`。无需构建；此软件包提供预构建的浏览器文件，而非 JavaScript 导入 API。

@@ -135,3 +135,5 @@ Mit `data-mode="shadow"` kannst du das CSS der Hostseite isolieren; alternativ i
 Der eigene Projektcode steht unter der MIT-Lizenz. Drittanbieterkomponenten behalten ihre jeweiligen Lizenzen, darunter PHPMailer mit LGPL-2.1. Bei Weitergabe müssen die zutreffenden Lizenz- und Urheberrechtshinweise erhalten bleiben. [MIT](LICENSE) · [PHPMailer](vendor/mail/LICENSE)
 
 </details>
+
+Führe in einem npm-Projekt `npm install portable-form-builder` aus und öffne `node_modules/portable-form-builder/dist/index.html` im Browser. Kein Build nötig: Das Paket enthält fertige Browserdateien, keine JavaScript-Import-API.

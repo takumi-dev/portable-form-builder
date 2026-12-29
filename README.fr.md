@@ -135,3 +135,5 @@ Utilisez `data-mode="shadow"` pour isoler le CSS du site hôte, ou un iframe. En
 Le code original du projet est sous licence MIT. Les composants tiers conservent leurs propres licences, notamment PHPMailer sous LGPL-2.1. Lors de la redistribution, conservez les avis de droit d’auteur et les licences applicables. [MIT](LICENSE) · [PHPMailer](vendor/mail/LICENSE)
 
 </details>
+
+Dans un projet npm, exécutez `npm install portable-form-builder` puis ouvrez `node_modules/portable-form-builder/dist/index.html` dans le navigateur. Aucune compilation nécessaire : le paquet fournit des fichiers web précompilés, pas une API JavaScript à importer.

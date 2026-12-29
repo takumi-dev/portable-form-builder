@@ -143,6 +143,9 @@ Node.jsやnpmのインストール、コマンドの入力は不要です。こ�
 
 5. ビルドが終わったら、生成された `dist/index.html` をブラウザで開きます。
 
+npmを利用している場合は `npm install portable-form-builder` で導入し、`node_modules/portable-form-builder/dist/index.html` をブラウザで開けます。ビルドは不要です。JavaScriptのimport APIではなく、ビルド済みのブラウザ用ファイルを配布しています。
+
+
 ## 既存サイトへの設置例（開発者向け）
 
 設置するページはHTTPSにしてください。HTTPの公開ページでは、安全のためフォームの回答を受け付けません。
