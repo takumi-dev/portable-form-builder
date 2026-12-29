@@ -12,6 +12,17 @@ mkdirSync(builder, { recursive: true });
 for (const name of ["index.html", "collection.html", "gallery.html", "install.html", "mail-guide.html", "setup-preview.html", "template-example.json", "THIRD-PARTY.txt", "template-agent.md", ...["ja","zh-Hans","zh-Hant","ko","es","fr","de","pt-BR"].map(code => `template-agent-${code}.md`)]) {
   copyFileSync(join("dist", name), join(builder, name));
 }
+// The online mail guide shares the public manuals' visual language. Leave the
+// self-contained builder/downloaded HTML untouched (it must work offline).
+const mailPath = join(builder,"mail-guide.html");
+const mail = readFileSync(mailPath,"utf8");
+const mailHeader = '<body><main>\n<header><b>Portable Form</b><a id="language" href="#english" lang="en">English</a></header>';
+if (!mail.includes(mailHeader) || !/<style>[\s\S]*?<\/style>/.test(mail) || !/<\/footer>\s*<\/main>/.test(mail)) throw Error("Mail guide presentation markup changed");
+writeFileSync(mailPath,mail
+  .replace(/<style>[\s\S]*?<\/style>/, '<link rel="stylesheet" href="../manual.css"><link rel="stylesheet" href="../mail-guide-site.css">')
+  .replace(mailHeader, '<body class="mail-guide-page"><header class="header"><b class="brand">Portable Form Builder</b><a id="language" href="#english" lang="en">English</a></header>\n<main>')
+  .replace(/(<footer>[\s\S]*?<\/footer>)\s*<\/main>/, '</main>\n$1'));
+copyFileSync(join(base,"mail-guide-site.css"),join(dest,"mail-guide-site.css"));
 copyFileSync("LICENSE", join(builder,"LICENSE"));
 for (const name of ["index.html", "embed-demo.html", "site.css", "site.js", "site-locales.js"])
   copyFileSync(join(base, name), join(dest,name));

@@ -55,7 +55,30 @@ try{
   assert.equal(requests.length,prior,"No request during review or completion");
   assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
-  console.log(lang,"desktop success");
+  // The interactive mail guide must use the same theme as the public manuals,
+  // while keeping the translated troubleshooting controls functional.
+  await page.goto("https://demo.invalid/guide/"+lang+".html");
+  const manualTheme=await page.locator("html").evaluate(el=>({background:getComputedStyle(el).backgroundColor,color:getComputedStyle(el).color}));
+  await page.goto("https://demo.invalid/builder/mail-guide.html?ui="+lang);
+  await page.locator("#guide-locale").waitFor();
+  assert.equal(await page.locator("html").getAttribute("lang"),lang);
+  assert.equal(await page.locator("article:visible").count(),1);
+  assert.deepEqual(await page.locator("html").evaluate(el=>({background:getComputedStyle(el).backgroundColor,color:getComputedStyle(el).color})),manualTheme);
+  assert.equal(await page.locator('link[href="../manual.css"]').count(),1);
+  assert.equal(await page.locator(".header .brand").textContent(),"Portable Form Builder");
+  const trouble=page.locator("article:visible").locator("#trouble,[data-anchor=trouble]");
+  assert.equal(await trouble.locator("details").count(),6);
+  await trouble.locator("summary").first().click();
+  assert.equal(await trouble.locator("details").first().evaluate(el=>el.open),true);
+  await page.setViewportSize({width:375,height:812});
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
+  const next=lang==="ja"?"en":"ja";
+  await page.locator("#guide-locale").selectOption(next);
+  assert.equal(await page.locator("html").getAttribute("lang"),next);
+  assert.equal(await page.locator("article:visible").count(),1);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
+  await page.setViewportSize({width:1280,height:900});
+  console.log(lang,"desktop and mail-guide responsive theme success");
  }
  for(const lang of ["ja","en"]){
   await page.setViewportSize({width:375,height:812});

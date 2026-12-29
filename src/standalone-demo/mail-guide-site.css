@@ -1,0 +1,40 @@
+/* Layout additions for the interactive email guide, using manual.css as its base. */
+.mail-guide-page [hidden] { display: none !important; }
+.mail-guide-page .header { justify-content: space-between; }
+.mail-guide-page .guide-locale {
+  font: inherit;
+  font-size: 14px;
+  color: inherit;
+  background: white;
+  border: 1px solid #bac9bd;
+  border-radius: 8px;
+  padding: 8px 12px;
+  max-width: min(100%, 230px);
+}
+.mail-guide-page main { max-width: 960px; }
+.mail-guide-page article h1 { margin-top: 0; }
+.mail-guide-page article section + section { margin-top: 36px; }
+.mail-guide-page article details { margin: 10px 0; }
+.mail-guide-page article details[open] summary { margin-bottom: 12px; }
+.mail-guide-page article aside, .mail-guide-page .example {
+  background: #edf2eb;
+  border-left: 4px solid #416b5c;
+  border-radius: 0 8px 8px 0;
+  padding: 14px 16px;
+  margin: 18px 0;
+}
+.mail-guide-page article address { font-style: normal; white-space: pre-line; }
+.mail-guide-page dl { display: grid; grid-template-columns: max-content minmax(0,1fr); gap: 8px 16px; }
+.mail-guide-page dt { font-weight: 650; }
+.mail-guide-page dd { margin: 0; min-width: 0; }
+.mail-guide-page .n { display: inline-block; font-size: .6em; background: #e7eee4; border-radius: 6px; padding: 4px 9px; margin-right: 10px; vertical-align: .12em; color: #275846; }
+.mail-guide-page button { font: inherit; font-size: 14px; font-weight: 650; color: white; background: #416b5c; border: 1px solid #416b5c; border-radius: 8px; cursor: pointer; padding: 10px 15px; }
+.mail-guide-page button:hover { background: #275846; }
+.mail-guide-page :is(button,select):focus-visible { outline: 3px solid #b56c2e; outline-offset: 4px; }
+.mail-guide-page footer { color: #54695e; line-height: 1.7; }
+@media (max-width: 560px) {
+  .mail-guide-page dl { grid-template-columns: 1fr; gap: 3px; }
+  .mail-guide-page dd { margin-bottom: 8px; }
+  .mail-guide-page article section + section { margin-top: 26px; }
+}
+@media print { .mail-guide-page :is(.guide-locale, button) { display: none; } }
